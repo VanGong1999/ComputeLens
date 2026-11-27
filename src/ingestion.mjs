@@ -89,7 +89,7 @@ function cleanMetadata(value, maxLength = 2000) {
   const result = str(value);
   return result && result.length <= maxLength && !/\\(?:n|r|t){1}/.test(result) ? result : null;
 }
-function chipOf(gpu) {
+export function chipOf(gpu) {
   if (/昇腾|升腾|ascend|910[bc]/i.test(gpu)) return 'ascend';
   if (/\b(?:RTX|GTX|Quadro|Tesla|[ABHLV]\d{2,3}|T4|P100|P40)\b/i.test(gpu)) return 'nvidia';
   if (/\bAMD\b|\bMI\d{3}/i.test(gpu)) return 'amd';
@@ -410,12 +410,12 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
   const failedProviders = new Set(directoryResults.filter(r => r.failed || r.errors?.length).map(r => canonicalName(r.entry.name)));
   // Only our versioned, attributed output is eligible for a stale fallback. Legacy
   // invented seeds must disappear even when every upstream request is failing.
-  if (previous.meta?.ingestionVersion === 2) for (const old of previous.offers ?? []) {
+  if (previous.meta?.ingestionVersion === 2) for (const old of previous.aggregateOffers ?? previous.offers ?? []) {
     const rentFailed = old.source === 'rentgpu.link' && !rentParsed;
     const gpuFailed = old.source === 'gpuprice.cn (secondhand)' && (!directory.length || failedPages.has(old.sourcePlatformUrl) || failedProviders.has(canonicalName(old.provider)) || [...failedPages].some(url => old.sourceUrl?.startsWith(`${url}/`)));
     if (rentFailed || gpuFailed) offers.push({ ...old, status: 'stale', notes: `${(old.notes ?? '').replace(/；本次来源抓取失败，保留历史报价与原始时间。/g, '')}；本次来源抓取失败，保留历史报价与原始时间。` });
   }
-  offers = [...new Map(offers.map(o => [o.id, { ...o, providerUrl: o.providerUrl ?? byName.get(canonicalName(o.provider))?.url ?? null }])).values()];
+  offers = [...new Map(offers.map(o => [o.id, { ...o, collectedAt: o.status==='stale' ? o.collectedAt??null : sourceHealth.find(h=>h.url===(o.source==='rentgpu.link'?SOURCES.rent:o.sourcePlatformUrl))?.checkedAt??null, providerUrl: o.providerUrl ?? byName.get(canonicalName(o.provider))?.url ?? null }])).values()];
   platforms.sort((a, b) => a.priority.localeCompare(b.priority) || a.name.localeCompare(b.name, 'zh-CN'));
   sourceHealth.sort((a,b) => `${a.stage}:${a.url}`.localeCompare(`${b.stage}:${b.url}`));
   return finalizeIngestion({ platforms, catalog: {

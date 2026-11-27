@@ -1,0 +1,65 @@
+[
+  {
+    "id": "runpod",
+    "url": "https://www.runpod.io/pricing",
+    "fetchedAt": "2026-11-27T16:00:52.151588+00:00",
+    "status": 200,
+    "rawBytes": 342488,
+    "rawSha256": "827ae55e55eff775798795b302be837316f2412ebd3b004ce7ccccbbbdd8fa72",
+    "fixtureBytes": 11722
+  },
+  {
+    "id": "lambda",
+    "url": "https://lambda.com/instances",
+    "fetchedAt": "2026-11-27T16:00:52.648980+00:00",
+    "status": 200,
+    "rawBytes": 102540,
+    "rawSha256": "8bb1d746d43d5d9000fc72c760f6a4667f895c987c77787f45ebb4a7214c76fe",
+    "fixtureBytes": 8138
+  },
+  {
+    "id": "hyperstack",
+    "url": "https://www.hyperstack.cloud/gpu-pricing",
+    "fetchedAt": "2026-11-27T16:00:52.670012+00:00",
+    "status": 200,
+    "rawBytes": 148668,
+    "rawSha256": "14c3b77abb745a610ba85912bd0e6d0524c0c573e1b950662520d4c1a28b718d",
+    "fixtureBytes": 12098
+  },
+  {
+    "id": "verda",
+    "url": "https://verda.com/pricing",
+    "fetchedAt": "2026-11-27T16:00:53.789796+00:00",
+    "status": 200,
+    "rawBytes": 492015,
+    "rawSha256": "f9ca6e29740384879ff263e3f9e6487ec70dd48a3f48d16691292af3f2016315",
+    "fixtureBytes": 13803
+  },
+  {
+    "id": "nebius",
+    "url": "https://nebius.com/prices",
+    "fetchedAt": "2026-11-27T16:00:53.252505+00:00",
+    "status": 200,
+    "rawBytes": 280525,
+    "rawSha256": "d6c790a093e8329dae0628e91fe4c11b1add542a7b47af358771148e7da97817",
+    "fixtureBytes": 5752
+  },
+  {
+    "id": "ovh",
+    "url": "https://www.ovhcloud.com/en/public-cloud/prices/",
+    "fetchedAt": "2026-11-27T16:00:53.510075+00:00",
+    "status": 200,
+    "rawBytes": 3193268,
+    "rawSha256": "33abe0e0a7a362d513bf50ab419e4e847f84cb9652a30dfebc0cf9940b9b32f8",
+    "fixtureBytes": 14076
+  },
+  {
+    "id": "tensordock",
+    "url": "https://www.tensordock.com/cloud-gpus.html",
+    "fetchedAt": "2026-11-27T16:01:55.074526+00:00",
+    "status": 200,
+    "rawBytes": 85039,
+    "rawSha256": "b7c6019da3eaba033253f1b0de10e22bd740a18ca45cf756b64ed1134931c87a",
+    "fixtureBytes": 2346
+  }
+]

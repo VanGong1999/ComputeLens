@@ -30,6 +30,10 @@
 
 [查看手机端截图](docs/screenshots/market-mobile.png)
 
+### 官方直采：来源筛选、原币价格和多卡起租条件
+
+![官方直采报价与计费条件](docs/screenshots/direct-prices.png)
+
 ## 九个页面，围绕租用决策组织
 
 | 页面 | 功能 |
@@ -44,7 +48,7 @@
 | 部署指南 guides.html | CUDA/CANN、torch_npu、vLLM、SGLang 版本资料；迁移与选型指南 |
 | 库存工具 watch.html | 本地库存监控与可选租用脚本说明；密钥不进入网页 |
 
-当前研究数据包含 **54 条显卡/形态档案、12 家重点平台条款、17 条优惠记录、14 条官方指南**。采集快照覆盖 337 个平台/服务入口、176 个有报价平台、118 个报价型号、1,306 条报价。数量是本轮快照，不代表所有型号都有完整硬件规格或实时库存。
+当前研究数据包含 **54 条显卡/形态档案、12 家重点平台条款、17 条优惠记录、14 条官方指南**。2026-11-28 本轮快照覆盖 337 个平台/服务入口、176 个有报价平台、159 个报价型号、1,640 条报价，其中 **13 家供应商的433条官方直采报价 + 1,207条聚合补缺报价**。数量会随采集变化，不代表所有型号都有完整硬件规格或实时库存。
 
 ### 怎样使用
 
@@ -67,7 +71,13 @@ HTML 在构建时直接写入首屏报价与内嵌快照，不依赖网络 JSON 
 
 ## 价格、性能与历史口径
 
-**参考报价**来自 [rentgpu.link 公开 API](https://rentgpu.link/api/prices)（CC BY 4.0）和 [GPU价网](https://gpuprice.cn/)。本站逐个平台读取公开主页、发现价格/活动/RSS 入口；聚合报价仍标为二手来源，官网可访问不等于已验证下单价。
+**官方直采优先，聚合报价补缺**：采集器逐家读取已适配的供应商官方公开价格页或接口。同平台、卡型、显存、地区与计费方式匹配时，官方价格优先，即使聚合站显示更低价也不会覆盖它。需要登录或密钥、访问失败、页面无法解析，以及尚未取得相应规格公开价格的条目，使用 [rentgpu.link 公开 API](https://rentgpu.link/api/prices)（CC BY 4.0）和 [GPU价网](https://gpuprice.cn/) 补缺。
+
+报价卡片、方案详情与排行分别标注 **官方页面直采 / 官方接口直采 / 聚合补缺**，可筛选只看官方。聚合补缺保留原始来源、原始报价时间、本站获取时间和补缺原因；官网可访问不等于取得直采价格。官方时间是本站观察价格的时间，不冒充供应商调价时刻。成功抓取官网不代表所有配置有库存。
+
+本轮成功直采：优云智算、丹摩、Featurize、共绩算力、极智算、智星云、算家云、RunPod、Lambda、Hyperstack、Verda、Nebius、OVHcloud。AutoDL/恒源云等匿名接口需要认证的平台使用聚合补缺；TensorDock 的2024年典型价表只保存为历史参考，不作为当前直采价。具体依据见 [国内适配器核查](docs/direct-domestic.md) 和 [海外适配器核查](docs/direct-international.md)。
+
+外币官方价格保留原币金额，并使用 [Frankfurter 参考汇率](https://frankfurter.dev/) 换算人民币，记录汇率日期与来源。汇率请求失败时只允许使用七天以内已保存的参考汇率；没有有效汇率则不将该外币报价放入人民币排行。换汇手续费、税费与附加资源费须以平台结算为准。详见 [直采与补缺机制](docs/direct-pricing.md)。
 
 **单位成本**使用人民币/单GPU小时价除以同口径容量或性能。FP16 榜采用稠密 Tensor/矩阵峰值，区分累加精度时使用 FP32 累加。不会把稀疏峰值、INT8 TOPS、整机价格和单卡价格混合。具体 PCIe/SXM、显存或共享切片不明确时不强行匹配性能。详见 [显卡参数口径与出处](docs/gpu-spec-methodology.md)。
 
@@ -136,6 +146,7 @@ npm run watch:gpu -- --config config/watch.example.json --dry-run
 | src/decision.mjs、src/market.mjs | 筛选、预算、排名和历史计算 |
 | scripts/build.mjs、src/recovery-script.mjs | 静态内容、内嵌数据、资产指纹与缓存恢复 |
 | src/ingestion.mjs、scripts/update-data.mjs | 公开来源采集和错误回退 |
+| src/direct-pricing.mjs、src/direct-domestic.mjs、src/direct-international.mjs | 官方价格适配器、原币换算与逐规格补缺 |
 | data/gpu-specs.json | 一手显卡参数及严格报价名称映射 |
 | data/provider-profiles.json | 平台条款研究与官方来源 |
 | data/knowledge.json | 优惠、版本化生态与指南 |

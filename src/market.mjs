@@ -26,7 +26,7 @@ export function valueRanking(offers,specs,{metric='fp16DenseTflops',region='all'
 export function appendHistory(history,catalog){
   const capturedAt=catalog.meta?.updatedAt;
   if(!Number.isFinite(Date.parse(capturedAt)))return history||{version:1,snapshots:[]};
-  const quotes=catalog.offers.filter(quoteValid).map(o=>({id:o.id,gpu:o.gpu,provider:o.provider,region:o.region,priceType:o.priceType,hourly:o.hourly,sourceUpdatedAt:o.updatedAt,source:o.source}));
+  const quotes=catalog.offers.filter(quoteValid).map(o=>({id:o.id,gpu:o.gpu,provider:o.provider,region:o.region,priceType:o.priceType,hourly:o.hourly,sourceUpdatedAt:o.updatedAt,source:o.source,sourceKind:o.sourceKind,originalHourly:o.originalHourly,originalCurrency:o.originalCurrency}));
   if(!quotes.length)return history||{version:1,snapshots:[]};
   const snapshots=(history?.snapshots||[]).filter(s=>s.capturedAt.slice(0,13)!==capturedAt.slice(0,13));
   snapshots.push({capturedAt,quotes});snapshots.sort((a,b)=>a.capturedAt.localeCompare(b.capturedAt));
@@ -39,5 +39,5 @@ export function priceChanges(history){
   const before=group(snapshots.at(-2).quotes),after=group(snapshots.at(-1).quotes);
   // Some upstream IDs contain row ordinals. Ambiguous groups cannot establish
   // persistent quote identity when rows reorder, so they never produce deltas.
-  return [...after].flatMap(([k,rows])=>{const prior=before.get(k);if(rows.length!==1||prior?.length!==1)return [];const o=rows[0],p=prior[0];return p.id===o.id&&p.hourly>0&&p.hourly!==o.hourly?[{...o,previous:p.hourly,delta:o.hourly-p.hourly,percent:(o.hourly-p.hourly)/p.hourly*100}]:[];}).sort((a,b)=>a.percent-b.percent);
+  return [...after].flatMap(([k,rows])=>{const prior=before.get(k);if(rows.length!==1||prior?.length!==1)return [];const o=rows[0],p=prior[0];if(Number.isFinite(o.originalHourly)&&o.originalHourly===p.originalHourly&&o.originalCurrency===p.originalCurrency)return [];return p.id===o.id&&p.hourly>0&&p.hourly!==o.hourly?[{...o,previous:p.hourly,delta:o.hourly-p.hourly,percent:(o.hourly-p.hourly)/p.hourly*100}]:[];}).sort((a,b)=>a.percent-b.percent);
 }
