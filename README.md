@@ -1,5 +1,7 @@
 # 算力洞察平台 · ComputeLens
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 面向学生、AI 开发者与 AI Infra 工程师的 GPU / NPU 租用比价与选型平台。先看最低参考价，再核对显存、性能口径、计费条件与部署资料，最后跳转供应商官网租用。
 
 [在线网站](https://vangong1999.github.io/ComputeLens/) · [显卡资料](https://vangong1999.github.io/ComputeLens/gpus.html) · [算力成本排行](https://vangong1999.github.io/ComputeLens/value.html) · [行情终端](https://vangong1999.github.io/ComputeLens/terminal.html)
@@ -201,3 +203,11 @@ npm run watch:gpu -- --config config/watch.example.json --dry-run
 ### 骋风算力采集说明
 
 已接入[骋风算力](https://www.cfgpu.com/)两个匿名 POST 首页价格接口：云容器5条、虚拟机2条，保留不同服务类型。同型号可以有不同配置或服务价格，首页展示价不代表当前可租库存；完整市场会跳转登录。裸金属的模糊月价不换算成单卡时价。新增平台条款与新人券资料；技术依据见[适配器核查](docs/direct-cfgpu.md)。本次定向刷新只改变该平台的官方报价，其余数据保留原始采集时间。
+
+## License
+
+代码部分以 [MIT](LICENSE) 许可发布。
+
+`data/` 下的价格与硬件参数采集自各供应商的公开页面和公开接口，按来源与采集时间一并保存，仅代表采集当时的公开信息；`fixtures/` 中的 HTML/JSON 是第三方公开页面的测试快照，版权归各自权利人所有。再分发这些数据前请遵守原始来源的许可与署名要求，其中 [rentgpu.link](https://rentgpu.link/api/prices) 数据为 CC BY 4.0，[GPU价网](https://gpuprice.cn/) 数据保留原始来源标注。
+
+价格随市场变化，任何下单前请到供应商官网核对实际机型、库存与最终价格。
