@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "errorCode": null,
+  "errorMsg": null,
+  "content": [
+    {
+      "id": "2",
+      "type": "vm",
+      "title": "NVIDIA RTX 4090",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": " 24 GB",
+          "enKey": "VRAM",
+          "enValue": " 24 GB"
+        },
+        {
+          "key": "内存",
+          "value": " 60 GB/卡",
+          "enKey": "Memory",
+          "enValue": " 60 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "17核 Intel Platinum 8352V/卡",
+          "enKey": "CPU",
+          "enValue": "17 Cores Intel Platinum 8352V/Card"
+        },
+        {
+          "key": "系统盘",
+          "value": " 30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": " 30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "1.79",
+      "priceUnit": "/卡/小时",
+      "sort": 2
+    },
+    {
+      "id": "19",
+      "type": "vm",
+      "title": "NVIDIA A100-PCIE-40GB",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": "40 GB",
+          "enKey": "VRAM",
+          "enValue": "40 GB"
+        },
+        {
+          "key": "内存",
+          "value": "85 GB/卡",
+          "enKey": "Memory",
+          "enValue": "85 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "11 核 Intel Xeon Gold 6248R/卡",
+          "enKey": "CPU",
+          "enValue": "11 cores Intel Xeon Gold 6248R/Card"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "1.99",
+      "priceUnit": "/卡/小时",
+      "sort": 3
+    }
+  ]
+}

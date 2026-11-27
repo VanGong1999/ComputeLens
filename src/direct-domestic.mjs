@@ -187,6 +187,5 @@ export const DOMESTIC_BLOCKERS = [
   { provider: 'AutoDL', url: 'https://www.autodl.com/api/v1/machine/search', status: 'auth-required', reason: '2026-11-28：官方前端指定的 POST 价格搜索匿名请求返回 code=AuthorizeFailed、登录超时，请重新登录。GET 返回404；公开 gpu_type 仅型号规格，无小时价格。' },
   { provider: '恒源云', url: 'https://api.gpushare.com/app/api/market/machine/list', status: 'auth-required', reason: '2026-11-28：官方前端 apiAddress 与 market/machine/list 拼接的匿名 GET 返回 status=401、msg=Authentication Failed；官网 HTML 仅 Loading。' },
   { provider: '矩池云', url: 'https://matpool.com/host-market/gpu', status: 'unavailable', reason: '2026-11-28：官网链接的 GPU 市场多次 GET 超时；公开 catalog/pricing 只列计费规则和课程价格，没有可核实的 GPU 型号小时价表。' },
-  { provider: '骋风算力', url: 'https://www.cfgpu.com/', status: 'unavailable', reason: '2026-11-28：浏览工具只返回需启用 JavaScript 的应用壳；直接 GET 返回空正文，未取得可核实小时报价。未证明必须登录。' },
   { provider: '晨涧云', url: 'https://www.mornai.cn/', status: 'no-public-price', reason: '2026-11-28：公开首页返回 GPU 型号、显存与宣传折扣比例，没有型号对应的每小时金额；本次未取得其他可核实公开价表，不据此假定需要 API key。' },
 ];

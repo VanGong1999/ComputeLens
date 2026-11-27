@@ -8,6 +8,7 @@ import {DOMESTIC_EXTRA_ADAPTERS,DOMESTIC_EXTRA_BLOCKERS} from '../src/direct-dom
 import {INTERNATIONAL_EXTRA_ADAPTERS,INTERNATIONAL_EXTRA_BLOCKERS} from '../src/direct-international-extra.mjs';
 import {buildCoverageAudit} from '../src/coverage-audit.mjs';
 import {readPlatformPlan} from '../src/platform-plan.mjs';
+import {CFGPU_ADAPTERS} from '../src/direct-cfgpu.mjs';
 
 const catalogPath = new URL('../data/catalog.json', import.meta.url);
 const platformsPath = new URL('../data/platforms.json', import.meta.url);
@@ -37,7 +38,7 @@ const officialTask=(async()=>{
     if(saved?.sourceUrl===FX_URL&&Number.isFinite(Date.parse(saved.date))&&Date.parse(now)-Date.parse(saved.date)<=7*86400000&&Date.parse(now)>=Date.parse(saved.date)&&['CNY','USD','EUR'].every(c=>typeof saved.rates?.[c]==='number'&&saved.rates[c]>0&&Number.isFinite(saved.rates[c])))fx={...saved,status:'cached',error:error.message};
     console.warn('Exchange rate refresh failed; '+(fx?'using dated cached reference':'foreign-currency official quotes cannot enter CNY ranking'));
   }
-  const result=await collectDirect({adapters:[...domestic.DOMESTIC_ADAPTERS,...international.INTERNATIONAL_ADAPTERS,...DOMESTIC_EXTRA_ADAPTERS,...INTERNATIONAL_EXTRA_ADAPTERS],platforms:registry,fx:fx??{},concurrency,now,get:(url,options)=>fetchOfficialResource(url,{...options,timeoutMs}),onProgress:console.log});
+  const result=await collectDirect({adapters:[...domestic.DOMESTIC_ADAPTERS,...international.INTERNATIONAL_ADAPTERS,...DOMESTIC_EXTRA_ADAPTERS,...INTERNATIONAL_EXTRA_ADAPTERS,...CFGPU_ADAPTERS],platforms:registry,fx:fx??{},concurrency,now,get:(url,options)=>fetchOfficialResource(url,{...options,timeoutMs}),onProgress:console.log});
   result.health.push(...[...(domestic.DOMESTIC_BLOCKERS??[]),...(international.INTERNATIONAL_BLOCKERS??[]),...DOMESTIC_EXTRA_BLOCKERS,...INTERNATIONAL_EXTRA_BLOCKERS].map(b=>({...b,name:b.provider,stage:'official-price',parsedOfferCount:0,checkedAt:b.checkedAt??null})));
   return result;
 })();

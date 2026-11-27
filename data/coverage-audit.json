@@ -2,9 +2,9 @@
   "checkedAt": "2026-11-27T16:45:32.075Z",
   "summary": {
     "platforms": 337,
-    "offers": 1837,
-    "providersWithOffers": 178,
-    "officialOffers": 640,
+    "offers": 1844,
+    "providersWithOffers": 179,
+    "officialOffers": 647,
     "aggregateOffers": 1194,
     "planRequired": 33,
     "planRegistered": 33,
@@ -484,9 +484,9 @@
       "registered": true,
       "url": "https://www.cfgpu.com/",
       "homepageStatus": "unreachable",
-      "officialOffers": 0,
+      "officialOffers": 7,
       "aggregateOffers": 0,
-      "status": "no-price"
+      "status": "official"
     }
   ],
   "directory": {

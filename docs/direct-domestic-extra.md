@@ -1,6 +1,6 @@
 # 国内官方直采扩展
 
-核验日期：2026-11-28（北京时间）；首轮 00:26–00:40，仙宫云于 00:41 后补充核验。本轮范围固定为 15 家候选：5 家实现，10 家记录阻塞。extra 模块已接入总采集调度，既有七个适配器继续独立运行。
+核验日期：2026-11-28（北京时间）；首轮 00:26–00:40，仙宫云于 00:41 后补充核验。原核查范围为15家候选：本模块实现5家，9家仍记录阻塞，骋风算力随后由独立模块接入。extra 模块已接入总采集调度，既有七个适配器继续独立运行。
 
 ## 实测结果
 
@@ -83,7 +83,6 @@ get('https://api.xiangongyun.com/api/machine/list', {
 | 无问芯穹 | [云平台](https://cloud.infini-ai.com/) | HTTP TLS 失败；浏览工具转向企业官网，无已核对 GPU 小时行 |
 | 晨涧云 | [匿名资源 API](https://api.mornai.cn/app-api/cloud/resource/gpu?tenant-id=1) | 不带 tenant-id 返回租户标识错误；带公开租户标识返回价格，但官网对应显示单位为“天”；容器询价另用 POST |
 | 智川云 | [官网](https://gpuhome.cc/) | 重试取得前端壳，后续主 JS 获取 TLS 失败，没有完成单位核对 |
-| 骋风算力 | [官网](https://www.cfgpu.com/) | HTTP 正常结束但正文为空，未取得报价 |
 | OneLinkAI 万联易算 | [GPU 云](https://onelinkai.cloud/gpucloud) | 此页超时；pricingList 实际返回模型 API 价格 |
 | OneThingAI | [官网](https://onethingai.com/) | 裸金属页面列配置、联系商务询价；未取得实际小时金额 |
 
@@ -99,3 +98,5 @@ get('https://api.xiangongyun.com/api/machine/list', {
 - fixtures 来自本轮 HTTP 正文：两个完整小型 JSON 响应、D 容器表原文；Gitee 保留原 total=96 与三个实际商品的必要字段，省去其他商品和非解析字段。测试构造的八卡变体仅用于验证归一化，不声称线上有该八卡套餐。
 
 总调度通过 `DOMESTIC_EXTRA_ADAPTERS` / `DOMESTIC_EXTRA_BLOCKERS` 接入；模块导入本身没有网络副作用。所有价格均从调用时正文读取，fixtures 不进入运行时代码。
+
+补充核查：骋风算力已通过浏览器定位匿名 POST 首页价格接口，原“空正文”结论仅描述早期请求结果，现由[独立适配器](direct-cfgpu.md)接入；完整市场仍需登录。

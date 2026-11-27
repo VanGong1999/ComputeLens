@@ -349,11 +349,11 @@
     "promoUrl": null,
     "rssUrl": null,
     "pricingStatus": {
-      "officialOffers": 0,
+      "officialOffers": 7,
       "aggregateOffers": 0,
-      "status": "no-price",
-      "checkedAt": null,
-      "reason": "暂无可核验报价"
+      "status": "official",
+      "checkedAt": "2026-11-27T16:57:16.550Z",
+      "reason": null
     }
   },
   {

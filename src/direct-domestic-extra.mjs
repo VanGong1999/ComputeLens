@@ -154,7 +154,6 @@ export const DOMESTIC_EXTRA_BLOCKERS = [
  blocker('无问芯穹','https://cloud.infini-ai.com/','no-public-hourly-price','直接 HTTP 获取 TLS 失败；浏览工具重定向至 infinigence-ai.com 企业介绍页，未取得 GPU 小时规格表。'),
  blocker('晨涧云','https://api.mornai.cn/app-api/cloud/resource/gpu?tenant-id=1','unsupported-price-unit','匿名 GET 成功返回 minPrice/basePrice；对应官网市场组件标注“/天”，不可除以24冒充按需小时价；容器询价客户端另用 POST。'),
  blocker('智川云','https://gpuhome.cc/','dynamic-unresolved','重试 HTTP 得到前端壳；其 /jse/index-index-B_nEKUv8.js 获取 TLS 失败，未取得单位和价格可一起核验的正文。'),
- blocker('骋风算力','https://www.cfgpu.com/','empty-response','本次 HTTP 请求成功结束但正文为空，未获得报价行；未推断登录或服务关闭。'),
  blocker('OneLinkAI 万联易算','https://onelinkai.cloud/gpucloud','timeout','官方 GPU 页面本次请求超时无正文；pricingList 返回的是模型 API 定价，不能充作 GPU 小时价。'),
  blocker('OneThingAI','https://onethingai.com/','quote-required','官网返回裸金属产品配置和联系商务询价入口；未返回可核对的 GPU 小时金额，不使用目录转载价格。')
 ];

@@ -61,7 +61,7 @@
 | 服务器命令 commands.html | GPU/NPU检查、SSH、传输、环境部署、Cursor/Codex目录检查、备份与按需删除；复制命令及官方依据 |
 | 库存工具 watch.html | 本地库存监控与可选租用脚本说明；密钥不进入网页 |
 
-当前研究数据包含 **54 条显卡/形态档案、12 家重点平台条款、17 条优惠记录、14 条官方指南**。2026-11-28 本轮快照覆盖 337 个平台/服务入口、178 个有报价平台、183 个报价型号、1,837 条报价，其中 **23 家供应商的640条本轮官方直采报价 + 1,194条聚合补缺报价 + 3条注明原始时间的历史直采报价**。数量会随采集变化，不代表所有型号都有完整硬件规格或实时库存。
+当前研究数据包含 **54 条显卡/形态档案、13 家重点平台条款、18 条优惠记录、14 条官方指南**。2026-11-28 最新快照覆盖 337 个平台/服务入口、179 个有报价平台、184 个报价型号、1,844 条报价，其中 **24 家供应商的647条官方直采报价 + 1,194条聚合补缺报价 + 3条注明原始时间的历史直采报价**。数量会随采集变化，不代表所有型号都有完整硬件规格或实时库存。
 
 ### 怎样使用
 
@@ -98,7 +98,7 @@ HTML 在构建时直接写入首屏报价与内嵌快照，不依赖网络 JSON 
 
 报价卡片、方案详情与排行分别标注 **官方页面直采 / 官方接口直采 / 聚合补缺**，可筛选只看官方。聚合补缺保留原始来源、原始报价时间、本站获取时间和补缺原因；官网可访问不等于取得直采价格。官方时间是本站观察价格的时间，不冒充供应商调价时刻。成功抓取官网不代表所有配置有库存。
 
-本轮成功直采：优云智算、丹摩 DAMODEL、Featurize、共绩算力、极智算、算家云、RunPod、Lambda、Hyperstack、Verda、Nebius、OVHcloud、算力自由、D算力（亿速云）、星海智算、Gitee AI、仙宫云、Modal、Beam、JarvisLabs、Thunder Compute、SaladCloud、Paperspace。智星云本轮超时，保留历史直采或聚合补缺并标明时间。AutoDL/恒源云等匿名接口需要认证的平台使用聚合补缺；TensorDock 的2024年典型价表只保存为历史参考，不作为当前直采价。具体依据见 [国内适配器核查](docs/direct-domestic.md) 和 [海外适配器核查](docs/direct-international.md)，以及本轮 [国内5家扩展](docs/direct-domestic-extra.md) / [海外6家扩展](docs/direct-international-extra.md)。
+本轮成功直采：优云智算、丹摩 DAMODEL、Featurize、共绩算力、极智算、算家云、RunPod、Lambda、Hyperstack、Verda、Nebius、OVHcloud、算力自由、D算力（亿速云）、星海智算、Gitee AI、仙宫云、Modal、Beam、JarvisLabs、Thunder Compute、SaladCloud、Paperspace、骋风算力。智星云本轮超时，保留历史直采或聚合补缺并标明时间。AutoDL/恒源云等匿名接口需要认证的平台使用聚合补缺；TensorDock 的2024年典型价表只保存为历史参考，不作为当前直采价。具体依据见 [国内适配器核查](docs/direct-domestic.md) 和 [海外适配器核查](docs/direct-international.md)，以及本轮 [国内5家扩展](docs/direct-domestic-extra.md) / [海外6家扩展](docs/direct-international-extra.md)。
 
 外币官方价格保留原币金额，并使用 [Frankfurter 参考汇率](https://frankfurter.dev/) 换算人民币，记录汇率日期与来源。汇率请求失败时只允许使用七天以内已保存的参考汇率；没有有效汇率则不将该外币报价放入人民币排行。换汇手续费、税费与附加资源费须以平台结算为准。详见 [直采与补缺机制](docs/direct-pricing.md)。
 
@@ -185,3 +185,7 @@ npm run watch:gpu -- --config config/watch.example.json --dry-run
 [平台研究证据](docs/provider-research.md) · [多页面验收记录](docs/multipage-validation.md) · [费用、工具与采集扩展验收](docs/calculator-tools-validation.md)
 
 当前没有实机 GPU/NPU 吞吐基准，没有验证所有供应商的私有库存或所有模型的训练兼容性。页面不会用虚构分数、模拟涨跌或假库存填补这些缺口。
+
+### 骋风算力采集说明
+
+已接入[骋风算力](https://www.cfgpu.com/)两个匿名 POST 首页价格接口：云容器5条、虚拟机2条，保留不同服务类型。同型号可以有不同配置或服务价格，首页展示价不代表当前可租库存；完整市场会跳转登录。裸金属的模糊月价不换算成单卡时价。新增平台条款与新人券资料；技术依据见[适配器核查](docs/direct-cfgpu.md)。本次定向刷新只改变该平台的官方报价，其余数据保留原始采集时间。

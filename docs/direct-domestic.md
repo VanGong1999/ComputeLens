@@ -74,7 +74,6 @@ CompShare/UCloud 在这里是注册表中的“优云智算”，未重复建立
 | AutoDL | 官方前端使用 [machine/search](https://www.autodl.com/api/v1/machine/search) POST；匿名请求返回 `AuthorizeFailed` 和登录超时。公开 gpu_type 只有型号/显存等规格，没有小时价；GET search 返回404 | auth-required |
 | 恒源云 | 从官方前端 apiAddress 确认 [市场 API](https://api.gpushare.com/app/api/market/machine/list)；匿名 GET 返回 `status:401,msg:Authentication Failed`。官网只给 Loading 壳 | auth-required |
 | 矩池云 | 官网链接的 [GPU 市场](https://matpool.com/host-market/gpu) 多次 GET 超时；[计费页](https://matpool.com/catalog/pricing) 只提供规则，未取得型号对应小时价 | unavailable |
-| 骋风算力 | [官网](https://www.cfgpu.com/) 浏览结果要求 JavaScript，直接 GET 本次为空；不能因此断言一定需要登录/API key | unavailable |
 | 晨涧云 | [官网](https://www.mornai.cn/) 列型号/显存/宣传折扣比例，没有对应小时金额；本次未取得其他可核实价表，不猜测价格 | no-public-price |
 
 以上是本次调查结果，不代表供应商永久没有公开价格。聚合 fallback 的选择仍由主线负责。
@@ -90,3 +89,5 @@ fixtures 为本次真实官方响应的精简版本：优云保留全部 12 个�
 - 单独适配器核查时全套105项通过；最终集成验证以 [直采验收记录](direct-pricing-validation.md) 为准。
 
 重新验证可直接对 descriptor.url 调用项目 fetchResource，再执行 descriptor.parse(response.text)。网络失败、解析异常和空数组应原样暴露给主线；不要在适配器中回填 fixture 或报告内的历史金额。
+
+补充核查：骋风算力已通过浏览器定位匿名 POST 首页价格接口，原“空正文”结论仅描述早期请求结果，现由[独立适配器](direct-cfgpu.md)接入；完整市场仍需登录。

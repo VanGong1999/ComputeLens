@@ -169,6 +169,16 @@
       "sourceUrl": "https://docs.gpuhome.cc/docs/billing/pricing.html",
       "checkedAt": "2026-11-27",
       "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "骋风算力",
+      "title": "新人5元福利券",
+      "summary": "官网首页当前展示新人5元算力券。",
+      "conditions": "需新注册并绑定微信；实际可领资格、适用商品及叠加规则以登录后券面为准，领取未实测。",
+      "expiry": "首页文案：领取后15天有效；活动总截止日未公布。",
+      "sourceUrl": "https://www.cfgpu.com/",
+      "checkedAt": "2026-11-28",
+      "status": "官方首页已核实·领取未实测"
     }
   ],
   "compatibility": [

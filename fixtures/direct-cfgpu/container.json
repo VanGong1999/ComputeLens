@@ -1,0 +1,207 @@
+{
+  "success": true,
+  "errorCode": null,
+  "errorMsg": null,
+  "content": [
+    {
+      "id": "20",
+      "type": "container",
+      "title": "NVIDIA A100-PCIE",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": "40 GB",
+          "enKey": "VRAM",
+          "enValue": "40 GB"
+        },
+        {
+          "key": "内存",
+          "value": "85 GB/卡",
+          "enKey": "Memory",
+          "enValue": "85 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "11 核 Intel Xeon Gold 6248R",
+          "enKey": "CPU",
+          "enValue": "11 cores Intel Xeon Gold 6248R"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "1.79 ",
+      "priceUnit": "/卡/小时",
+      "sort": 2
+    },
+    {
+      "id": "1",
+      "type": "container",
+      "title": "NVIDIA RTX 4090",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": " 24 GB",
+          "enKey": "VRAM",
+          "enValue": " 24 GB"
+        },
+        {
+          "key": "内存",
+          "value": "60 GB/卡",
+          "enKey": "Memory",
+          "enValue": "60 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "17核 Intel Platinum 8352V/卡",
+          "enKey": "CPU",
+          "enValue": "17 Cores Intel Platinum 8352V/Card"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "1.79",
+      "priceUnit": "/卡/小时",
+      "sort": 3
+    },
+    {
+      "id": "21",
+      "type": "container",
+      "title": "NVIDIA L40S",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": "48 GB",
+          "enKey": "VRAM",
+          "enValue": "48 GB"
+        },
+        {
+          "key": "内存",
+          "value": "117 GB/卡",
+          "enKey": "Memory",
+          "enValue": "117 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "13 核 Intel Xeon Gold 6348",
+          "enKey": "CPU",
+          "enValue": "13 cores Intel Xeon Gold 6348"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "2.99",
+      "priceUnit": "/卡/小时",
+      "sort": 4
+    },
+    {
+      "id": "22",
+      "type": "container",
+      "title": "NVIDIA RTX 3080",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": "10 GB",
+          "enKey": "VRAM",
+          "enValue": "10 GB"
+        },
+        {
+          "key": "内存",
+          "value": "48 GB/卡",
+          "enKey": "Memory",
+          "enValue": "48 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "60 核 ARM CPU",
+          "enKey": "CPU",
+          "enValue": "60 cores ARM CPU"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "0.59",
+      "priceUnit": "/卡/小时",
+      "sort": 5
+    },
+    {
+      "id": "11",
+      "type": "container",
+      "title": "NVIDIAHGX H800",
+      "attribute": [
+        {
+          "key": "显存",
+          "value": "80 GB",
+          "enKey": "VRAM",
+          "enValue": "80 GB"
+        },
+        {
+          "key": "内存",
+          "value": "243 GB/卡",
+          "enKey": "Memory",
+          "enValue": "243 GB/Card"
+        },
+        {
+          "key": "CPU",
+          "value": "22核 Intel Xeon Platinum 8468/卡",
+          "enKey": "CPU",
+          "enValue": "22 Cores Intel Xeon Platinum 8468/Card"
+        },
+        {
+          "key": "系统盘",
+          "value": "30 GB + 动态扩容",
+          "enKey": "System Disk",
+          "enValue": "30 GB + Elastic Scaling"
+        },
+        {
+          "key": "数据盘",
+          "value": "50 GB + 动态扩容",
+          "enKey": "Data Disk",
+          "enValue": "50 GB + Elastic Scaling"
+        }
+      ],
+      "price": "9.99",
+      "priceUnit": "/卡/小时",
+      "sort": 8
+    }
+  ]
+}
