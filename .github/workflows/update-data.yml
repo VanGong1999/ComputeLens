@@ -1,8 +1,8 @@
-name: Daily catalog refresh
+name: Live catalog refresh
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:

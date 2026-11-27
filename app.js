@@ -1,20 +1,30 @@
 import { filterOffers, sortOffers, summarizeOffers, normalizeOffer } from './src/data-utils.mjs';
+import { AUTO_REFRESH_MS, cacheBustedUrl } from './src/refresh-config.mjs';
 
 const defaultFilters = () => ({ region: '全部', chip: '全部', tag: '', deployment: '全部', gpu: '全部', minStock: 0, minMemory: 0, gpuCount: '全部', interconnect: '全部', query: '' });
-const state = { offers: [], platforms: [], meta: {}, filters: defaultFilters(), sort: 'price', resultTab: 'all', directoryTab: '全部', directoryQuery: '' };
+const state = { offers: [], platforms: [], meta: {}, filters: defaultFilters(), sort: 'price', resultTab: 'all', directoryTab: '全部', directoryQuery: '', loading: false };
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char]));
 
-async function loadData() {
-  const [catalogResponse, platformsResponse] = await Promise.all([fetch('./data/catalog.json'), fetch('./data/platforms.json')]);
+async function loadData({ silent = false } = {}) {
+  if (state.loading) return;
+  state.loading = true;
+  const refreshLabel = $('#syncState');
+  if (refreshLabel) refreshLabel.textContent = silent ? 'REFRESHING / LIVE' : 'LOADING / LIVE';
+  const updated = Date.now();
+  try {
+  const [catalogResponse, platformsResponse] = await Promise.all([fetch(cacheBustedUrl('./data/catalog.json', updated)), fetch(cacheBustedUrl('./data/platforms.json', updated))]);
+  if (!catalogResponse.ok || !platformsResponse.ok) throw new Error('catalog request failed');
   const catalog = await catalogResponse.json();
   state.platforms = await platformsResponse.json(); state.meta = catalog.meta; state.offers = catalog.offers.map(normalizeOffer);
   const summary = summarizeOffers(state.offers);
   $('#heroOffers').textContent = summary.offers; $('#heroStock').textContent = summary.stock; $('#heroProviders').textContent = summary.providers; $('#datasetCount').textContent = summary.offers; $('#allCount').textContent = summary.offers; $('#nvidiaCount').textContent = state.offers.filter((offer) => offer.chip === 'nvidia').length; $('#ascendCount').textContent = state.offers.filter((offer) => offer.chip === 'ascend').length;
-  $('#updatedAt').textContent = new Date(catalog.meta.updatedAt).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }).replace('/', '.'); $('#liveOfferCount').textContent = catalog.meta.liveOfferCount ?? state.offers.length; $('#rssCount').textContent = catalog.meta.rssItemCount ?? 0; $('#platformCount').textContent = state.platforms.length; $('#liveSources').textContent = (catalog.meta.sourceHealth ?? []).filter((item) => item.status === 'online').length; $('#nativeCount').textContent = state.offers.filter((offer) => offer.chip === 'ascend').length;
-  const models = [...new Set(state.offers.map((offer) => offer.gpu))].sort((a, b) => a.localeCompare(b)); $('#gpuSelect').insertAdjacentHTML('beforeend', models.map((model) => `<option value="${escapeHtml(model)}">${escapeHtml(model)}</option>`).join(''));
+  $('#updatedAt').textContent = new Date(catalog.meta.updatedAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); $('#liveOfferCount').textContent = catalog.meta.liveOfferCount ?? state.offers.length; $('#rssCount').textContent = catalog.meta.rssItemCount ?? 0; $('#platformCount').textContent = state.platforms.length; $('#liveSources').textContent = (catalog.meta.sourceHealth ?? []).filter((item) => item.status === 'online').length; $('#nativeCount').textContent = state.offers.filter((offer) => offer.chip === 'ascend').length;
+  const models = [...new Set(state.offers.map((offer) => offer.gpu))].sort((a, b) => a.localeCompare(b)); $('#gpuSelect').querySelectorAll('option:not(:first-child)').forEach((option) => option.remove()); $('#gpuSelect').insertAdjacentHTML('beforeend', models.map((model) => `<option value="${escapeHtml(model)}">${escapeHtml(model)}</option>`).join(''));
   render(); renderNetwork(); renderDirectory(); renderLiveLog();
+  if (refreshLabel) refreshLabel.textContent = `SYNC / ${new Date().toLocaleTimeString('zh-CN', { hour12: false })}`;
+  } finally { state.loading = false; }
 }
 
 function getVisibleOffers() { let visible = filterOffers(state.offers, state.filters); if (state.resultTab !== 'all') visible = visible.filter((offer) => offer.chip === state.resultTab); return sortOffers(visible, state.sort); }
@@ -56,4 +66,4 @@ function bindFilters() {
 function resetFilters() { state.filters = defaultFilters(); $('#searchInput').value = ''; $('#gpuSelect').value = '全部'; $('#memorySelect').value = '0'; $('#gpuCountSelect').value = '全部'; $('#interconnectSelect').value = '全部'; $('#stockRange').value = 0; $('#stockOutput').textContent = 0; $$('[data-filter] button').forEach((button) => button.classList.toggle('selected', button.dataset.value === '全部')); render(); }
 function updateClock() { $('#clock').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false }); }
 
-bindFilters(); updateClock(); setInterval(updateClock, 1000); loadData().catch((error) => { $('#results').innerHTML = `<div class="empty-state">数据加载失败：${escapeHtml(error.message)}</div>`; });
+bindFilters(); updateClock(); setInterval(updateClock, 1000); loadData().catch((error) => { $('#results').innerHTML = `<div class="empty-state">数据加载失败：${escapeHtml(error.message)}</div>`; const refreshLabel = $('#syncState'); if (refreshLabel) refreshLabel.textContent = 'SYNC / RETRYING'; }); setInterval(() => loadData({ silent: true }).catch(() => { const refreshLabel = $('#syncState'); if (refreshLabel) refreshLabel.textContent = 'SYNC / RETRYING'; }), AUTO_REFRESH_MS);
