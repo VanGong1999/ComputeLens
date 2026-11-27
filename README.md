@@ -44,19 +44,27 @@
 
 ![Cursor与Codex远程目录维护](docs/screenshots/commands-desktop.png)
 
-## 十二个页面，围绕租用决策组织
+### 模型选卡与库存提醒
+
+![模型选卡](docs/screenshots/recommend-desktop.png)
+
+![库存提醒](docs/screenshots/inventory-desktop.png)
+
+## 十四个页面，围绕租用决策组织
 
 | 页面 | 功能 |
 | --- | --- |
 | 资源市场 index.html | 每个型号的最低参考价；国内与海外分栏；按预算、显存、卡数、硬件、网络和软件筛选；分页、收藏、CSV |
 | 方案比价 compare.html | 最多四个方案、17 项维度；卡时费用、卡数与附加费用预算；模型显存估算；跨页保存选择 |
-| 费用计算器 calculator.html | 导入实际报价、整机数量校验、按时/包月、开机进位、存储保留、流量、附加费用、折扣税费、预算余额、方案链接与明细导出 |
+| 费用计算器 calculator.html | 导入实际报价、整机数量校验、按时/包月、开机进位、免费存储、优惠券抵扣、存储保留、流量、附加费用、折扣税费、预算余额、方案链接与明细导出 |
 | 显卡资料 gpus.html | 架构、显存类型、带宽、FP16/FP32、功耗、互联、形态、用途与限制；可分享的型号详情链接 |
 | 算力性价比 value.html | FP16 Tensor 稠密、FP32 峰值、显存容量三种独立单位成本排行；地区、按量与竞价筛选 |
 | 行情终端 terminal.html | 全部报价型号的最低/中位/最高价、报价数、最低价平台；真实历史与同来源涨跌 |
 | 平台对比 providers.html | 三平台并排核对计费、存储、网络、多卡、镜像、退款、发票和优惠；研究档案、完整目录及 plan.md / GPU价网覆盖核查 |
 | 优惠免费 deals.html | 免费卡时、学生认证、会员与充值优惠；资格、期限、限制和原文 |
 | 部署指南 guides.html | CUDA/CANN、torch_npu、vLLM、SGLang 版本资料；迁移与选型指南 |
+| 模型选卡 recommend.html | 输入参数规模、精度、上下文、并发与任务类型，按显存门槛和当前报价推荐 GPU；结果可带入费用计算器 |
+| 库存提醒 inventory.html | 按型号、显存、预算和供应商查看库存信号；区分官方实时 API、来源报告状态和历史快照；保存浏览器本地补货提醒 |
 | 工具导航 tools.html | vLLM、SGLang、模型仓库、国产生态与远程开发的官方入口，按类别和关键词搜索 |
 | 服务器命令 commands.html | GPU/NPU检查、SSH、传输、环境部署、Cursor/Codex目录检查、备份与按需删除；复制命令及官方依据 |
 | 库存工具 watch.html | 本地库存监控与可选租用脚本说明；密钥不进入网页 |
@@ -73,11 +81,13 @@
 
 ### GPU 费用计算器
 
-点击报价卡片的“计算费用”，可直接把来源价格和整机起租卡数带入 [费用计算器](https://vangong1999.github.io/ComputeLens/calculator.html)。也可以手动输入实际单价。GPU费、存储保留费、流量、开机附加费和一次性费用分别列出，额外折扣仅用于GPU部分，税费作用于折后小计。
+点击报价卡片的“计算费用”，可直接把来源价格和整机起租卡数带入 [费用计算器](https://vangong1999.github.io/ComputeLens/calculator.html)。也可以手动输入实际单价。GPU费、免费额度后的存储费、优惠券、流量、开机附加费和一次性费用分别列出，额外折扣仅用于GPU部分，税费作用于折后小计。
 
 按时模式假设每天一次开机，每次按所选计费粒度向上取整；包月模式输入真实包月单价，按完整30天周期估算。720小时的乘法不等于平台提供的正式包月价。存储保留天数独立于开机时间，未填写的额外费用按0计入，需自行核实。可复制包含所有输入的方案链接，也可导出JSON明细。
 
 ### 服务器命令与远程开发清理
+
+模型选卡页给出工程估算，不替代真实压测；库存提醒页不把历史报价冒充实时库存。只有带“官方实时 API”标记的记录才可作为实时库存信号；跨平台公开库存没有统一 API，登录或密钥保护的控制台仍需在供应商官网核对。
 
 命令页提供可复制示例，不连接服务器、不执行清理。使用前确认SSH目标、当前用户和路径。用户级 `.codex`、`.cursor`，项目内同名目录与 `.cursor-server` 远程运行时作用不同；配置、历史、认证和项目规则可能在其中，按指南先检查、备份，再选择明确目录执行交互式删除。自定义 `CODEX_HOME` 需要单独确认路径；删除目录不能替代云端密钥撤销。
 
@@ -168,7 +178,7 @@ npm run watch:gpu -- --config config/watch.example.json --dry-run
 
 | 路径 | 职责 |
 | --- | --- |
-| templates/sections.html、src/site-pages.mjs | 页面结构与十二页配置 |
+| templates/sections.html、src/site-pages.mjs | 页面结构与十四页配置 |
 | app.js、src/screens.mjs | 页面交互、快照加载、排名和资料展示 |
 | src/decision.mjs、src/market.mjs | 筛选、预算、排名和历史计算 |
 | scripts/build.mjs、src/recovery-script.mjs | 静态内容、内嵌数据、资产指纹与缓存恢复 |

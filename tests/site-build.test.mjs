@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {exe
 test('published pages contain a usable initial snapshot and versioned local assets',async()=>{
  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('../',import.meta.url),stdio:'pipe'});
  const root=new URL('../dist/',import.meta.url),pages=(await readdir(root)).filter(n=>n.endsWith('.html'));
- assert.equal(pages.length,12);
+ assert.equal(pages.length,14);
  for(const page of pages){const html=await readFile(new URL(page,root),'utf8');const asset=html.match(/type="module" src="(assets\/app\.[a-f0-9]{12}\.js)"/)?.[1];assert.ok(asset,page);const js=await readFile(new URL(asset,root),'utf8');assert.ok(!js.includes('bindFilters()'));const bootstrap=JSON.parse(html.match(/id="bootstrap" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.equal(bootstrap.schemaVersion,3);assert.ok(!html.includes('src="app.js"'));}
  const index=await readFile(new URL('index.html',root),'utf8');assert.ok(index.includes('class="offer"'));assert.ok(index.includes('平台官网'));assert.ok(!index.includes('正在加载完整目录，无需搜索。'));
  assert.ok(index.indexOf("window.addEventListener('error'")<index.indexOf('rel="stylesheet"'),'recovery must listen before CSS can fail');
@@ -14,6 +14,8 @@ test('published pages contain a usable initial snapshot and versioned local asse
  assert.deepEqual(site.catalog.meta.sourceHealth,catalog.meta.sourceHealth||[]);
  const providers=await readFile(new URL('providers.html',root),'utf8');assert.ok(providers.includes('报价检查时间'));assert.ok(providers.includes('报价采集状态'));
  const calculator=await readFile(new URL('calculator.html',root),'utf8');for(const label of ['GPU单价','存储保留天数','整机起租','calcResult','calcExport'])assert.ok(calculator.includes(label),label);
+ const recommend=await readFile(new URL('recommend.html',root),'utf8');for(const label of ['模型参数规模','recResults','recContext'])assert.ok(recommend.includes(label),label);
+ const inventory=await readFile(new URL('inventory.html',root),'utf8');for(const label of ['官方实时 API','invRefresh','invAlert'])assert.ok(inventory.includes(label),label);
  const toolbox=JSON.parse(await readFile(new URL('data/toolbox.json',root),'utf8'));
  assert.ok(toolbox.links.length>=20);assert.ok(toolbox.commands.length>=20);
  const tools=await readFile(new URL('tools.html',root),'utf8');for(const word of ['vLLM','SGLang','toolQuery'])assert.ok(tools.includes(word));
