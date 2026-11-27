@@ -1,0 +1,143 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "name": "RTX 4090 D 48G",
+      "gpu_model": "NVIDIA GeForce RTX 4090 D 48G",
+      "gpu_memory": 48,
+      "cpu_name": "AMD EPYC 7002",
+      "cpu_core": 14,
+      "memory": 120,
+      "system_disk": 100,
+      "system_disk_add_max": 192,
+      "data_disk": 100,
+      "data_disk_add_max": 256,
+      "price_per_hour": 259000000,
+      "price_per_hour_max": 259000000,
+      "expandable_price_per_hour": 1000000,
+      "min": 1,
+      "max": 1,
+      "data_center": [
+        {
+          "id": 1,
+          "name": "浙江一区",
+          "min": 1,
+          "max": 1,
+          "icon_name": "cu",
+          "icon_color": "#ef4444",
+          "bandwidth": 4100,
+          "storage_status": 1,
+          "only_one": true
+        }
+      ],
+      "prepaid": 1,
+      "price_daily": 5600000000,
+      "price_weekly": 36900000000,
+      "price_monthly": 154100000000,
+      "only_one": true
+    },
+    {
+      "name": "RTX 4090 48G",
+      "gpu_model": "NVIDIA GeForce RTX 4090 48G",
+      "gpu_memory": 48,
+      "cpu_name": "AMD EPYC 7002",
+      "cpu_core": 14,
+      "memory": 120,
+      "system_disk": 100,
+      "system_disk_add_max": 192,
+      "data_disk": 100,
+      "data_disk_add_max": 256,
+      "price_per_hour": 339000000,
+      "price_per_hour_max": 339000000,
+      "expandable_price_per_hour": 1000000,
+      "min": 1,
+      "max": 1,
+      "data_center": [
+        {
+          "id": 1,
+          "name": "浙江一区",
+          "min": 1,
+          "max": 1,
+          "icon_name": "cu",
+          "icon_color": "#ef4444",
+          "bandwidth": 4100,
+          "storage_status": 1,
+          "only_one": true
+        }
+      ],
+      "prepaid": 1,
+      "price_daily": 8200000000,
+      "price_weekly": 48400000000,
+      "price_monthly": 201800000000,
+      "only_one": true
+    },
+    {
+      "name": "RTX 4090 D",
+      "gpu_model": "NVIDIA GeForce RTX 4090 D",
+      "gpu_memory": 24,
+      "cpu_name": "AMD EPYC 7002",
+      "cpu_core": 14,
+      "memory": 56,
+      "system_disk": 100,
+      "system_disk_add_max": 192,
+      "data_disk": 100,
+      "data_disk_add_max": 256,
+      "price_per_hour": 159000000,
+      "price_per_hour_max": 159000000,
+      "expandable_price_per_hour": 1000000,
+      "min": 1,
+      "max": 4,
+      "data_center": [
+        {
+          "id": 1,
+          "name": "浙江一区",
+          "min": 1,
+          "max": 4,
+          "icon_name": "cu",
+          "icon_color": "#ef4444",
+          "bandwidth": 4100,
+          "storage_status": 1
+        }
+      ],
+      "prepaid": 1,
+      "price_daily": 3400000000,
+      "price_weekly": 22700000000,
+      "price_monthly": 94600000000
+    },
+    {
+      "name": "RTX 4090",
+      "gpu_model": "NVIDIA GeForce RTX 4090",
+      "gpu_memory": 24,
+      "cpu_name": "AMD EPYC 7002",
+      "cpu_core": 14,
+      "memory": 48,
+      "system_disk": 100,
+      "system_disk_add_max": 192,
+      "data_disk": 100,
+      "data_disk_add_max": 256,
+      "price_per_hour": 189000000,
+      "price_per_hour_max": 189000000,
+      "expandable_price_per_hour": 1000000,
+      "min": 1,
+      "max": 5,
+      "data_center": [
+        {
+          "id": 1,
+          "name": "浙江一区",
+          "min": 1,
+          "max": 5,
+          "icon_name": "cu",
+          "icon_color": "#ef4444",
+          "bandwidth": 4100,
+          "storage_status": 1
+        }
+      ],
+      "prepaid": 2,
+      "price_daily": 4100000000,
+      "price_weekly": 27000000000,
+      "price_monthly": 112500000000
+    }
+  ],
+  "status": "success",
+  "success": true
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "modal",
+    "status": 200,
+    "url": "https://modal.com/pricing",
+    "bytes": 401309,
+    "fetchedAt": "2026-11-27T16:26:24Z",
+    "fixture": "modal-extra.html",
+    "responseSha256": "d78cd9fed6f2f956b83aeca16ef4ddf8f74e3d7cae490550f6c1dce02d872440",
+    "fixtureSha256": "0d8ddfb49aa377b1d060d93aa7c65779d2124a8e8161b2c64523c65fb6c68687",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 11
+  },
+  {
+    "id": "beam",
+    "status": 200,
+    "url": "https://www.beam.cloud/pricing",
+    "bytes": 183139,
+    "fetchedAt": "2026-11-27T16:26:23Z",
+    "fixture": "beam-extra.html",
+    "responseSha256": "75983fda462b5bd63273d445cbe68c42bf0d95faa217e0a2b28fbee41eb63d2f",
+    "fixtureSha256": "b00dfd7f9ca862e4a02da0a0fede947675da03dd6eb98885fcd2c2fdd1abaf12",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 1
+  },
+  {
+    "id": "jarvislabs",
+    "status": 200,
+    "url": "https://jarvislabs.ai/pricing",
+    "bytes": 156217,
+    "fetchedAt": "2026-11-27T16:26:23Z",
+    "fixture": "jarvislabs-extra.html",
+    "responseSha256": "798eff7915f45b1eed7f84d9480d64314d6c2718abd6a19e6491e243a1ab8fde",
+    "fixtureSha256": "2628da7122e20cc90280244df86e7fdf9ac5ab60df4425d118348ac25782acbe",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 14
+  },
+  {
+    "id": "thundercompute",
+    "status": 200,
+    "url": "https://www.thundercompute.com/pricing",
+    "bytes": 257412,
+    "fetchedAt": "2026-11-27T16:26:23Z",
+    "fixture": "thundercompute-extra.html",
+    "responseSha256": "6f200987ed4707a09a63d2cd11a51348a1b93b9544728dadf3217b3ac92deb40",
+    "fixtureSha256": "380283707447eebf2ec8fb7abc9d1d474f6f35287a4f6fea2ddc448c76dc3e0f",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 4
+  },
+  {
+    "id": "salad",
+    "status": 200,
+    "url": "https://salad.com/pricing/",
+    "bytes": 40370,
+    "fetchedAt": "2026-11-27T16:26:23Z",
+    "fixture": "salad-extra.html",
+    "responseSha256": "b79b680d1bf00074d451e7942426e3fed6b08e4eff21b1849b19590835fa5211",
+    "fixtureSha256": "6d19c6b77a224709c2373a6b3a02defc685717e94a0f7e4067fa4e8864fc4e8a",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 68
+  },
+  {
+    "id": "paperspace",
+    "status": 200,
+    "url": "https://www.paperspace.com/pricing",
+    "bytes": 127225,
+    "fetchedAt": "2026-11-27T16:26:22Z",
+    "fixture": "paperspace-extra.html",
+    "responseSha256": "f55fdd9f941c8f338cfb08a1f27f4c7567e2667f86112d3dbeed45da66d9f3fe",
+    "fixtureSha256": "912a2a9aab13d7de93e2656857efd0da97aca8520478523f9cde5e24f28782d2",
+    "extraction": "Actual response GPU tables/cards only; scripts/styles/navigation removed; text unchanged; irrelevant styling/aria-hidden animations omitted. Salad table preserves original optional closing tags.",
+    "offerCount": 10
+  }
+]

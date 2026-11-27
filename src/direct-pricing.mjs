@@ -50,10 +50,10 @@ export function normalizeDirect(raw,adapter,platform={},collectedAt,fx={}){
    originalHourly:raw.hourly,originalCurrency:raw.currency,exchangeRate:rate,exchangeRateDate:raw.currency==='CNY'?null:fx.date,exchangeRateSource:raw.currency==='CNY'?null:fx.sourceUrl,
    notes:[raw.notes,'官方公开价格；采集时间为本站观察时间，库存与结算以官方控制台为准。',raw.currency==='CNY'?null:`原价 ${raw.hourly} ${raw.currency}/卡时；按 ${fx.date} 参考汇率 1 ${raw.currency} = ${rate} CNY 换算，未计支付换汇费用。`].filter(Boolean).join('；')};
 }
-export async function collectDirect({adapters,platforms=[],get=url=>fetchOfficialResource(url),fx={},concurrency=4,now=new Date().toISOString(),onProgress=()=>{}}){
+export async function collectDirect({adapters,platforms=[],get=(url,options)=>fetchOfficialResource(url,options),fx={},concurrency=4,now=new Date().toISOString(),onProgress=()=>{}}){
  const results=await mapLimit(adapters,concurrency,async adapter=>{
    const observations=[];
-   const trackedGet=async url=>{const result=await get(url);const {text,...observation}=result;observations.push(observation);return result;};
+   const trackedGet=async (url,options)=>{const result=await get(url,options);const {text,...observation}=result;observations.push(observation);return result;};
    const health={name:adapter.provider,adapter:adapter.id,url:adapter.url,stage:'official-price',sourceKind:adapter.kind,checkedAt:now,parsedOfferCount:0};
    try{
      let raw,collectedAt;

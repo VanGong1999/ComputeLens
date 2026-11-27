@@ -1,4 +1,6 @@
-export function sitePages(template){
+import {utilityPages} from './utility-pages.mjs';
+import {coveragePanel} from './coverage-view.mjs';
+export function sitePages(template,toolbox,audit){
  const slice=(a,b)=>template.slice(template.indexOf(a),template.indexOf(b));
  const market=slice('<section id="market">','<section id="compare"');
  const compare=slice('<section id="compare"','<section class="panel compare-panel" id="resource-map"');
@@ -7,7 +9,7 @@ export function sitePages(template){
  const guides=slice('<section id="ecosystem"','<footer>');
  const filters=`<div class="page-controls"><label>地区<select id="scopeRegion"><option value="all">全部地区</option><option value="domestic">国内</option><option value="overseas">海外</option></select></label><label>计费<select id="scopeBilling"><option value="all">全部（含竞价）</option><option value="ondemand">按量</option><option value="spot">竞价 / 抢占</option></select></label></div>`;
  const table=(headers,id)=>`<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody id="${id}"></tbody></table></div>`;
- return [
+ const pages=[
  {file:'index.html',key:'market',name:'资源市场',eyebrow:'FIND YOUR NEXT GPU',title:'先看低价，再选适合你的算力。',desc:'按型号汇总最低参考价，国内与海外分别比较。无需搜索，打开即展示已采集的数据。',body:`<div id="metrics" class="metrics"></div><section class="panel lowest-panel"><div class="section-title"><h2>各卡型最低参考价</h2><a href="terminal.html">查看全部型号行情 →</a></div><div class="page-controls"><input id="lowestSearch" placeholder="快速找型号，如 4090 / H100" aria-label="查找最低价型号"><select id="lowestRegion" aria-label="最低价地区"><option value="all">全部地区</option><option value="domestic">国内</option><option value="overseas">海外</option></select><span id="lowestCount" class="hint"></span></div><div id="lowestGrid" class="lowest-grid"></div></section>${market}`},
  {file:'compare.html',key:'compare',name:'方案比价',eyebrow:'COMPARE & PLAN',title:'把费用与配置，放在同一张表里。',desc:'收藏与对比跨页面保存。从资源市场勾选最多 4 个方案，再按任务时长估算预算。',body:compare},
  {file:'gpus.html',key:'gpus',name:'显卡资料',eyebrow:'GPU / NPU ENCYCLOPEDIA',title:'看懂显卡，再决定租哪张。',desc:'架构、显存、带宽、精度、功耗、互联与适用任务。性能数值区分理论峰值与实测，变体未知时不强行对应。',body:`<div class="page-controls"><label>型号 / 架构 / 工作负载<input id="gpuQuery" type="search" placeholder="4090、H100、推理、训练…"></label><label>厂商<select id="gpuVendor"><option value="all">全部</option><option value="nvidia">NVIDIA</option><option value="amd">AMD</option><option value="ascend">Ascend / 昇腾</option><option value="未核实">待核实规格</option></select></label></div><p id="gpuSummary" class="hint"></p><div id="gpuCards" class="cards"></div><div id="gpuPages" class="pagination"></div>`},
@@ -18,4 +20,8 @@ export function sitePages(template){
  {file:'guides.html',key:'guides',name:'部署指南',eyebrow:'BUILD & MIGRATE',title:'从模型选型，到国产算力迁移。',desc:'版本化的软件生态资料、官方教程和隐性成本说明。没有运行验证的环境组合不会标为实测通过。',body:guides},
  {file:'watch.html',key:'watch',name:'库存工具',eyebrow:'WATCH & RESERVE',title:'有卡时及时发现，租用时控制预算。',desc:'本地运行库存脚本，密钥只放环境变量。先查看匹配与费用，再选择是否开启真实租用。',body:`<div class="cards"><article class="card"><h3>1 · 设置筛选条件</h3><p>填写 GPU 型号、最低显存、卡数和每小时预算。聚合快照只能提供线索；真正创建实例前需要供应商 API 确认。</p></article><article class="card"><h3>2 · 先执行观察模式</h3><p>默认只监控和输出匹配结果。轮询包含时间上限、退避和频率限制，适合本地或自己的服务器持续运行。</p></article><article class="card"><h3>3 · 显式开启租用</h3><p>填写账户、镜像和预算后，使用工具文档指定的执行参数。请求结果不确定时停止，不自动重复创建。</p></article></div><section class="panel compare-panel"><h2>使用脚本</h2><pre><code>node scripts/watch-gpu.mjs --help</code></pre><p>先阅读仓库文档，并复制示例配置。浏览器端不保存云平台密钥，也不代替用户执行租用。</p><div class="links"><a href="https://github.com/VanGong1999/ComputeLens/blob/main/docs/gpu-watcher.md" target="_blank" rel="noopener">完整工具使用说明 ↗</a> · <a href="https://github.com/VanGong1999/ComputeLens/blob/main/config/watch.example.json" target="_blank" rel="noopener">示例配置 ↗</a></div></section>`}
  ];
+ const utility=utilityPages(toolbox);
+ const providers=pages.find(p=>p.key==='providers');providers.body='<section id="coverageAudit" class="panel utility-panel">'+coveragePanel(audit)+'</section>'+providers.body;
+ pages.splice(2,0,utility[0]);pages.splice(pages.length-1,0,...utility.slice(1));
+ return pages;
 }

@@ -4,6 +4,7 @@ export const SOURCES = {
   rent: 'https://rentgpu.link/api/prices',
   rentHome: 'https://rentgpu.link/',
   summary: 'https://gpuprice.cn/prices.json',
+  gpuHome: 'https://gpuprice.cn/',
   directory: 'https://gpuprice.cn/platforms'
 };
 const AGGREGATORS = new Set(['rentgpu.link', 'gpuprice.cn']);
@@ -127,7 +128,7 @@ export function parseRentPrices(payload, platformBySlug = new Map()) {
   });
   return { offers, errors, citation: payload.citation ?? null, upstreamMeta: payload.meta };
 }
-export function parseDirectory(html, base) {
+export function parseDirectory(html, base, { includeCounts = false } = {}) {
   const seen = new Set();
   return all(htmlTree(html), n => n.tag === 'a' && hasClass(n, 'platform-grid')).flatMap(n => {
     const pageUrl = safeUrl(n.attrs.href, base);
@@ -135,7 +136,16 @@ export function parseDirectory(html, base) {
     const name = textOf(all(n, c => hasClass(c, 'cell-text'))[0]);
     if (!slug || !name || seen.has(slug)) return [];
     seen.add(slug);
-    return [{ slug, name, region: n.attrs['data-cn'] === '1' ? '国内' : n.attrs['data-gl'] === '1' ? '海外' : null, pageUrl }];
+    return [{ slug, name, region: n.attrs['data-cn'] === '1' ? '国内' : n.attrs['data-gl'] === '1' ? '海外' : null, pageUrl, ...(includeCounts ? { advertisedOffers: number(textOf(all(n, c => hasClass(c, 'count-col'))[0])) } : {}) }];
+  });
+}
+export function parsePlatformLinks(html, base = 'https://gpuprice.cn/') {
+  const seen = new Set();
+  return links(htmlTree(html), base).flatMap(link => {
+    const url = new URL(link.url), slug = url.pathname.match(/^\/platform\/([^/]+)\/?$/)?.[1];
+    if (url.origin !== new URL(base).origin || !slug || seen.has(slug)) return [];
+    seen.add(slug);
+    return [{ slug, pageUrl: link.url, name: str(link.attrs.title) ?? str(link.text) }];
   });
 }
 export function parsePlatformPage(html, pageUrl, platform = {}) {
@@ -143,36 +153,69 @@ export function parsePlatformPage(html, pageUrl, platform = {}) {
   const official = found.find(n => /去官网|访问官网|官方网站|官网直达/.test(n.text) && !AGGREGATORS.has(new URL(n.url).hostname));
   const pageUpdatedAt = timestamp(jsonLd(html).find(n => n['@type'] === 'WebPage')?.dateModified);
   const description = inspectHomepage(html, pageUrl).description;
+  const intro = all(root, n => n.tag === 'p' && hasClass(n, 'lede')).map(n => textOf(n)).join(' ');
+  const pagePriceType = /今天读到\s*\d+\s*种显卡的按量价/.test(intro) ? 'ondemand'
+    : /今天读到\s*\d+\s*种显卡的(?:包月|长租|按周|按天)/.test(intro) ? 'term'
+    : /暂未读到.*公开价格/.test(intro) ? 'no-public-price' : 'unknown';
   const rows = all(root, n => n.tag === 'a' && hasClass(n, 'platform-offer-grid') && hasClass(n, 'row'));
-  const offers = [], errors = [];
-  if (rows.length && platform.priceBasis !== 'per-gpu-hour') {
-    errors.push({ source: pageUrl, stage: 'parse', message: 'Skipped prices: per-GPU-hour billing basis not established by source unit declaration' });
-    return { url: official?.url ?? null, description, offers, errors, pageUpdatedAt };
-  }
+  const offers = [], errors = [], exclusions = [];
+  const exclude = (reason, gpu, notes, sourceUrl) => exclusions.push({ reason, gpu, notes, sourceUrl });
   for (const row of rows) {
     const cells = row.children.filter(n => typeof n !== 'string' && n.tag === 'span');
     const gpu = textOf(cells[0], n => hasClass(n, 'note'));
     const priceText = textOf(cells[1]);
-    const hourly = number(priceText.match(/^[≈~]?\s*[¥￥]\s*([\d,]+(?:\.\d+)?)/)?.[1]?.replaceAll(',', ''));
+    const hourly = number(priceText.match(/^[≈~]?\s*[¥￥]\s*(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:\/(?:时|小时))?$/)?.[1]?.replaceAll(',', ''));
     const sourceUrl = safeUrl(row.attrs.href, pageUrl);
-    if (!gpu || hourly === null || !sourceUrl) { errors.push({ source: pageUrl, stage: 'parse', message: 'Rejected malformed platform price row' }); continue; }
+    const notes = all(cells[0] ?? { attrs: {}, children: [] }, n => hasClass(n, 'note')).map(n => textOf(n)).join('；');
+    if (!gpu || hourly === null || !sourceUrl) {
+      errors.push({ source: pageUrl, stage: 'parse', message: 'Rejected malformed platform price row' });
+      exclude('invalid-row', gpu, notes, sourceUrl); continue;
+    }
+    if (platform.priceBasis !== 'per-gpu-hour') {
+      exclude('unproven-unit', gpu, notes, sourceUrl); continue;
+    }
+    // The page explicitly distinguishes hourly on-demand rows from term prices.
+    // A monthly option mentioned in an on-demand row is not that row's price.
+    const termNote = /包月|月租|长租|按周|按天|包日|包年|按年/i.test(notes);
+    if (pagePriceType === 'term' || termNote && (pagePriceType !== 'ondemand' || /折算|换算/.test(notes))) {
+      exclude('term-conversion', gpu, notes, sourceUrl); continue;
+    }
+    if (/spot|抢占|竞价/i.test(notes)) { exclude('spot-not-supported', gpu, notes, sourceUrl); continue; }
+    // Hardware phrases such as 单卡显存 are not price-unit evidence. Require
+    // affirmative pricing/conversion language, and let negation override it.
+    const unitNote = notes.replace(/\s+/g, '');
+    const negatedNormalization = /(?:尚未|还未|暂未|并未|未|没有|未经|不(?:再|会|能|可)?)[^，。；;]{0,12}(?:折算|换算|归一化)|(?:不是|并非|并不代表|不代表|不按|非)(?:每卡|单卡)(?:价|计价)/.test(unitNote);
+    const perCard = /(?:已|已经)(?:折算|换算|归一化)(?:成|为|到)(?:每卡|单卡)|(?:按|以)(?:每卡|单卡)(?:价格|价)(?:列出|列示|展示|标注|计价|计费)|整机(?:价格|价)[^，。；;]{0,40}[÷/]卡数/.test(unitNote);
+    // These are the source's on-demand shorthand notes. The displayed rate
+    // is already normalized; retain it without dividing by GPU count again.
+    const normalizedBundle = pagePriceType === 'ondemand' && /\d+卡整机折算/.test(unitNote);
+    const normalizedSeconds = pagePriceType === 'ondemand' && /按秒计费/.test(unitNote) && /已(?:经)?(?:折算|换算)/.test(unitNote);
+    if (negatedNormalization || /整机|整台独立服务器/.test(notes) && !(perCard || normalizedBundle)
+      || /折算|换算/.test(notes) && !(perCard || normalizedBundle || normalizedSeconds)) {
+      exclude('unproven-unit', gpu, notes, sourceUrl); continue;
+    }
+    const bundle = notes.match(/(?:官网报\s*)?(\d+)\s*卡整机|整机\s*(\d+)\s*卡/);
+    const gpuCount = bundle ? number(bundle[1] ?? bundle[2]) : null;
     const stockText = textOf(cells.find(n => hasClass(n, 'stock-col')));
     const count = stockText.match(/^(\d+)\s*(张|卡|块)$/)?.[1];
     const stock = count === undefined ? null : Number(count);
-    const notes = textOf(all(cells[0], n => hasClass(n, 'note'))[0]);
-    // This adapter only handles explicit per-GPU on-demand rows. Monthly, spot and
-    // estimated "continuous 30 days" sections cannot silently enter this price basis.
-    if (/包月|长租|已折算|整机|spot|抢占|竞价/i.test(notes)) continue;
     offers.push({ ...blankOffer(), id: `gpuprice-${hash(sourceUrl.startsWith(`${pageUrl}/`) ? sourceUrl : `${pageUrl}|${sourceUrl}`)}`, provider: platform.name ?? null,
       providerUrl: official?.url ?? null, region: platform.region ?? null, gpu,
       memory: number(gpu.match(/\b(\d+)\s*GB\b/i)?.[1]), hourly, stock,
+      gpuCount: gpuCount > 0 ? gpuCount : null, ...(gpuCount > 0 ? { minGpuCount: gpuCount } : {}),
       availability: stock === null ? null : stock > 0 ? 'available' : 'unavailable', chip: chipOf(gpu),
-      priority: platform.priority ?? 'P1', tags: ['二手报价'], source: 'gpuprice.cn (secondhand)', sourceUrl,
+      priority: platform.priority ?? 'P1', tags: ['二手报价'], source: 'gpuprice.cn (secondhand)', sourceKind: 'aggregate', sourceUrl,
       sourcePlatformUrl: pageUrl, status: 'reference', priceType: 'ondemand',
-      notes: [notes, 'GPU价网公开平台页二手报价；逐条抓取时间未公开；连续30天金额为估算，非包月报价。', pageUpdatedAt ? `上游页面更新时间：${pageUpdatedAt}` : null, description].filter(Boolean).join('；')
+      unitEvidence: { sourceUrl: platform.unitSourceUrl ?? SOURCES.summary, declaredBasis: platform.priceBasis, pagePriceType, normalizationNote: notes || null },
+      notes: [notes, gpuCount > 1 ? `上游每卡时价对应 ${gpuCount} 卡整机购买约束，不代表可单独购买一张卡` : null,
+        'GPU价网公开平台页二手报价；逐条抓取时间未公开；连续30天金额为估算，非包月报价。',
+        pageUpdatedAt ? `上游页面更新时间：${pageUpdatedAt}` : null, description].filter(Boolean).join('；')
     });
   }
-  return { url: official?.url ?? null, description, offers, errors, pageUpdatedAt };
+  if (rows.length && platform.priceBasis !== 'per-gpu-hour') errors.push({ source: pageUrl, stage: 'parse', message: 'Skipped prices: per-GPU-hour billing basis not established by source unit declaration' });
+  const priceAudit = { pagePriceType, candidateRows: rows.length, acceptedRows: offers.length,
+    excludedRows: exclusions.length, reasons: Object.fromEntries([...new Set(exclusions.map(e => e.reason))].sort().map(reason => [reason, exclusions.filter(e => e.reason === reason).length])) };
+  return { url: official?.url ?? null, description, offers, errors, exclusions, priceAudit, pageUpdatedAt };
 }
 export async function mapLimit(items, concurrency, task) {
   if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('Concurrency must be a positive integer');
@@ -182,7 +225,7 @@ export async function mapLimit(items, concurrency, task) {
   }));
   return results;
 }
-export async function fetchResource(url, { fetchImpl = fetch, timeoutMs = 10000, maxBytes = 4 * 1024 * 1024 } = {}) {
+export async function fetchResource(url, { fetchImpl = fetch, timeoutMs = 10000, maxBytes = 4 * 1024 * 1024, method = 'GET', headers = {}, body } = {}) {
   const checkedAt = new Date().toISOString();
   const base = { url, checkedAt, finalUrl: url, httpStatus: null, text: '', error: null };
   if (!safeUrl(url)) return { ...base, status: 'unknown-url' };
@@ -190,7 +233,7 @@ export async function fetchResource(url, { fetchImpl = fetch, timeoutMs = 10000,
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let reader;
   try {
-    const response = await fetchImpl(url, { signal: controller.signal, redirect: 'follow', headers: { 'user-agent': 'Compute-Insight/2.0 (public-source catalog; bounded crawler)', accept: 'text/html,application/json,application/rss+xml,application/atom+xml;q=0.9,*/*;q=0.5' } });
+    const response = await fetchImpl(url, { method, body, signal: controller.signal, redirect: 'follow', headers: { 'user-agent': 'Compute-Insight/2.0 (public-source catalog; bounded crawler)', accept: 'text/html,application/json,application/rss+xml,application/atom+xml;q=0.9,*/*;q=0.5', ...headers } });
     base.finalUrl = response.url || url; base.httpStatus = response.status;
     if (!response.ok) { await response.body?.cancel(); return { ...base, status: `http-${response.status}`, error: `HTTP ${response.status}` }; }
     if (Number(response.headers.get('content-length')) > maxBytes) { await response.body?.cancel(); return { ...base, status: 'too-large', error: `Response exceeds ${maxBytes} bytes` }; }
@@ -231,7 +274,7 @@ const aliases = new Map([
   ['UCloud 优刻得', 'UCloud'], ['Lambda（美国）', 'Lambda'], ['RunPod（美国）', 'RunPod'], ['Vast.ai（美国）', 'Vast.ai'],
   ['PPIO', 'PPIO 派欧云'], ['JYgpu极智算', '极智算'], ['CANNLab', 'CANNLab']
 ]);
-const canonicalName = name => /on[el]*linkai|万联易算/i.test(name) ? 'OneLinkAI 万联易算' : /modelscope|modescope/i.test(name) ? 'ModelScope 魔搭' : aliases.get(name) ?? name;
+export const canonicalName = name => /on[el]*linkai|万联易算/i.test(name) ? 'OneLinkAI 万联易算' : /modelscope|modescope/i.test(name) ? 'ModelScope 魔搭' : aliases.get(name) ?? name;
 // Supplementary identities verified from public pages, never guessed domains.
 // The registry records requested coverage, not fabricated free/paid offers.
 const supplemental = [
@@ -275,8 +318,8 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
     errors.push({ source: url, stage, status: 'invalid-data', message: error.message });
     const health = sourceHealth.find(h => h.url === url); if (health) health.status = 'invalid-data';
   }
-  const [rentResponse, summaryResponse, directoryResponse, rentHome] = await mapLimit([
-    [SOURCES.rent, 'GPU算力雷达 API'], [SOURCES.summary, 'GPU价网市场摘要'], [SOURCES.directory, 'GPU价网平台目录'], [SOURCES.rentHome, 'GPU算力雷达首页']
+  const [rentResponse, summaryResponse, directoryResponse, rentHome, gpuHome] = await mapLimit([
+    [SOURCES.rent, 'GPU算力雷达 API'], [SOURCES.summary, 'GPU价网市场摘要'], [SOURCES.directory, 'GPU价网平台目录'], [SOURCES.rentHome, 'GPU算力雷达首页'], [SOURCES.gpuHome, 'GPU价网首页']
   ], concurrency, ([url, name]) => get(url, name, 'source'));
   let rentPayload = null, rentParsed = null, marketSummary = null;
   if (rentResponse.status === 'online') try {
@@ -290,9 +333,14 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
   } catch (error) { invalid(SOURCES.summary, 'parse', error); }
   let directory = [];
   if (directoryResponse.status === 'online') {
-    directory = parseDirectory(directoryResponse.text, SOURCES.directory);
+    directory = parseDirectory(directoryResponse.text, SOURCES.directory, { includeCounts: true });
     if (!directory.length) invalid(SOURCES.directory, 'parse', new Error('No platform directory rows recognized'));
   }
+  const directorySnapshot = { sourceUrl: SOURCES.directory, checkedAt: directoryResponse.checkedAt,
+    status: directoryResponse.status === 'online' && !directory.length ? 'invalid-data' : directoryResponse.status,
+    entries: directory.map(entry => ({ ...entry })),
+    homepage: { sourceUrl: SOURCES.gpuHome, checkedAt: gpuHome.checkedAt, status: gpuHome.status,
+      platforms: gpuHome.status === 'online' ? parsePlatformLinks(gpuHome.text, SOURCES.gpuHome) : [] } };
   onProgress(`Discovered ${directory.length} GPU价网 platforms; rentgpu ${rentPayload?.offers.length ?? 0} source offers.`);
   const directoryNames = new Set();
   directory = directory.map(p => {
@@ -314,7 +362,7 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
     if (parsed.description) platform.description = parsed.description;
     errors.push(...parsed.errors);
     const health = sourceHealth.find(h => h.url === entry.pageUrl);
-    Object.assign(health, { officialUrl: parsed.url, parsedOfferCount: parsed.offers.length, pageUpdatedAt: parsed.pageUpdatedAt });
+    Object.assign(health, { officialUrl: parsed.url, parsedOfferCount: parsed.offers.length, pageUpdatedAt: parsed.pageUpdatedAt, priceAudit: parsed.priceAudit, advertisedOfferCount: entry.advertisedOffers });
     return { entry, ...parsed };
   });
   onProgress(`Read ${directoryResults.filter(r => !r.failed).length} platform detail pages; resolving rentgpu official links.`);
@@ -408,9 +456,11 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
   let offers = [...(rentParsed?.offers ?? []), ...directoryResults.flatMap(r => r.offers)];
   const failedPages = new Set(directoryResults.filter(r => r.failed || r.errors?.length).map(r => r.entry.pageUrl));
   const failedProviders = new Set(directoryResults.filter(r => r.failed || r.errors?.length).map(r => canonicalName(r.entry.name)));
+  const currentIds = new Set(offers.map(o => o.id));
   // Only our versioned, attributed output is eligible for a stale fallback. Legacy
   // invented seeds must disappear even when every upstream request is failing.
   if (previous.meta?.ingestionVersion === 2) for (const old of previous.aggregateOffers ?? previous.offers ?? []) {
+    if (currentIds.has(old.id)) continue;
     const rentFailed = old.source === 'rentgpu.link' && !rentParsed;
     const gpuFailed = old.source === 'gpuprice.cn (secondhand)' && (!directory.length || failedPages.has(old.sourcePlatformUrl) || failedProviders.has(canonicalName(old.provider)) || [...failedPages].some(url => old.sourceUrl?.startsWith(`${url}/`)));
     if (rentFailed || gpuFailed) offers.push({ ...old, status: 'stale', notes: `${(old.notes ?? '').replace(/；本次来源抓取失败，保留历史报价与原始时间。/g, '')}；本次来源抓取失败，保留历史报价与原始时间。` });
@@ -419,7 +469,7 @@ export async function runIngestion({ registry = [], previous = {}, plan = '', kn
   platforms.sort((a, b) => a.priority.localeCompare(b.priority) || a.name.localeCompare(b.name, 'zh-CN'));
   sourceHealth.sort((a,b) => `${a.stage}:${a.url}`.localeCompare(`${b.stage}:${b.url}`));
   return finalizeIngestion({ platforms, catalog: {
-    meta: { updatedAt: now, ingestionVersion: 2, sourceHealth, rssItems, errors,
+    meta: { updatedAt: now, ingestionVersion: 2, sourceHealth, rssItems, errors, directorySnapshot,
       citations: [rentParsed?.citation ?? previous.meta?.citations?.find(c => c?.source === 'rentgpu.link'), marketSummary ? { source: 'GPU价网', source_url: 'https://gpuprice.cn/', license: marketSummary.license } : null].filter(Boolean),
       upstream: rentParsed?.upstreamMeta ?? null,
       coverage: { offers: offers.length, providersWithOffers: new Set(offers.map(o => o.provider)).size, platforms: platforms.length, officialUrls: platforms.filter(p => p.url).length, reachableHomepages: platforms.filter(p => p.status.startsWith('online')).length, unknownUrls: platforms.filter(p => !p.url).length, rentgpuOffers: offers.filter(o => o.source === 'rentgpu.link').length, gpupriceOffers: offers.filter(o => o.source === 'gpuprice.cn (secondhand)').length },

@@ -91,3 +91,15 @@ test('official GET retries transient failures once but never retries auth failur
  calls=0;const denied=await fetchOfficialResource('https://example.com',{fetchImpl:async()=>{calls++;return new Response('',{status:401});}});
  assert.equal(calls,1);assert.equal(denied.status,'http-401');
 });
+
+test('public read-only POST options reach transport through collector and retain bounds',async()=>{
+ const requests=[];
+ const options={method:'POST',headers:{'content-type':'application/json'},body:'{"group":null}'};
+ const adapter={id:'public-post',provider:'Public',url:'https://example.com/prices',kind:'official-api',async collect({get}){const r=await get(this.url,options);assert.equal(r.status,'online');return [{gpu:'RTX 4090',hourly:1.89,currency:'CNY',priceBasis:'per-gpu-hour',priceType:'ondemand'}];}};
+ const r=await collectDirect({adapters:[adapter],get:(url,request)=>fetchOfficialResource(url,{...request,timeoutMs:1000,fetchImpl:async(url,init)=>{requests.push({url,init});return new Response('{}');}})});
+ assert.equal(r.offers.length,1);assert.equal(requests.length,1);
+ assert.equal(requests[0].init.method,'POST');assert.equal(requests[0].init.body,options.body);
+ assert.equal(requests[0].init.headers['content-type'],'application/json');
+ assert.ok(requests[0].init.headers['user-agent'].includes('Compute-Insight'));
+ assert.ok(requests[0].init.signal instanceof AbortSignal);
+});

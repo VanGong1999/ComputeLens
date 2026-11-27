@@ -1,0 +1,106 @@
+{
+  "code": 200,
+  "msg": "查询成功",
+  "data": [
+    {
+      "code": "mtt-s4000",
+      "name": "摩尔线程 S4000 / 48GB",
+      "type": "GPU",
+      "vendor": "mthreads.com/gpu",
+      "order": 1,
+      "resourceAllocation": {
+        "cpuCores": 15,
+        "memoryGb": 100,
+        "systemDiskGb": 30,
+        "dataDiskGb": 50
+      },
+      "price": {
+        "lowestPrice": 0,
+        "highestPrice": 0,
+        "discount": 0,
+        "price": 198,
+        "strategy": "NORMAL"
+      }
+    },
+    {
+      "code": "1005",
+      "name": "L40S / 48G",
+      "type": "GPU",
+      "vendor": "nvidia.com/L40S_45GB",
+      "order": 2,
+      "resourceAllocation": {
+        "cpuCores": 24,
+        "memoryGb": 120,
+        "systemDiskGb": 30,
+        "dataDiskGb": 50
+      },
+      "price": {
+        "lowestPrice": 0,
+        "highestPrice": 0,
+        "discount": 0,
+        "price": 278,
+        "strategy": "NORMAL"
+      }
+    },
+    {
+      "code": "l40-48g",
+      "name": "L40 / 48G",
+      "type": "GPU",
+      "vendor": "nvidia.com/gpu",
+      "order": 3,
+      "resourceAllocation": {
+        "cpuCores": 14,
+        "memoryGb": 120,
+        "systemDiskGb": 30,
+        "dataDiskGb": 50
+      },
+      "price": {
+        "lowestPrice": 0,
+        "highestPrice": 0,
+        "discount": 0,
+        "price": 228,
+        "strategy": "NORMAL"
+      }
+    },
+    {
+      "code": "1002",
+      "name": "RTX 4090 / 24GB",
+      "type": "GPU",
+      "vendor": "nvidia.com/gpu",
+      "order": 4,
+      "resourceAllocation": {
+        "cpuCores": 12,
+        "memoryGb": 50,
+        "systemDiskGb": 30,
+        "dataDiskGb": 50
+      },
+      "price": {
+        "lowestPrice": 0,
+        "highestPrice": 0,
+        "discount": 0,
+        "price": 138,
+        "strategy": "NORMAL"
+      }
+    },
+    {
+      "code": "1006",
+      "name": "A100 / 80G",
+      "type": "GPU",
+      "vendor": "nvidia.com/gpu",
+      "order": 5,
+      "resourceAllocation": {
+        "cpuCores": 12,
+        "memoryGb": 120,
+        "systemDiskGb": 30,
+        "dataDiskGb": 50
+      },
+      "price": {
+        "lowestPrice": 0,
+        "highestPrice": 0,
+        "discount": 0,
+        "price": 599,
+        "strategy": "NORMAL"
+      }
+    }
+  ]
+}

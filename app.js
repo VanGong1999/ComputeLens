@@ -1,6 +1,7 @@
 import {selectOffers,estimateCost,number,safeUrl,csvExport,matchesGpuFamily} from './src/decision.mjs';
 import {sourceCoverage,sourceBadge,bundleBadge,sourceSummary,sourceRows,originalTimeLabel,originalPricing,quoteLinks,platformCard} from './src/presentation.mjs';
 import {renderExtra,bindExtra,gpuDetail} from './src/screens.mjs';
+import {renderUtilities,bindUtilities} from './src/utility-screens.mjs';
 const $=s=>document.querySelector(s);
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const show=v=>v===null||v===undefined||v===''||(Array.isArray(v)&&!v.length)?'未披露':e(Array.isArray(v)?v.join(' · '):v);
@@ -20,12 +21,12 @@ function applySnapshot(data){
  if(data.schemaVersion!==3||!Array.isArray(data.catalog?.offers)||!Array.isArray(data.platforms))throw Error('快照结构无效');
  const c=data.catalog;
  if(c.offers.some(o=>o.currency!=='CNY'||o.priceBasis!=='per-gpu-hour'))throw Error('报价币种或计费单位无效');
- state.offers=c.offers;state.platforms=data.platforms;state.meta=c.meta||{};state.knowledge=data.knowledge||{};state.specs=data.specs||{gpus:[]};state.profiles=data.profiles||{providers:[]};if(data.history)state.history=data.history;
+ state.offers=c.offers;state.platforms=data.platforms;state.meta=c.meta||{};state.knowledge=data.knowledge||{};state.toolbox=data.toolbox??state.toolbox??{links:[],commands:[]};state.audit=data.audit??state.audit;state.specs=data.specs||{gpus:[]};state.profiles=data.profiles||{providers:[]};if(data.history)state.history=data.history;
  if($('#gpu')){const old=$('#gpu').value;$('#gpu').innerHTML='<option>全部</option>'+[...new Set(c.offers.map(o=>o.gpu))].sort().map(g=>'<option>'+e(g)+'</option>').join('');$('#gpu').value=[...$('#gpu').options].some(o=>o.value===old)?old:'全部';}
  // A cached HTML snapshot may predate a selected offer; do not erase user choices.
  $('#updatedAt').textContent='快照任务时间：'+date(c.meta?.updatedAt);
 }
-function renderAll(){renderMetrics();renderMarket();renderCompare();renderDirectory();renderKnowledge();renderExtra(state);}
+function renderAll(){renderMetrics();renderMarket();renderCompare();renderDirectory();renderKnowledge();renderExtra(state);renderUtilities(state);}
 async function load(){
  if(state.loading)return;state.loading=true;$('#refresh').disabled=true;$('#syncState').textContent='● 保留当前快照 · 后台检查中';
  try{const data=await read('./data/site.json');if(Date.parse(data.catalog?.meta?.updatedAt)>=Date.parse(state.meta.updatedAt)||!state.offers.length){applySnapshot(data);persist('computelens-snapshot-v3',data);}renderAll();$('#syncState').textContent='● 快照已同步 · 5 分钟后检查';$('#loadWarning').hidden=true;
@@ -43,7 +44,7 @@ function providerUrl(o){return safeUrl(o.providerUrl)||safeUrl(state.platforms.f
 const typeName=t=>({ondemand:'按量',spot:'竞价 / 抢占',night:'夜间',monthly:'包月'}[t]||t||'计费待核实');
 function renderOffer(o){
  const stale=!o.updatedAt||!Number.isFinite(Date.parse(o.updatedAt))||Date.now()-Date.parse(o.updatedAt)>86400000||/stale|reference|seed/.test(o.status||'');
- return '<article class="offer"><div class="offer-head"><div><h3>'+e(o.gpu)+'</h3><div class="provider">'+e(o.provider)+'</div></div><div class="price">'+money(o.hourly)+'<small> / 卡时</small></div></div><div class="offer-spec"><span class="badge">'+show(o.memory)+' GB</span><span class="badge">'+e(typeName(o.priceType))+'</span><span class="badge">'+show(o.location||o.region)+'</span>'+(stale?'<span class="badge warn">参考 / 需复核</span>':'')+'</div><div class="offer-spec"><span class="badge">'+e(({available:'来源报告有货',scarce:'来源报告紧张',unavailable:'来源报告无货'}[o.availability])||'库存未披露')+'</span></div><p class="notes">'+e(o.notes||'配置、计费与活动条件请核对来源页面。')+'</p>'+sourceSummary(o)+'<div class="offer-actions"><label><input type="checkbox" data-compare="'+e(o.id)+'" '+(state.compare.has(o.id)?'checked':'')+'>加入对比</label><button data-favorite="'+e(o.id)+'" aria-label="收藏 '+e(o.provider)+' '+e(o.gpu)+'" aria-pressed="'+state.favorites.includes(o.id)+'">'+(state.favorites.includes(o.id)?'★':'☆')+'</button><button data-detail="'+e(o.id)+'">详细配置</button>'+quoteLinks(o,providerUrl(o))+'</div></article>';
+ return '<article class="offer"><div class="offer-head"><div><h3>'+e(o.gpu)+'</h3><div class="provider">'+e(o.provider)+'</div></div><div class="price">'+money(o.hourly)+'<small> / 卡时</small></div></div><div class="offer-spec"><span class="badge">'+show(o.memory)+' GB</span><span class="badge">'+e(typeName(o.priceType))+'</span><span class="badge">'+show(o.location||o.region)+'</span>'+(stale?'<span class="badge warn">参考 / 需复核</span>':'')+'</div><div class="offer-spec"><span class="badge">'+e(({available:'来源报告有货',scarce:'来源报告紧张',unavailable:'来源报告无货'}[o.availability])||'库存未披露')+'</span></div><p class="notes">'+e(o.notes||'配置、计费与活动条件请核对来源页面。')+'</p>'+sourceSummary(o)+'<div class="offer-actions"><label><input type="checkbox" data-compare="'+e(o.id)+'" '+(state.compare.has(o.id)?'checked':'')+'>加入对比</label><button data-favorite="'+e(o.id)+'" aria-label="收藏 '+e(o.provider)+' '+e(o.gpu)+'" aria-pressed="'+state.favorites.includes(o.id)+'">'+(state.favorites.includes(o.id)?'★':'☆')+'</button><button data-detail="'+e(o.id)+'">详细配置</button>'+quoteLinks(o,providerUrl(o))+'<a href="calculator.html?offer='+encodeURIComponent(o.id)+'">计算费用 →</a></div></article>';
 }
 function renderGraph(rows){
  if(!$('#resourceGraph'))return;
@@ -67,7 +68,7 @@ function renderCompare(){
  const hours=number($('#hours').value),cards=number($('#planCards').value),extra=number($('#extraCost').value);
  const cost=o=>hours===null||hours<=0||cards===null||cards<1||extra===null||extra<0?null:estimateCost(o,hours,cards);
  const fields=[['每卡每小时',o=>money(o.hourly)],['估算总费用',o=>'<span class="cost">'+(cost(o)===null?'无法估算':money(cost(o)+extra))+'</span>'],['正式包月报价',o=>money(o.monthly)],['单卡显存',o=>show(o.memory)+' GB'],['实例GPU数',o=>show(o.gpuCount)],['整机起租约束',o=>bundleBadge(o)||(number(o.minGpuCount)===1?'1 卡起租':'未披露')],['CPU 核 / 内存 GB / 磁盘 GB',o=>[show(o.cpu),show(o.ram),show(o.disk)].join(' / ')],['数据中心',o=>show(o.location||o.region)],['部署形态',o=>show(o.deployment)],['网络互联',o=>show(o.interconnect)],['软件栈',o=>show(o.framework)],['驱动 / CUDA / CANN',o=>[show(o.driver),show(o.cuda),show(o.cann)].join(' / ')],['多机训练',o=>o.multiNode===true?'支持':o.multiNode===false?'不支持':'未验证'],['库存',o=>number(o.stock)!==null?show(o.stock)+'（来源数量）':show(o.availability)],['计费类型',o=>e(typeName(o.priceType))],['计费与优惠条件',o=>show(o.notes)],['采集方式',sourceBadge],['报价来源',o=>show(o.source)],['本站采集时间',o=>date(o.collectedAt)],['报价观测／上游原始时间',o=>originalTimeLabel(o)+'：'+date(o.updatedAt)],['原币与折算',o=>e(originalPricing(o))],['补缺／历史保留原因',o=>sourceRows(o).find(([label])=>['聚合补缺原因','历史直采保留原因'].includes(label))?.[1]||'不适用'],['官方采集状态',o=>show(o.officialStatus)]];
- $('#comparison').innerHTML='<p class="hint">跨卡型的费用比较不代表性能比较。CPU、内存与存储未披露时，不推断为已包含；包月价不由小时价推算。整机报价按起租卡数的整数倍估算；例如 8 卡整机仅可按 8、16 等卡数计算，不满足约束时显示“无法估算”。</p><div class="table-wrap"><table><thead><tr><th>比较维度</th>'+rows.map(o=>'<th>'+e(o.provider)+'<br>'+e(o.gpu)+'<br>'+quoteLinks(o,providerUrl(o))+'</th>').join('')+'</tr></thead><tbody>'+fields.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(o=>'<td>'+fn(o)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ $('#comparison').innerHTML='<p><a href="calculator.html">打开完整费用计算器 →</a></p><p class="hint">跨卡型的费用比较不代表性能比较。CPU、内存与存储未披露时，不推断为已包含；包月价不由小时价推算。整机报价按起租卡数的整数倍估算；例如 8 卡整机仅可按 8、16 等卡数计算，不满足约束时显示“无法估算”。</p><div class="table-wrap"><table><thead><tr><th>比较维度</th>'+rows.map(o=>'<th>'+e(o.provider)+'<br>'+e(o.gpu)+'<br>'+quoteLinks(o,providerUrl(o))+'</th>').join('')+'</tr></thead><tbody>'+fields.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(o=>'<td>'+fn(o)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 let directoryPage=1;
 function renderDirectory(){
@@ -116,7 +117,7 @@ function start(){
   const embedded=JSON.parse($('#bootstrap').textContent);applySnapshot(embedded);
   const cached=saved('computelens-snapshot-v3',null);if(cached?.schemaVersion===3&&Date.parse(cached.catalog?.meta?.updatedAt)>Date.parse(state.meta.updatedAt)){try{applySnapshot(cached);}catch{}}
   const query=new URLSearchParams(location.search);if($('#gpu')&&[...$('#gpu').options].some(o=>o.value===query.get('gpu')))$('#gpu').value=query.get('gpu');if($('#memory')&&Number(query.get('memory'))>0)$('#memory').value=query.get('memory');
-  renderAll();bindExtra(state);memoryEstimate();
+  renderAll();bindExtra(state);bindUtilities(state);memoryEstimate();
   if(document.body.dataset.page==='gpus'&&query.get('gpu'))gpuDetail(state,query.get('gpu'));
   $('#syncState').textContent='● 已显示采集快照 · 无需等待网络';
  }catch(err){$('#loadWarning').hidden=false;$('#loadWarning').textContent='交互初始化失败，已保留静态快照。'+err.message;}

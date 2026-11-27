@@ -1,0 +1,998 @@
+{
+  "checkedAt": "2026-11-28T00:28:02+08:00",
+  "links": [
+    {
+      "id": "link-vllm",
+      "title": "vLLM serve CLI",
+      "category": "推理服务",
+      "description": "模型服务启动、网络绑定与并行参数；按实际安装版本核对。",
+      "url": "https://docs.vllm.ai/en/stable/cli/serve/",
+      "tags": [
+        "vLLM",
+        "推理",
+        "OpenAI API"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-sglang",
+      "title": "SGLang 启动教程",
+      "category": "推理服务",
+      "description": "SGLang 服务启动与请求示例，结合 Server Arguments 使用。",
+      "url": "https://docs.sglang.io/docs/basic_usage/send_request",
+      "tags": [
+        "SGLang",
+        "推理"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-pytorch",
+      "title": "PyTorch 安装与验证",
+      "category": "框架与驱动",
+      "description": "按操作系统、计算平台选择 PyTorch 安装方式并验证环境。",
+      "url": "https://pytorch.org/get-started/locally/",
+      "tags": [
+        "PyTorch",
+        "CUDA"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-cuda",
+      "title": "CUDA Toolkit 文档",
+      "category": "框架与驱动",
+      "description": "CUDA 安装、编程与版本说明；不要把驱动支持上限当作已安装 Toolkit。",
+      "url": "https://docs.nvidia.com/cuda/",
+      "tags": [
+        "CUDA",
+        "NVIDIA"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-smi",
+      "title": "NVIDIA System Management Interface",
+      "category": "监控诊断",
+      "description": "NVIDIA 设备、显存、进程与采样参数的官方说明。",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+      "tags": [
+        "nvidia-smi",
+        "GPU",
+        "监控"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-cann",
+      "title": "CANN 9.2.0 beta2 软件包版本查询",
+      "category": "昇腾生态",
+      "description": "带版本的 CANN 驱动、固件及软件包查询示例；不是对任意 910B 环境的兼容承诺。",
+      "url": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/920beta2/softwareinst/instg/instg_0064.html",
+      "tags": [
+        "CANN",
+        "Ascend",
+        "NPU"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-npu",
+      "title": "Ascend TorchNPU 官方仓库",
+      "category": "昇腾生态",
+      "description": "torch_npu 适配器与上游入口；使用对应发布版本的兼容矩阵。",
+      "url": "https://github.com/Ascend/pytorch",
+      "tags": [
+        "torch_npu",
+        "PyTorch",
+        "Ascend"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-vllmascend",
+      "title": "vLLM Ascend 文档",
+      "category": "昇腾生态",
+      "description": "Ascend 插件安装、模型教程与发布说明；需匹配芯片及整套软件版本。",
+      "url": "https://docs.vllm.ai/projects/ascend/en/latest/",
+      "tags": [
+        "vLLM",
+        "Ascend",
+        "CANN"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-sgascend",
+      "title": "SGLang Ascend 安装与组件版本表",
+      "category": "昇腾生态",
+      "description": "Ascend 专用组件版本表与部署路径；不能直接套用 CUDA 安装命令。",
+      "url": "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation",
+      "tags": [
+        "SGLang",
+        "Ascend",
+        "版本矩阵"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-hf",
+      "title": "Hugging Face Hub 文档",
+      "category": "模型资源",
+      "description": "模型卡、数据集、许可证和受限仓库访问说明。",
+      "url": "https://huggingface.co/docs/hub/index",
+      "tags": [
+        "Hugging Face",
+        "模型",
+        "数据集"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-hfcli",
+      "title": "Hugging Face CLI",
+      "category": "模型资源",
+      "description": "hf 下载工具、revision 和本地目录选项。",
+      "url": "https://huggingface.co/docs/huggingface_hub/guides/cli",
+      "tags": [
+        "Hugging Face",
+        "CLI",
+        "下载"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-ms",
+      "title": "ModelScope 官方仓库",
+      "category": "模型资源",
+      "description": "ModelScope 官方 SDK 仓库及社区文档入口。",
+      "url": "https://github.com/modelscope/modelscope",
+      "tags": [
+        "ModelScope",
+        "魔搭",
+        "模型"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-mscli",
+      "title": "ModelScope 命令行文档",
+      "category": "模型资源",
+      "description": "modelscope download 的模型、版本和保存路径参数。",
+      "url": "https://github.com/modelscope/modelscope/blob/master/docs/source/command.md",
+      "tags": [
+        "ModelScope",
+        "CLI",
+        "下载"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-docker",
+      "title": "Docker container stats",
+      "category": "环境与容器",
+      "description": "查看运行中容器的资源占用，核对内存统计口径。",
+      "url": "https://docs.docker.com/reference/cli/docker/container/stats/",
+      "tags": [
+        "Docker",
+        "容器",
+        "监控"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-nvcontainer",
+      "title": "NVIDIA Container Toolkit",
+      "category": "环境与容器",
+      "description": "NVIDIA GPU 容器运行支持与部署条件。",
+      "url": "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/",
+      "tags": [
+        "Docker",
+        "NVIDIA",
+        "GPU"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-conda",
+      "title": "Conda 环境管理",
+      "category": "环境与容器",
+      "description": "创建、切换、导出和维护独立环境。",
+      "url": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html",
+      "tags": [
+        "Conda",
+        "Python",
+        "环境"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-uv",
+      "title": "uv 虚拟环境",
+      "category": "环境与容器",
+      "description": "使用 uv 管理隔离的 Python 虚拟环境。",
+      "url": "https://docs.astral.sh/uv/pip/environments/",
+      "tags": [
+        "uv",
+        "Python",
+        "venv"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-venv",
+      "title": "Python venv",
+      "category": "环境与容器",
+      "description": "Python 标准库虚拟环境创建与激活说明。",
+      "url": "https://docs.python.org/3/library/venv.html",
+      "tags": [
+        "venv",
+        "Python"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-ssh",
+      "title": "OpenSSH ssh(1)",
+      "category": "远程运维",
+      "description": "OpenSSH 登录、跳板和端口转发选项，以客户端手册为准。",
+      "url": "https://man.openbsd.org/ssh",
+      "tags": [
+        "SSH",
+        "隧道",
+        "端口"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-rsync",
+      "title": "rsync 官方手册",
+      "category": "远程运维",
+      "description": "本地与 SSH 文件同步、预演和路径尾斜杠语义。",
+      "url": "https://download.samba.org/pub/rsync/rsync.1",
+      "tags": [
+        "rsync",
+        "同步",
+        "备份"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-tmux",
+      "title": "tmux Getting Started",
+      "category": "远程运维",
+      "description": "持久终端会话、分离与重新连接。",
+      "url": "https://github.com/tmux/tmux/wiki/Getting-Started",
+      "tags": [
+        "tmux",
+        "SSH",
+        "终端"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-nvtop",
+      "title": "nvtop 官方仓库",
+      "category": "监控诊断",
+      "description": "交互式加速器监控；可用后端取决于构建、驱动与权限。",
+      "url": "https://github.com/Syllo/nvtop",
+      "tags": [
+        "nvtop",
+        "GPU",
+        "NPU"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-codex",
+      "title": "Codex 配置与状态目录",
+      "category": "编辑器维护",
+      "description": "CODEX_HOME、用户配置与本地状态位置；包含的内容不只是缓存。",
+      "url": "https://developers.openai.com/codex/config-advanced/",
+      "tags": [
+        "Codex",
+        ".codex",
+        "清理"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-codexauth",
+      "title": "Codex 认证与凭据存储",
+      "category": "编辑器维护",
+      "description": "文件或系统凭据库的认证存储说明，删除目录不等于吊销凭据。",
+      "url": "https://developers.openai.com/codex/auth/",
+      "tags": [
+        "Codex",
+        "认证",
+        "密钥"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-cursor",
+      "title": "Cursor 自定义配置范围",
+      "category": "编辑器维护",
+      "description": "Cursor 用户目录中的技能、命令和 MCP 等配置范围。",
+      "url": "https://cursor.com/docs/customize-cursor",
+      "tags": [
+        "Cursor",
+        ".cursor",
+        "配置"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-cursorrules",
+      "title": "Cursor 项目规则",
+      "category": "编辑器维护",
+      "description": "项目 .cursor/rules 是可版本管理的规则，不是可随意清理的缓存。",
+      "url": "https://cursor.com/docs/rules",
+      "tags": [
+        "Cursor",
+        "规则",
+        "项目"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    },
+    {
+      "id": "link-cursorremote",
+      "title": "Cursor 远程网络排查",
+      "category": "编辑器维护",
+      "description": "远程连接与代理排查，区分本机功能与远程文件访问。",
+      "url": "https://cursor.com/help/troubleshooting/network",
+      "tags": [
+        "Cursor",
+        "Remote SSH",
+        "排查"
+      ],
+      "checkedAt": "2026-11-28T00:28:02+08:00"
+    }
+  ],
+  "commands": [
+    {
+      "id": "gpu-status",
+      "title": "查看 NVIDIA GPU 与显存",
+      "category": "监控诊断",
+      "description": "先看驱动与显存，再按两秒间隔采样设备利用率。",
+      "command": "nvidia-smi\nnvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv --loop=2",
+      "notes": "只查询，不更改功耗或驱动。Ctrl-C 停止采样；部分字段可能显示 N/A。CUDA Version 表示驱动支持的 CUDA 上限，不证明对应 Toolkit 已安装。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "NVIDIA System Management Interface",
+          "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "GPU",
+        "显存"
+      ]
+    },
+    {
+      "id": "npu-status",
+      "title": "查看 NPU 编号和驱动固件",
+      "category": "监控诊断",
+      "description": "读取 Ascend NPU 列表，再选择实际编号查看板卡版本。",
+      "command": "npu-smi info\nnpu-smi info -l\nnpu_id=\"0\"\nnpu-smi info -t board -i \"$npu_id\"",
+      "notes": "先把 0 改为列表中的实际 NPU ID。需要已安装驱动并有设备访问权限；无权限时联系管理员。版本查询语法取自 CANN 9.2.0 beta2 文档，其他版本需核对本机帮助。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "CANN 9.2.0 beta2 软件包版本查询",
+          "url": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/920beta2/softwareinst/instg/instg_0064.html"
+        }
+      ],
+      "tags": [
+        "Ascend",
+        "NPU",
+        "910B",
+        "驱动"
+      ]
+    },
+    {
+      "id": "gpu-interactive",
+      "title": "打开交互式加速器监控",
+      "category": "监控诊断",
+      "description": "观察设备和进程占用。",
+      "command": "nvtop",
+      "notes": "需要预装 nvtop；设备是否可见取决于编译后端、驱动及权限。仅观察，不使用交互界面的进程终止功能；按 q 退出。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "nvtop 官方仓库",
+          "url": "https://github.com/Syllo/nvtop"
+        }
+      ],
+      "tags": [
+        "nvtop",
+        "GPU",
+        "监控"
+      ]
+    },
+    {
+      "id": "cpu-topology",
+      "title": "查看 CPU 拓扑",
+      "category": "监控诊断",
+      "description": "查看核数、线程、架构和 NUMA 信息。",
+      "command": "lscpu",
+      "notes": "Linux util-linux 工具；虚拟机或容器看到的 CPU 拓扑可能与宿主机不同。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "util-linux lscpu 手册源码",
+          "url": "https://github.com/util-linux/util-linux/blob/master/sys-utils/lscpu.1.adoc"
+        }
+      ],
+      "tags": [
+        "CPU",
+        "NUMA",
+        "Linux"
+      ]
+    },
+    {
+      "id": "memory-pressure",
+      "title": "查看内存和运行压力",
+      "category": "监控诊断",
+      "description": "查看可用内存，并进行有限次数的系统采样。",
+      "command": "free -h\nvmstat 1 5",
+      "notes": "free 的 available 比单看 free 更适合判断可用容量；vmstat 第一行通常是开机以来平均值，后续为采样周期。容器口径需结合资源限制。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "procps-ng free 手册源码",
+          "url": "https://github.com/procps-ng/procps/blob/master/man/free.1"
+        },
+        {
+          "title": "procps-ng vmstat 手册源码",
+          "url": "https://github.com/procps-ng/procps/blob/master/man/vmstat.8"
+        }
+      ],
+      "tags": [
+        "内存",
+        "CPU",
+        "swap"
+      ]
+    },
+    {
+      "id": "disk-usage",
+      "title": "检查磁盘容量与目录体积",
+      "category": "监控诊断",
+      "description": "核对数据盘剩余空间和指定模型目录的占用。",
+      "command": "model_dir=\"/absolute/path/to/models\"\ndf -h -- \"$model_dir\"\ndu -sh -- \"$model_dir\"",
+      "notes": "先替换为已存在的目录。du 可能扫描大量文件产生 I/O；不会删除文件。这里按 Linux GNU 工具语法。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "GNU Coreutils 官方手册",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        }
+      ],
+      "tags": [
+        "磁盘",
+        "存储",
+        "du",
+        "df"
+      ]
+    },
+    {
+      "id": "user-processes",
+      "title": "列出自己的进程资源用量",
+      "category": "监控诊断",
+      "description": "只显示进程名和资源字段，避免打印命令行中的令牌。",
+      "command": "ps -u \"$(id -u)\" -o pid,ppid,comm,%cpu,%mem --sort=-%mem",
+      "notes": "Linux procps-ng 语法；这里只观察，不终止进程。comm 不包含完整命令参数；排查远程编辑器时需核对所属用户和 PID。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "procps-ng ps 手册源码",
+          "url": "https://github.com/procps-ng/procps/blob/master/man/ps.1"
+        }
+      ],
+      "tags": [
+        "进程",
+        "CPU",
+        "内存",
+        "Cursor",
+        "Codex"
+      ]
+    },
+    {
+      "id": "listening-ports",
+      "title": "查看 TCP 监听地址",
+      "category": "远程运维",
+      "description": "核对推理服务是否只绑定回环地址。",
+      "command": "ss -ltnp",
+      "notes": "无权限时进程信息可能不完整。127.0.0.1 为 IPv4 回环地址；0.0.0.0 或 [::] 表示广泛监听，需要重新检查服务配置。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "iproute2 ss 手册源码",
+          "url": "https://github.com/iproute2/iproute2/blob/main/man/man8/ss.8"
+        }
+      ],
+      "tags": [
+        "端口",
+        "网络",
+        "localhost"
+      ]
+    },
+    {
+      "id": "container-usage",
+      "title": "查看容器资源快照",
+      "category": "环境与容器",
+      "description": "读取容器 CPU、内存和网络等资源统计。",
+      "command": "docker stats --no-stream",
+      "notes": "需要已有 Docker 访问权限；不建议为看统计而盲目修改用户组或套接字权限。无运行容器时可能没有行。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "Docker container stats",
+          "url": "https://docs.docker.com/reference/cli/docker/container/stats/"
+        }
+      ],
+      "tags": [
+        "Docker",
+        "容器",
+        "监控"
+      ]
+    },
+    {
+      "id": "tmux-session",
+      "title": "创建或恢复 tmux 会话",
+      "category": "远程运维",
+      "description": "避免 SSH 断开时丢失交互终端会话。",
+      "command": "session_name=\"gpu-work\"\ntmux new-session -A -s \"$session_name\"",
+      "notes": "在目标服务器运行；Ctrl-b 再按 d 分离，之后同名命令可重连。tmux 不能保证断电、实例回收或作业调度器取消后继续运行。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "tmux Getting Started",
+          "url": "https://github.com/tmux/tmux/wiki/Getting-Started"
+        }
+      ],
+      "tags": [
+        "tmux",
+        "SSH",
+        "会话"
+      ]
+    },
+    {
+      "id": "ssh-local-forward",
+      "title": "仅本机可访问的 SSH 端口转发",
+      "category": "远程运维",
+      "description": "将远程回环上的模型 API 转发到自己电脑的回环端口。",
+      "command": "ssh_target=\"user@server.example\"\nssh_port=\"22\"\nlocal_port=\"8000\"\nremote_port=\"8000\"\nssh -N -o ExitOnForwardFailure=yes -p \"$ssh_port\" -L \"127.0.0.1:${local_port}:127.0.0.1:${remote_port}\" \"$ssh_target\"",
+      "notes": "在自己的电脑运行，替换用户名、服务器和端口。远程服务也需绑定 127.0.0.1；SGLang 默认示例可将 remote_port 改为 30000。首次连接核验主机指纹，不关闭主机密钥检查。Ctrl-C 关闭隧道。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "OpenSSH ssh(1)",
+          "url": "https://man.openbsd.org/ssh"
+        }
+      ],
+      "tags": [
+        "SSH",
+        "localhost",
+        "vLLM",
+        "SGLang"
+      ]
+    },
+    {
+      "id": "rsync-preview",
+      "title": "预演 SSH 文件同步",
+      "category": "远程运维",
+      "description": "只列出拟同步内容，先核对方向和路径。",
+      "command": "source_dir=\"/absolute/path/to/local/models/\"\nssh_target=\"user@server.example\"\nremote_dir=\"/absolute/path/to/remote/models/\"\nrsync -av --dry-run --itemize-changes --protect-args -e \"ssh\" -- \"$source_dir\" \"${ssh_target}:${remote_dir}\"",
+      "notes": "此命令不传输文件内容；源路径尾部 / 表示同步目录内容。双方需有兼容 rsync，SSH 使用已核验配置；确认后才另行移除 --dry-run 做真实同步，可能覆盖同名文件。未使用 --delete。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "rsync 官方手册",
+          "url": "https://download.samba.org/pub/rsync/rsync.1"
+        },
+        {
+          "title": "OpenSSH ssh(1)",
+          "url": "https://man.openbsd.org/ssh"
+        }
+      ],
+      "tags": [
+        "rsync",
+        "同步",
+        "预演"
+      ]
+    },
+    {
+      "id": "python-venv",
+      "title": "创建 Python 标准虚拟环境",
+      "category": "环境与容器",
+      "description": "在项目外或指定目录新建隔离环境。",
+      "command": "venv_dir=\"/absolute/path/to/new-venv\"\npython3 -m venv \"$venv_dir\" && . \"$venv_dir/bin/activate\"",
+      "notes": "先替换成专用新目录；Python 解释器版本应满足目标框架要求。创建会写文件，激活只影响当前 shell；deactivate 可退出。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "Python venv",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "tags": [
+        "Python",
+        "venv",
+        "环境"
+      ]
+    },
+    {
+      "id": "uv-venv",
+      "title": "使用 uv 创建虚拟环境",
+      "category": "环境与容器",
+      "description": "用已安装的 uv 为项目创建环境。",
+      "command": "venv_dir=\"/absolute/path/to/new-uv-venv\"\nuv venv \"$venv_dir\" && . \"$venv_dir/bin/activate\"",
+      "notes": "需要预装 uv，选择不存在的新路径以免与已有环境混淆；后续安装框架前确认 Python、CUDA/CANN 与框架版本组合。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "uv 虚拟环境",
+          "url": "https://docs.astral.sh/uv/pip/environments/"
+        }
+      ],
+      "tags": [
+        "uv",
+        "Python",
+        "环境"
+      ]
+    },
+    {
+      "id": "conda-environment",
+      "title": "创建 Conda 环境",
+      "category": "环境与容器",
+      "description": "使用明确的 Python 版本创建专用环境。",
+      "command": "env_name=\"gpu-work\"\npython_version=\"3.11\"\nconda create --name \"$env_name\" \"python=$python_version\" && conda activate \"$env_name\"",
+      "notes": "需预装并初始化 conda。3.11 只是示例，应按目标框架兼容矩阵替换；保留 conda 自带确认，不强制自动同意。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "Conda 环境管理",
+          "url": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html"
+        }
+      ],
+      "tags": [
+        "Conda",
+        "Python",
+        "环境"
+      ]
+    },
+    {
+      "id": "hf-download",
+      "title": "按固定版本下载 Hugging Face 模型",
+      "category": "模型资源",
+      "description": "把已核验仓库版本下载到专用目录。",
+      "command": "model_id=\"ORG/MODEL\"\nmodel_revision=\"REPLACE_WITH_COMMIT_OR_TAG\"\nmodel_dir=\"/absolute/path/to/model\"\nhf download \"$model_id\" --revision \"$model_revision\" --local-dir \"$model_dir\"",
+      "notes": "需要已安装 hf CLI；替换所有占位符并核对许可证、磁盘容量和仓库访问权限。不要把访问令牌直接写进命令或项目文件；完整仓库下载可能很大。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "Hugging Face CLI",
+          "url": "https://huggingface.co/docs/huggingface_hub/guides/cli"
+        }
+      ],
+      "tags": [
+        "Hugging Face",
+        "模型",
+        "下载",
+        "revision"
+      ]
+    },
+    {
+      "id": "modelscope-download",
+      "title": "按版本下载 ModelScope 模型",
+      "category": "模型资源",
+      "description": "使用 ModelScope SDK 自带 CLI 下载模型。",
+      "command": "model_id=\"ORG/MODEL\"\nmodel_revision=\"REPLACE_WITH_COMMIT_OR_TAG\"\nmodel_dir=\"/absolute/path/to/model\"\nmodelscope download --model \"$model_id\" --revision \"$model_revision\" --local_dir \"$model_dir\"",
+      "notes": "此处为 modelscope CLI，不能把选项拼写与新的 ms-hub CLI 混用。需预装 SDK、替换占位符并核对许可和容量；不在示例中写入令牌。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "ModelScope 命令行文档",
+          "url": "https://github.com/modelscope/modelscope/blob/master/docs/source/command.md"
+        }
+      ],
+      "tags": [
+        "ModelScope",
+        "魔搭",
+        "下载"
+      ]
+    },
+    {
+      "id": "torch-environment",
+      "title": "核对已安装 PyTorch CUDA 环境",
+      "category": "框架与驱动",
+      "description": "查看解释器环境中的 PyTorch 版本及 CUDA 可用性。",
+      "command": "python -c 'import torch; print(\"torch:\", torch.__version__); print(\"build CUDA:\", torch.version.cuda); print(\"CUDA available:\", torch.cuda.is_available()); print(\"GPU count:\", torch.cuda.device_count())'",
+      "notes": "在目标虚拟环境运行。torch.version.cuda 是该 PyTorch 构建对应的 CUDA 版本；可用性检查不能代替模型运行、显存容量和多卡互联验证。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "PyTorch 安装与验证",
+          "url": "https://pytorch.org/get-started/locally/"
+        }
+      ],
+      "tags": [
+        "PyTorch",
+        "CUDA",
+        "版本"
+      ]
+    },
+    {
+      "id": "torch-npu-packages",
+      "title": "核对 torch 与 torch_npu 安装元数据",
+      "category": "昇腾生态",
+      "description": "不初始化设备，只查看当前 Python 环境中的软件包版本。",
+      "command": "python -m pip show \"torch\" \"torch-npu\"",
+      "notes": "包不存在时会告警；列出的版本不等于兼容性已经验证。结合 npu-smi 驱动信息、CANN 和对应适配器发布说明逐项核对。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "pip show 官方文档",
+          "url": "https://pip.pypa.io/en/stable/cli/pip_show/"
+        },
+        {
+          "title": "Ascend TorchNPU 官方仓库",
+          "url": "https://github.com/Ascend/pytorch"
+        },
+        {
+          "title": "SGLang Ascend 安装与组件版本表",
+          "url": "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+        }
+      ],
+      "tags": [
+        "torch_npu",
+        "Ascend",
+        "版本"
+      ]
+    },
+    {
+      "id": "vllm-local-server",
+      "title": "在回环地址启动 vLLM",
+      "category": "推理服务",
+      "description": "使用已下载并审核的本地模型目录启动 HTTP 服务。",
+      "command": "model_dir=\"/absolute/path/to/model\"\nserve_port=\"8000\"\ntensor_parallel_size=\"1\"\nvllm serve \"$model_dir\" --host \"127.0.0.1\" --port \"$serve_port\" --tensor-parallel-size \"$tensor_parallel_size\"",
+      "notes": "前提是已安装匹配硬件的 vLLM 环境。替换路径并核对显存、模型支持及实际卡数；运行会占用 GPU/内存并可能生成缓存。此模板不证明 Ascend 可直接运行，NPU 请先走 vLLM Ascend 的版本化安装流程。不默认启用模型远程代码。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "vLLM serve CLI",
+          "url": "https://docs.vllm.ai/en/stable/cli/serve/"
+        },
+        {
+          "title": "vLLM Ascend 文档",
+          "url": "https://docs.vllm.ai/projects/ascend/en/latest/"
+        }
+      ],
+      "tags": [
+        "vLLM",
+        "localhost",
+        "推理",
+        "GPU"
+      ]
+    },
+    {
+      "id": "sglang-local-server",
+      "title": "在回环地址启动 SGLang",
+      "category": "推理服务",
+      "description": "使用已下载并审核的本地模型目录启动 SGLang 服务。",
+      "command": "model_dir=\"/absolute/path/to/model\"\nserve_port=\"30000\"\npython -m sglang.launch_server --model-path \"$model_dir\" --host \"127.0.0.1\" --port \"$serve_port\"",
+      "notes": "需要已安装相互匹配的 SGLang、框架和驱动。此为通用启动形态，不是任意 GPU/NPU 的实测配方；Ascend 需另行核对组件矩阵。服务占用计算资源；外部访问建议使用上面的 SSH 回环转发。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "SGLang 启动教程",
+          "url": "https://docs.sglang.io/docs/basic_usage/send_request"
+        },
+        {
+          "title": "SGLang 服务参数",
+          "url": "https://docs.sglang.io/docs/advanced_features/server_arguments"
+        },
+        {
+          "title": "SGLang Ascend 安装与组件版本表",
+          "url": "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+        }
+      ],
+      "tags": [
+        "SGLang",
+        "localhost",
+        "推理",
+        "GPU"
+      ]
+    },
+    {
+      "id": "editor-path-audit",
+      "title": "先检查用户编辑器目录",
+      "category": "编辑器维护",
+      "description": "只显示路径、目录属性和体积，不读取认证或历史内容。",
+      "command": "codex_dir=\"${CODEX_HOME:-\"$HOME/.codex\"}\"\nfor target_dir in \"$codex_dir\" \"$HOME/.cursor\" \"$HOME/.cursor-server\"; do\n  printf '\\n检查路径：%s\\n' \"$target_dir\"\n  if [ -e \"$target_dir\" ] || [ -L \"$target_dir\" ]; then\n    ls -ld -- \"$target_dir\"\n    du -sh -- \"$target_dir\"\n  fi\ndone",
+      "notes": "先确认当前主机与用户。CODEX_HOME 非空时覆盖默认 ~/.codex；软链接需核对实际目标。~/.codex 可含凭据和历史，~/.cursor 可含 MCP/技能等配置，~/.cursor-server 是远程运行组件及相关状态，不能一概称为缓存。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "Codex 配置与状态目录",
+          "url": "https://developers.openai.com/codex/config-advanced/"
+        },
+        {
+          "title": "Codex 认证与凭据存储",
+          "url": "https://developers.openai.com/codex/auth/"
+        },
+        {
+          "title": "Cursor 自定义配置范围",
+          "url": "https://cursor.com/docs/customize-cursor"
+        },
+        {
+          "title": "Cursor 官方远程运行目录说明",
+          "url": "https://cursor.com/docs/cloud-agent/self-hosted"
+        }
+      ],
+      "tags": [
+        "清理",
+        "Codex",
+        "Cursor",
+        "路径",
+        "CODEX_HOME"
+      ]
+    },
+    {
+      "id": "project-config-audit",
+      "title": "区分项目配置与用户目录",
+      "category": "编辑器维护",
+      "description": "检查指定项目的 .codex 和 .cursor 是否存在。",
+      "command": "project_dir=\"/absolute/path/to/project\"\nfor target_dir in \"$project_dir/.codex\" \"$project_dir/.cursor\"; do\n  if [ -e \"$target_dir\" ] || [ -L \"$target_dir\" ]; then\n    ls -ld -- \"$target_dir\"\n    du -sh -- \"$target_dir\"\n  fi\ndone",
+      "notes": "项目 .codex/config.toml 与 .cursor/rules 可能属于版本管理的工程配置。此步骤不删除它们，也不把它们当用户认证目录；不要把项目路径误填成 HOME。",
+      "risk": "read",
+      "sources": [
+        {
+          "title": "Codex 项目与用户配置",
+          "url": "https://developers.openai.com/codex/config-basic/"
+        },
+        {
+          "title": "Cursor 项目规则",
+          "url": "https://cursor.com/docs/rules"
+        }
+      ],
+      "tags": [
+        "项目",
+        ".codex",
+        ".cursor",
+        "规则",
+        "清理"
+      ]
+    },
+    {
+      "id": "editor-backup",
+      "title": "先将单个编辑器目录移入私有备份",
+      "category": "编辑器维护",
+      "description": "停止相关进程后，将明确选定的目录改名保存，而非直接删除。",
+      "command": "(\n  set -eu\n  codex_dir=\"${CODEX_HOME:-\"$HOME/.codex\"}\"\n  cleanup_target=\"$HOME/.cursor-server\"\n  # 如需备份 Codex 或 Cursor 配置，仅将上一行改为 \"$codex_dir\" 或 \"$HOME/.cursor\"。\n  case \"$cleanup_target\" in\n    \"$HOME/.cursor-server\"|\"$HOME/.cursor\"|\"$codex_dir\") ;;\n    *) printf '%s\\n' '拒绝未核验路径' >&2; exit 1 ;;\n  esac\n  [ -d \"$cleanup_target\" ] && [ ! -L \"$cleanup_target\" ] || exit 1\n  target_real=$(realpath -e -- \"$cleanup_target\")\n  home_real=$(realpath -e -- \"$HOME\")\n  [ \"$target_real\" != \"/\" ] || exit 1\n  case \"$home_real/\" in \"$target_real/\"*) printf '%s\\n' '拒绝主目录及其父目录' >&2; exit 1 ;; esac\n  backup_dir=$(mktemp -d -- \"$HOME/editor-backup-$(date +%Y%m%d-%H%M%S)-XXXXXX\")\n  chmod 700 -- \"$backup_dir\"\n  mv -T -- \"$cleanup_target\" \"$backup_dir/original\"\n  printf '原路径：%s\\n备份目录：%s\\n' \"$cleanup_target\" \"$backup_dir\"\n)",
+      "notes": "Linux GNU 工具模板。先完成路径检查，停止远程编辑器和相关 Codex/服务进程，用独立 SSH 终端操作；每次只选一个目录。拒绝符号链接及 HOME/父目录，CODEX_HOME 若被自定义仍须人工核对。备份含敏感内容，勿上传。恢复前再次停止进程，确认原路径不存在，将备份内 original 移回打印的原路径。改名备份不释放磁盘空间，也不等于吊销密钥。",
+      "risk": "modify",
+      "sources": [
+        {
+          "title": "GNU Coreutils 官方手册",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        },
+        {
+          "title": "Codex 配置与状态目录",
+          "url": "https://developers.openai.com/codex/config-advanced/"
+        },
+        {
+          "title": "Codex 认证与凭据存储",
+          "url": "https://developers.openai.com/codex/auth/"
+        },
+        {
+          "title": "Cursor 自定义配置范围",
+          "url": "https://cursor.com/docs/customize-cursor"
+        },
+        {
+          "title": "Cursor 官方远程运行目录说明",
+          "url": "https://cursor.com/docs/cloud-agent/self-hosted"
+        }
+      ],
+      "tags": [
+        "备份",
+        "恢复",
+        "Codex",
+        "Cursor",
+        "清理"
+      ]
+    },
+    {
+      "id": "remove-cursor-server",
+      "title": "可选：逐项删除 Cursor 远程运行目录",
+      "category": "编辑器维护",
+      "description": "仅在确认不再需要该目录且已备份时，逐项交互确认删除。",
+      "command": "# 警告：先停止远程编辑器及相关进程，核对路径并完成可恢复备份。\n  rm -ri -- \"$HOME/.cursor-server\"",
+      "notes": "警告：先停止远程编辑器和相关进程，完成路径/大小核查与备份；在目标主机的独立 SSH 终端操作。删除不可逆，未备份内容不可恢复。重新连接通常需要重新部署远程运行组件；目录内的扩展、日志与其他状态也可能丢失。 删除本地目录不等于吊销 API 密钥或撤销远端会话；需在对应服务的账户管理中处理。",
+      "risk": "destructive",
+      "sources": [
+        {
+          "title": "Cursor 远程网络排查",
+          "url": "https://cursor.com/help/troubleshooting/network"
+        },
+        {
+          "title": "Cursor 官方远程运行目录说明",
+          "url": "https://cursor.com/docs/cloud-agent/self-hosted"
+        },
+        {
+          "title": "GNU Coreutils 官方手册",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        }
+      ],
+      "tags": [
+        "删除",
+        "高风险",
+        "备份",
+        "Cursor",
+        "清理"
+      ]
+    },
+    {
+      "id": "remove-codex-home",
+      "title": "可选：逐项删除默认 Codex 用户目录",
+      "category": "编辑器维护",
+      "description": "仅在确认不再需要该目录且已备份时，逐项交互确认删除。",
+      "command": "# 警告：先停止远程编辑器及相关进程，核对路径并完成可恢复备份。\nif [ \"${CODEX_HOME:-\"$HOME/.codex\"}\" != \"$HOME/.codex\" ]; then\n  printf '%s\\n' 'CODEX_HOME 已自定义；停止并单独核验，不删除默认路径。' >&2\nelse\n  rm -ri -- \"$HOME/.codex\"\nfi",
+      "notes": "警告：先停止远程编辑器和相关进程，完成路径/大小核查与备份；在目标主机的独立 SSH 终端操作。删除不可逆，未备份内容不可恢复。将失去该目录内的配置、历史及文件型凭据；系统凭据库可能仍保留登录信息。设置非默认 CODEX_HOME 时本例拒绝执行，不自动猜测其他路径。 删除本地目录不等于吊销 API 密钥或撤销远端会话；需在对应服务的账户管理中处理。",
+      "risk": "destructive",
+      "sources": [
+        {
+          "title": "Codex 配置与状态目录",
+          "url": "https://developers.openai.com/codex/config-advanced/"
+        },
+        {
+          "title": "Codex 认证与凭据存储",
+          "url": "https://developers.openai.com/codex/auth/"
+        },
+        {
+          "title": "GNU Coreutils 官方手册",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        }
+      ],
+      "tags": [
+        "删除",
+        "高风险",
+        "备份",
+        "Codex",
+        "清理"
+      ]
+    },
+    {
+      "id": "remove-cursor-home",
+      "title": "可选：逐项删除 Cursor 用户配置目录",
+      "category": "编辑器维护",
+      "description": "仅在确认不再需要该目录且已备份时，逐项交互确认删除。",
+      "command": "# 警告：先停止远程编辑器及相关进程，核对路径并完成可恢复备份。\n  rm -ri -- \"$HOME/.cursor\"",
+      "notes": "警告：先停止远程编辑器和相关进程，完成路径/大小核查与备份；在目标主机的独立 SSH 终端操作。删除不可逆，未备份内容不可恢复。可能丢失用户技能、命令、MCP 等配置；这不是项目 .cursor/rules，也不代表彻底卸载 Cursor。 删除本地目录不等于吊销 API 密钥或撤销远端会话；需在对应服务的账户管理中处理。",
+      "risk": "destructive",
+      "sources": [
+        {
+          "title": "Cursor 自定义配置范围",
+          "url": "https://cursor.com/docs/customize-cursor"
+        },
+        {
+          "title": "Cursor 项目规则",
+          "url": "https://cursor.com/docs/rules"
+        },
+        {
+          "title": "GNU Coreutils 官方手册",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        }
+      ],
+      "tags": [
+        "删除",
+        "高风险",
+        "备份",
+        "Cursor",
+        "清理"
+      ]
+    }
+  ]
+}

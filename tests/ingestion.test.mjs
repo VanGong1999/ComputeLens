@@ -110,6 +110,8 @@ test('successful crawl applies knowledge URLs before homepage attempts, separate
   assert.equal(result.catalog.meta.rssItems[0].title,'GPU & NPU');assert.equal(result.catalog.meta.rssItems[0].link,'https://correct.example/promo');
   assert.equal(result.catalog.offers[0].updatedAt,'2026-11-26T22:00:00+08:00');
   assert.equal(result.catalog.meta.sourceHealth.filter(h=>h.stage==='homepage').length,result.platforms.length);
+  assert.equal(result.catalog.meta.directorySnapshot.entries.length,1);
+  assert.equal(result.catalog.meta.directorySnapshot.entries[0].slug,'autodl');
 });
 
 test('GPU interconnect specifications never masquerade as an instance network',()=>{
@@ -171,4 +173,85 @@ test('snapshot normalization recovers legacy platform provenance from recorded d
   const catalog={meta:{sourceHealth:[{name:'AIME GPU Cloud',stage:'directory-detail',url:'https://gpuprice.cn/platform/aime'}],errors:[],rssItems:[]},offers:[{provider:'AIME GPU Cloud',source:'gpuprice.cn (secondhand)',sourceUrl:'https://gpuprice.cn/gpu/a100-80g',updatedAt:null}]};
   finalizeIngestion({catalog,platforms:[]});
   assert.equal(catalog.offers[0].sourcePlatformUrl,'https://gpuprice.cn/platform/aime');assert.equal(catalog.offers[0].updatedAt,null);
+});
+
+// Live GPU价网 examples captured 2026-11-28: hourly price and commitment
+// metadata occupy separate columns/notes. No exchange-rate or time conversion here.
+const auditedPage = (note, pageKind = '按量价', price = '≈¥40.99') => `<main><h1>Example 价格</h1><a href="https://provider.example/">去官网</a><p class="lede">Example 今天读到 1 种显卡的${pageKind}，最低 ${price}/时。</p><div class="list"><a class="row platform-offer-grid" href="/platform/example/h100"><span class="name">H100 <span>80GB</span><span class="note">${note}</span></span><span>${price}</span><span class="month-col">¥29,513</span><span class="stock-col">—</span></a></div></main>`;
+const parseAudited = (html, priceBasis = 'per-gpu-hour') => parsePlatformPage(html,'https://gpuprice.cn/platform/example',{name:'Example',priceBasis});
+
+test('aggregate normalized whole-machine prices retain the upstream per-card price and explicit minimum bundle',()=>{
+  for (const note of ['官网报 8 卡整机价，已折算成每卡','p5.48xlarge，美国东部，8 卡整机折算','整机 8 卡，已折算成每卡']) {
+    const result=parseAudited(auditedPage(note));
+    assert.equal(result.offers.length,1);const offer=result.offers[0];
+    assert.equal(offer.hourly,40.99);assert.equal(offer.gpuCount,8);assert.equal(offer.minGpuCount,8);
+    assert.equal(offer.priceBasis,'per-gpu-hour');assert.equal(offer.sourceKind,'aggregate');
+    assert.equal(offer.monthly,null);assert.equal(offer.updatedAt,null);assert.match(offer.notes,/整机/);
+  }
+});
+
+test('explicit per-card division and second-to-hour normalization do not require a second conversion',()=>{
+  for (const note of ['整机价（含 CPU、内存）÷ 卡数，后付费（按量）','官网按每卡价列出，整机按每卡价×卡数','无服务器，按秒计费，已折算','按秒计费的无服务器算力，已折算成小时']) {
+    const result=parseAudited(auditedPage(note));assert.equal(result.offers.length,1);
+    assert.equal(result.offers[0].hourly,40.99);assert.equal(result.offers[0].gpuCount,null);
+    assert.equal(result.offers[0].cpu,null);assert.equal(result.offers[0].ram,null);
+  }
+});
+
+test('supplemental monthly price in on-demand row notes does not remove an explicitly on-demand quote',()=>{
+  const result=parseAudited(auditedPage('14C 32G，包月 ¥1154.64','按量价','¥1.92'));
+  assert.equal(result.offers.length,1);assert.equal(result.offers[0].hourly,1.92);
+  assert.equal(result.offers[0].priceType,'ondemand');assert.equal(result.offers[0].monthly,null);
+});
+
+test('single-card memory specifications do not prove a whole-machine price is per card',()=>{
+  const result=parseAudited(auditedPage('8卡整机价，单卡显存80GB'));
+  assert.equal(result.offers.length,0);
+  assert.equal(result.exclusions[0].reason,'unproven-unit');
+});
+
+test('negated price normalization cannot establish a per-card rate',()=>{
+  for (const note of ['8卡整机价，尚未折算成每卡','8卡整机价，并非每卡价','按秒计费，未折算成小时']) {
+    const result=parseAudited(auditedPage(note));
+    assert.equal(result.offers.length,0,note);
+    assert.equal(result.exclusions[0].reason,'unproven-unit');
+  }
+});
+
+test('monthly conversions and unproven whole-machine rates remain explicit exclusions',()=>{
+  for (const [note,kind,reason] of [
+    ['包月 CNY 8,800（8 卡），已折算','包月价（已折算成每小时）','term-conversion'],
+    ['按周 USD 336，已折算','包月价（已折算成每小时）','term-conversion'],
+    ['整机月租 $472.47，已折算','包月价（已折算成每小时）','term-conversion'],
+    ['包月 ¥1154.64','未说明的价格','term-conversion'],
+    ['8 卡整机价','按量价','unproven-unit'],
+    ['已折算','按量价','unproven-unit']
+  ]) {const r=parseAudited(auditedPage(note,kind));assert.equal(r.offers.length,0);assert.equal(r.exclusions[0].reason,reason);}
+  assert.equal(parseAudited(auditedPage('官网报 8 卡整机价，已折算成每卡'),null).offers.length,0);
+});
+
+test('no-public-price pages never attribute competitor recommendations to the viewed provider',()=>{
+  const html='<main><h1>Daytona</h1><p class="lede">暂未读到 Daytona 的公开价格。</p><a class="row vs-grid" href="/gpu/h100"><span>H100</span><span>¥11.06</span><span>Shadeform</span></a></main>';
+  const r=parseAudited(html);assert.equal(r.offers.length,0);assert.equal(r.priceAudit.candidateRows,0);assert.equal(r.priceAudit.pagePriceType,'no-public-price');
+});
+
+test('partial parser failure never overwrites a current quote with a stale version',async()=>{
+  const good=auditedPage('官网报 8 卡整机价，已折算成每卡');
+  const current=parseAudited(good).offers[0];
+  const bad=good.replace('</main>','<a class="row platform-offer-grid" href="/platform/example/a100"><span class="name">A100</span><span>询价</span></a></main>');
+  const previous={meta:{ingestionVersion:2},aggregateOffers:[{...current,hourly:99,updatedAt:'2026-11-01T00:00:00Z'}],offers:[{...current,hourly:99,updatedAt:'2026-11-01T00:00:00Z'}]};
+  const bodies=new Map([['https://gpuprice.cn/platforms','<a class="row platform-grid" href="/platform/example"><span class="cell-text">Example</span></a>'],['https://gpuprice.cn/prices.json',JSON.stringify({unit:'人民币 / 单卡 / 小时（按量价）',totals:{offers:2},gpus:[]})],['https://gpuprice.cn/platform/example',bad]]);
+  const r=await runIngestion({previous,includeSupplemental:false,fetchImpl:async url=>new Response(bodies.get(url)??'failed',{status:bodies.has(url)?200:503})});
+  assert.equal(r.catalog.offers.find(o=>o.id===current.id).hourly,40.99);assert.equal(r.catalog.offers.find(o=>o.id===current.id).status,'reference');
+});
+
+test('aggregate outage can use the full saved aggregate snapshot after official-first merging',async()=>{
+  const old={...parseAudited(auditedPage('')) .offers[0],updatedAt:'2026-11-01T00:00:00Z'};
+  const r=await runIngestion({previous:{meta:{ingestionVersion:2},aggregateOffers:[old],offers:[]},includeSupplemental:false,fetchImpl:async()=>new Response('failed',{status:503})});
+  assert.equal(r.catalog.offers.length,1);assert.equal(r.catalog.offers[0].updatedAt,'2026-11-01T00:00:00Z');assert.equal(r.catalog.offers[0].status,'stale');
+});
+
+test('empty malformed price row is reported without aborting other provider rows',()=>{
+  const html=auditedPage('').replace('</main>','<a class="row platform-offer-grid" href="/platform/example/bad"></a></main>');
+  const result=parseAudited(html);assert.equal(result.offers.length,1);assert.equal(result.errors.length,1);assert.equal(result.exclusions[0].reason,'invalid-row');
 });

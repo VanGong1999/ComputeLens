@@ -4,14 +4,17 @@ import { appendHistory } from '../src/market.mjs';
 import {collectDirect,applyDirectPricing,parseExchangeRates,FX_URL,fetchOfficialResource} from '../src/direct-pricing.mjs';
 import * as domestic from '../src/direct-domestic.mjs';
 import * as international from '../src/direct-international.mjs';
+import {DOMESTIC_EXTRA_ADAPTERS,DOMESTIC_EXTRA_BLOCKERS} from '../src/direct-domestic-extra.mjs';
+import {INTERNATIONAL_EXTRA_ADAPTERS,INTERNATIONAL_EXTRA_BLOCKERS} from '../src/direct-international-extra.mjs';
+import {buildCoverageAudit} from '../src/coverage-audit.mjs';
+import {readPlatformPlan} from '../src/platform-plan.mjs';
 
 const catalogPath = new URL('../data/catalog.json', import.meta.url);
 const platformsPath = new URL('../data/platforms.json', import.meta.url);
-const planPath = new URL('../plan.md', import.meta.url);
 const [previous, registry, plan, knowledge] = await Promise.all([
   readFile(catalogPath, 'utf8').then(JSON.parse),
   readFile(platformsPath, 'utf8').then(JSON.parse),
-  readFile(planPath, 'utf8'),
+  readPlatformPlan(),
   readFile(new URL('../data/knowledge.json', import.meta.url), 'utf8').then(JSON.parse).catch(error => { if (error.code === 'ENOENT') return {}; throw error; })
 ]);
 function positiveInteger(value, fallback, maximum) {
@@ -34,8 +37,8 @@ const officialTask=(async()=>{
     if(saved?.sourceUrl===FX_URL&&Number.isFinite(Date.parse(saved.date))&&Date.parse(now)-Date.parse(saved.date)<=7*86400000&&Date.parse(now)>=Date.parse(saved.date)&&['CNY','USD','EUR'].every(c=>typeof saved.rates?.[c]==='number'&&saved.rates[c]>0&&Number.isFinite(saved.rates[c])))fx={...saved,status:'cached',error:error.message};
     console.warn('Exchange rate refresh failed; '+(fx?'using dated cached reference':'foreign-currency official quotes cannot enter CNY ranking'));
   }
-  const result=await collectDirect({adapters:[...domestic.DOMESTIC_ADAPTERS,...international.INTERNATIONAL_ADAPTERS],platforms:registry,fx:fx??{},concurrency,now,get:url=>fetchOfficialResource(url,{timeoutMs}),onProgress:console.log});
-  result.health.push(...[...(domestic.DOMESTIC_BLOCKERS??[]),...(international.INTERNATIONAL_BLOCKERS??[])].map(b=>({...b,name:b.provider,stage:'official-price',parsedOfferCount:0,checkedAt:null})));
+  const result=await collectDirect({adapters:[...domestic.DOMESTIC_ADAPTERS,...international.INTERNATIONAL_ADAPTERS,...DOMESTIC_EXTRA_ADAPTERS,...INTERNATIONAL_EXTRA_ADAPTERS],platforms:registry,fx:fx??{},concurrency,now,get:(url,options)=>fetchOfficialResource(url,{...options,timeoutMs}),onProgress:console.log});
+  result.health.push(...[...(domestic.DOMESTIC_BLOCKERS??[]),...(international.INTERNATIONAL_BLOCKERS??[]),...DOMESTIC_EXTRA_BLOCKERS,...INTERNATIONAL_EXTRA_BLOCKERS].map(b=>({...b,name:b.provider,stage:'official-price',parsedOfferCount:0,checkedAt:b.checkedAt??null})));
   return result;
 })();
 const aggregateTask=runIngestion({
@@ -50,6 +53,7 @@ const catalogJson = `${JSON.stringify(catalog, null, 2)}\n`;
 const platformsJson = `${JSON.stringify(platforms, null, 2)}\n`;
 await writeFile(platformsPath, platformsJson);
 await writeFile(catalogPath, catalogJson);
+await writeFile(new URL('../data/coverage-audit.json',import.meta.url),JSON.stringify(buildCoverageAudit({catalog,platforms,plan}),null,2)+'\n');
 const historyPath=new URL('../data/history.json',import.meta.url);
 const history=await readFile(historyPath,'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {version:1,snapshots:[]};throw error;});
 await writeFile(historyPath,JSON.stringify(appendHistory(history,catalog))+'\n');
