@@ -9,6 +9,9 @@ export function normalizeOffer(offer) {
     hourly: offer.hourly === null || offer.hourly === undefined || offer.hourly === '' ? null : Number(offer.hourly),
     monthly: offer.monthly ? Number(offer.monthly) : 0,
     stock: Number(offer.stock ?? 0),
+    cpu: offer.cpu ?? '—',
+    ram: offer.ram ?? '—',
+    disk: offer.disk ?? '—',
     chip: offer.chip ?? 'nvidia',
     priority: offer.priority ?? 'P2',
     tags: Array.isArray(offer.tags) ? offer.tags : [],
@@ -30,7 +33,11 @@ export function filterOffers(offers, filters = {}) {
     const tagMatch = !filters.tag || filters.tag === '全部' || offer.tags.includes(filters.tag);
     const gpuMatch = !filters.gpu || filters.gpu === '全部' || offer.gpu === filters.gpu;
     const stockMatch = !filters.minStock || offer.stock >= Number(filters.minStock);
-    return (!query || searchable.includes(query)) && regionMatch && chipMatch && tagMatch && gpuMatch && stockMatch;
+    const memoryMatch = !filters.minMemory || offer.memory >= Number(filters.minMemory);
+    const gpuCountMatch = !filters.gpuCount || filters.gpuCount === '全部' || offer.gpuCount >= Number(filters.gpuCount);
+    const interconnectMatch = !filters.interconnect || filters.interconnect === '全部' || offer.interconnect === filters.interconnect;
+    const deploymentMatch = !filters.deployment || filters.deployment === '全部' || offer.tags.includes(filters.deployment);
+    return (!query || searchable.includes(query)) && regionMatch && chipMatch && tagMatch && gpuMatch && stockMatch && memoryMatch && gpuCountMatch && interconnectMatch && deploymentMatch;
   });
 }
 

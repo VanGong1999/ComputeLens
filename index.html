@@ -10,12 +10,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles-extra.css" />
   </head>
   <body>
     <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
     <header class="topbar shell">
       <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark">JY</span><span><strong>极智算力雷达</strong><small>AI INFRA RESOURCE INTELLIGENCE</small></span></a>
-      <nav class="nav-links" aria-label="主导航"><a class="active" href="#market">资源市场</a><a href="#compatibility">国产生态</a><a href="#methodology">数据方法</a></nav>
+      <nav class="nav-links" aria-label="主导航"><a class="active" href="#market">资源市场</a><a href="#network">实时拓扑</a><a href="#directory">平台目录</a><a href="#compatibility">国产生态</a><a href="#methodology">数据方法</a></nav>
       <div class="top-actions"><span class="live-dot"></span><span class="mono">LIVE / <span id="clock">--:--:--</span></span><a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></div>
     </header>
 
@@ -35,6 +36,14 @@
         </div>
       </section>
 
+      <section id="network" class="network-section">
+        <div class="section-header"><div><p class="eyebrow">00 / LIVE TOPOLOGY</p><h2>算力网络 · 实时拓扑</h2></div><p class="section-intro">节点大小代表可用库存，颜色代表芯片架构。点击节点可直接下钻到该平台的最低报价。</p></div>
+        <div class="network-layout panel-grid">
+          <div class="network-canvas"><svg id="networkGraph" viewBox="0 0 760 390" role="img" aria-label="平台与芯片资源网络图"><defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="netLine" x1="0" x2="1"><stop stop-color="#20d8e6" stop-opacity=".1"/><stop offset=".5" stop-color="#20d8e6" stop-opacity=".8"/><stop offset="1" stop-color="#ff4d9d" stop-opacity=".1"/></linearGradient></defs><g class="graph-grid"></g><g id="networkEdges"></g><g id="networkNodes"></g></svg><div class="graph-legend"><span><i class="legend-dot nvidia"></i>NVIDIA GPU</span><span><i class="legend-dot ascend"></i>国产 NPU</span><span><i class="legend-dot platform"></i>平台节点</span></div></div>
+          <aside class="network-sidebar"><div class="network-status"><span class="live-dot"></span><span>STREAMING / 45 MIN CADENCE</span><b id="liveOfferCount">—</b></div><div class="network-metrics"><div><small>实时来源</small><strong id="liveSources">—</strong></div><div><small>RSS 信号</small><strong id="rssCount">—</strong></div><div><small>平台目录</small><strong id="platformCount">—</strong></div><div><small>国产节点</small><strong id="nativeCount">—</strong></div></div><div class="live-log-title">EVENT STREAM <span>●</span></div><div id="liveLog" class="live-log"></div></aside>
+        </div>
+      </section>
+
       <section id="market" class="market-section">
         <div class="section-header"><div><p class="eyebrow">01 / RESOURCE MARKET</p><h2>算力搜索中心</h2></div><div class="market-meta"><span class="signal-key"><i class="key domestic"></i>国内</span><span class="signal-key"><i class="key overseas"></i>海外</span><span class="mono">DATASET / <b id="datasetCount">—</b></span></div></div>
         <div class="market-layout">
@@ -42,13 +51,19 @@
             <div class="filter-block"><div class="filter-label">区域</div><div class="segmented" data-filter="region"><button class="selected" data-value="全部">全部</button><button data-value="国内">国内</button><button data-value="海外">海外</button></div></div>
             <div class="filter-block"><div class="filter-label">芯片架构</div><div class="chip-options" data-filter="chip"><button class="selected" data-value="全部"><i class="dot all"></i>全部芯片</button><button data-value="nvidia"><i class="dot nvidia"></i>NVIDIA GPU</button><button data-value="ascend"><i class="dot ascend"></i>昇腾 NPU</button></div></div>
             <div class="filter-block"><div class="filter-label">GPU / NPU 型号</div><select id="gpuSelect"><option value="全部">全部型号</option></select></div>
+            <div class="filter-block"><div class="filter-label">单卡显存</div><select id="memorySelect"><option value="0">全部显存</option><option value="16">≥ 16 GB</option><option value="24">≥ 24 GB</option><option value="48">≥ 48 GB</option><option value="80">≥ 80 GB</option></select></div>
+            <div class="filter-block"><div class="filter-label">GPU 数量</div><select id="gpuCountSelect"><option value="全部">单卡 / 全部</option><option value="2">≥ 2 卡</option><option value="4">≥ 4 卡</option><option value="8">≥ 8 卡</option></select></div>
+            <div class="filter-block"><div class="filter-label">互联方式</div><select id="interconnectSelect"><option value="全部">全部互联</option><option value="NVLink">NVLink</option><option value="InfiniBand">InfiniBand</option><option value="RoCE">RoCE</option><option value="PCIe">PCIe</option></select></div>
             <div class="filter-block"><div class="filter-label">特殊能力</div><div class="tag-list" data-filter="tag"><button data-value="低价">低价优先</button><button data-value="夜间优惠">夜间优惠</button><button data-value="多机多卡">多机多卡</button><button data-value="免费额度">免费额度</button><button data-value="裸金属">裸金属</button></div></div>
+            <div class="filter-block"><div class="filter-label">部署形态</div><div class="tag-list" data-filter="deployment"><button data-value="全部" class="selected">全部</button><button data-value="容器实例">容器实例</button><button data-value="裸金属">裸金属</button><button data-value="多机多卡">多机多卡训练</button></div></div>
             <div class="filter-block"><div class="filter-label">最低库存 <output id="stockOutput">0</output> 台</div><input id="stockRange" type="range" min="0" max="50" value="0" /></div>
             <div class="filter-note"><span>⌁</span><p>数据来自公开报价、RSS 与人工校准。价格仅作决策参考，跳转平台确认最终账单。</p></div>
           </aside>
           <div class="results-panel"><div class="results-toolbar"><div class="result-tabs"><button class="active" data-result-tab="all">全部资源 <b id="allCount">—</b></button><button data-result-tab="nvidia">NVIDIA <b id="nvidiaCount">—</b></button><button data-result-tab="ascend">国产算力 <b id="ascendCount">—</b></button></div><div class="sort-control"><span>排序</span><select id="sortSelect"><option value="price">价格最低</option><option value="stock">库存最多</option><option value="priority">采集优先级</option></select></div></div><div id="results" class="offer-list" aria-live="polite"></div><div id="emptyState" class="empty-state" hidden>没有符合当前筛选条件的算力报价。<button id="emptyReset">重置筛选</button></div></div>
         </div>
       </section>
+
+      <section id="directory" class="directory-section"><div class="section-header"><div><p class="eyebrow">01A / PLATFORM DIRECTORY</p><h2>全平台目录</h2></div><p class="section-intro">优先级来自 `plan.md`；链接指向平台官网、公开数据页或可核验来源。实时状态来自每日同步任务。</p></div><div class="directory-toolbar"><div class="directory-tabs"><button class="active" data-directory-tab="全部">全部 <b>41</b></button><button data-directory-tab="国内">国内</button><button data-directory-tab="海外">海外</button></div><input id="directorySearch" type="search" placeholder="搜索平台名称..." /></div><div id="platformDirectory" class="directory-grid"></div></section>
 
       <section id="compatibility" class="compatibility-section"><div class="section-header"><div><p class="eyebrow">02 / NATIVE COMPUTE</p><h2>国产算力 · 生态雷达</h2></div><p class="section-intro">同一颗芯片，在不同 CANN、驱动与框架版本上可能表现完全不同。我们把软件生态与硬件报价放在同一张决策表里。</p></div><div class="compat-grid"><article class="compat-card accent-cyan"><div class="compat-icon">昇</div><div><h3>昇腾 910B</h3><p>Ascend · 64 GB HBM</p></div><span class="compat-score">82<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:88%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:58%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:91%"></b></i><em>兼容</em></div></div><a href="https://www.hiascend.com/" target="_blank" rel="noreferrer">查看迁移手册 ↗</a></article><article class="compat-card accent-pink"><div class="compat-icon">摩</div><div><h3>摩尔线程 S4000</h3><p>MUSA · 48 GB</p></div><span class="compat-score">66<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:74%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:38%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:70%"></b></i><em>兼容</em></div></div><a href="#methodology">查看生态详情 ↗</a></article><article class="compat-card accent-yellow"><div class="compat-icon">海</div><div><h3>海光 DCU</h3><p>ROCm-like · 64 GB</p></div><span class="compat-score">71<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:82%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:44%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:62%"></b></i><em>验证中</em></div></div><a href="#methodology">查看生态详情 ↗</a></article></div></section>
 

@@ -1,13 +1,19 @@
 {
   "meta": {
-    "updatedAt": "2026-11-27T14:01:59.694Z",
-    "sourceCount": 4,
-    "status": "daily-sync",
+    "updatedAt": "2026-11-27T14:23:32.340Z",
+    "sourceCount": 44,
+    "status": "daily-sync-live",
     "sourceHealth": [
       {
         "name": "GPU算力雷达",
         "url": "https://rentgpu.link/china",
         "type": "html",
+        "status": "online"
+      },
+      {
+        "name": "GPU算力雷达 RSS",
+        "url": "https://rentgpu.link/feed.xml",
+        "type": "rss",
         "status": "online"
       },
       {
@@ -17,16 +23,466 @@
         "status": "online"
       },
       {
-        "name": "ModelScope",
-        "url": "https://modelscope.cn/",
-        "type": "html",
+        "name": "AutoDL",
+        "url": "https://www.autodl.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
         "status": "online"
+      },
+      {
+        "name": "恒源云",
+        "url": "https://www.gpushare.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "矩池云",
+        "url": "https://www.matpool.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TimeoutError"
+      },
+      {
+        "name": "Featurize",
+        "url": "https://featurize.ai/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "智星云",
+        "url": "https://www.zhixingyun.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "算家云",
+        "url": "https://www.suanji.cloud/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "优云智算",
+        "url": "https://www.youyunsuan.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "丹摩 DAMODEL",
+        "url": "https://damodel.com/",
+        "type": "GPU 租赁",
+        "priority": "P0",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "晨涧云",
+        "url": "https://rentgpu.link/platform/chenjian",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "仙宫云",
+        "url": "https://rentgpu.link/platform/xianggong",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "http-404"
+      },
+      {
+        "name": "算力自由",
+        "url": "https://rentgpu.link/platform/onie",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "http-404"
+      },
+      {
+        "name": "趋动云",
+        "url": "https://www.qudong.com/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "潞晨云",
+        "url": "https://www.luchencloud.com/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "共绩算力",
+        "url": "https://www.gongjiyun.com/",
+        "type": "分布式算力",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "PPIO 派欧云",
+        "url": "https://ppio.com/",
+        "type": "分布式算力",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "并行智算云",
+        "url": "https://www.parallelcompute.com/",
+        "type": "智算平台",
+        "priority": "P1",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "极智算",
+        "url": "https://www.jygpu.com/",
+        "type": "智算平台",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "超算互联网",
+        "url": "https://www.cscweb.cn/",
+        "type": "智算平台",
+        "priority": "P1",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
       },
       {
         "name": "Gitee AI",
         "url": "https://ai.gitee.com/",
-        "type": "html",
+        "type": "智算平台",
+        "priority": "P1",
+        "region": "国内",
         "status": "online"
+      },
+      {
+        "name": "无问芯穹",
+        "url": "https://infinigence.ai/",
+        "type": "智算平台",
+        "priority": "P1",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "华为云",
+        "url": "https://www.huaweicloud.com/product/ecs.html",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "阿里云",
+        "url": "https://www.aliyun.com/product/ecs",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "腾讯云",
+        "url": "https://cloud.tencent.com/product/cvm",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "火山引擎",
+        "url": "https://www.volcengine.com/product/gpucloud",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "百度智能云",
+        "url": "https://cloud.baidu.com/product/gpu.html",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "天翼云",
+        "url": "https://www.ctyun.cn/act/gpu",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "unreachable",
+        "error": "TimeoutError"
+      },
+      {
+        "name": "UCloud",
+        "url": "https://www.ucloud.cn/site/product/gpu.html",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "京东云",
+        "url": "https://www.jdcloud.com/cn/products/gpu",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "Lambda",
+        "url": "https://lambda.ai/service/gpu-cloud",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "RunPod",
+        "url": "https://www.runpod.io/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "Vast.ai",
+        "url": "https://vast.ai/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "Crusoe",
+        "url": "https://www.crusoe.ai/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "TensorDock",
+        "url": "https://tensordock.com/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "D算力（亿速云）",
+        "url": "https://gpuprice.cn/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "国内",
+        "status": "online"
+      },
+      {
+        "name": "QuickPod",
+        "url": "https://quickpod.io/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "Vultr",
+        "url": "https://www.vultr.com/products/cloud-gpu/",
+        "type": "公有云",
+        "priority": "P2",
+        "region": "海外",
+        "status": "http-403"
+      },
+      {
+        "name": "Clore.ai",
+        "url": "https://clore.ai/",
+        "type": "分布式算力",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "Akash Network",
+        "url": "https://akash.network/",
+        "type": "分布式算力",
+        "priority": "P1",
+        "region": "海外",
+        "status": "online"
+      },
+      {
+        "name": "GPUTW",
+        "url": "https://www.gputw.com/",
+        "type": "GPU 租赁",
+        "priority": "P1",
+        "region": "海外",
+        "status": "unreachable",
+        "error": "TypeError"
+      },
+      {
+        "name": "GPU价网",
+        "url": "https://gpuprice.cn/",
+        "type": "数据来源",
+        "priority": "P0",
+        "region": "全球",
+        "status": "online"
+      },
+      {
+        "name": "GPU算力雷达",
+        "url": "https://rentgpu.link/vs",
+        "type": "数据来源",
+        "priority": "P0",
+        "region": "全球",
+        "status": "online"
+      }
+    ],
+    "liveOfferCount": 13,
+    "rssItemCount": 20,
+    "platformCount": 41,
+    "rssItems": [
+      {
+        "title": "11月27日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-27",
+        "description": "11月27日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Fri, 27 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月26日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-26",
+        "description": "11月26日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Thu, 26 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月25日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-25",
+        "description": "11月25日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Wed, 25 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月24日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-24",
+        "description": "11月24日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Tue, 24 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月23日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-23",
+        "description": "11月23日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Mon, 23 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月22日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-22",
+        "description": "11月22日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Sun, 22 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月21日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-21",
+        "description": "11月21日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Sat, 21 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月20日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-20",
+        "description": "11月20日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Fri, 20 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月19日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-19",
+        "description": "11月19日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Thu, 19 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月18日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-18",
+        "description": "11月18日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Wed, 18 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月17日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-17",
+        "description": "11月17日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Tue, 17 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月16日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-16",
+        "description": "11月16日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Mon, 16 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月15日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-15",
+        "description": "11月15日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Sun, 15 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "想租 GPU 先比价：实时追踪 GPU 租赁价格的 5 个工具与平台选择全指南",
+        "link": "https://rentgpu.link/posts/gpu-rental-tracker-guide",
+        "description": "如何实时追踪并对比 GPU 租赁价格：5 个比价工具横评（rentgpu.link、GPUHour、gputracker.dev 等）、国内外靠谱平台定位、隐藏成本提醒与选卡建议。数据可回溯、可引用。",
+        "pubDate": "Sat, 14 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月14日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-14",
+        "description": "11月14日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Sat, 14 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月13日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-13",
+        "description": "11月13日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Fri, 13 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月12日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-12",
+        "description": "11月12日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Thu, 12 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月11日 GPU 比价快报：4090 低至 ¥1.15/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-11",
+        "description": "11月11日各平台 GPU 租用最低价一览：4090 低至 ¥1.15/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Wed, 11 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月10日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-10",
+        "description": "11月10日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Tue, 10 Nov 2026 08:30:00 +0800"
+      },
+      {
+        "title": "11月9日 GPU 比价快报：4090 低至 ¥0.87/时",
+        "link": "https://rentgpu.link/posts/daily-2026-11-09",
+        "description": "11月9日各平台 GPU 租用最低价一览：4090 低至 ¥0.87/时；含较昨日涨跌与选购建议。",
+        "pubDate": "Mon, 09 Nov 2026 08:30:00 +0800"
       }
     ]
   },
@@ -57,7 +513,7 @@
       "location": "上海 / 北京",
       "source": "公开报价 + 人工校准",
       "sourceUrl": "https://www.autodl.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "hengyuan-a100",
@@ -85,7 +541,7 @@
       "location": "北京",
       "source": "公开报价",
       "sourceUrl": "https://www.hengyuancloud.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "juchi-3090",
@@ -112,7 +568,7 @@
       "location": "杭州 / 成都",
       "source": "公开报价",
       "sourceUrl": "https://www.juchiyun.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "featurize-4090",
@@ -139,7 +595,7 @@
       "location": "香港",
       "source": "公开报价",
       "sourceUrl": "https://featurize.ai/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "zhixing-a800",
@@ -166,7 +622,7 @@
       "location": "北京 / 上海",
       "source": "公开报价",
       "sourceUrl": "https://www.zhixingyun.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "suanji-4090d",
@@ -194,7 +650,7 @@
       "location": "上海 / 广州",
       "source": "公开报价",
       "sourceUrl": "https://www.suanji.cloud/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "youyun-h20",
@@ -221,7 +677,7 @@
       "location": "北京",
       "source": "公开报价",
       "sourceUrl": "https://www.youyunsuan.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "damodel-a100",
@@ -249,7 +705,7 @@
       "location": "杭州",
       "source": "公开报价",
       "sourceUrl": "https://damodel.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "gitee-910b",
@@ -277,7 +733,7 @@
       "location": "北京",
       "source": "公开报价",
       "sourceUrl": "https://ai.gitee.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "cannlab-910b",
@@ -305,7 +761,7 @@
       "location": "中国大陆",
       "source": "官方活动页",
       "sourceUrl": "https://www.hiascend.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "jygpu-4090",
@@ -314,9 +770,9 @@
       "gpu": "RTX 4090",
       "memory": 24,
       "gpuCount": 1,
-      "hourly": 1.3,
+      "hourly": 1.9,
       "monthly": 0,
-      "stock": 11,
+      "stock": 4,
       "chip": "nvidia",
       "priority": "P1",
       "tags": [
@@ -331,9 +787,11 @@
       ],
       "interconnect": "PCIe",
       "location": "上海",
-      "source": "公开报价",
-      "sourceUrl": "https://www.jygpu.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/jygpu",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
     },
     {
       "id": "modelscope-4090",
@@ -361,7 +819,7 @@
       "location": "中国大陆",
       "source": "官方活动页",
       "sourceUrl": "https://modelscope.cn/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "ppio-h100",
@@ -390,7 +848,7 @@
       "location": "北京 / 上海",
       "source": "公开报价",
       "sourceUrl": "https://ppio.com/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "parallel-910b",
@@ -418,7 +876,7 @@
       "location": "深圳",
       "source": "公开报价",
       "sourceUrl": "https://www.bjtu.edu.cn/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "lambda-a100",
@@ -445,7 +903,7 @@
       "location": "美国西部",
       "source": "公开报价",
       "sourceUrl": "https://lambda.ai/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "runpod-a100",
@@ -474,7 +932,7 @@
       "location": "美国 / 欧洲",
       "source": "公开报价",
       "sourceUrl": "https://www.runpod.io/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "vast-4090",
@@ -501,7 +959,7 @@
       "location": "全球",
       "source": "公开报价",
       "sourceUrl": "https://vast.ai/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
     },
     {
       "id": "crusoe-h100",
@@ -529,7 +987,333 @@
       "location": "美国中部",
       "source": "公开报价",
       "sourceUrl": "https://www.crusoe.ai/",
-      "updatedAt": "2026-11-27T14:01:59.694Z"
+      "updatedAt": "2026-11-27T14:23:32.340Z"
+    },
+    {
+      "id": "live-autodl-rtx-3090-0",
+      "provider": "AutoDL",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.39,
+      "monthly": 0,
+      "stock": 11,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/autodl",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-恒源云-rtx-3090-1",
+      "provider": "恒源云",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.2,
+      "monthly": 0,
+      "stock": 4,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/gpushare",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-矩池云-t4-16gb-2",
+      "provider": "矩池云",
+      "region": "中国大陆",
+      "gpu": "T4 16GB",
+      "memory": 16,
+      "gpuCount": 1,
+      "hourly": 1.35,
+      "monthly": 0,
+      "stock": 5,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/matpool",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-优云智算-rtx-3090-3",
+      "provider": "优云智算",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.19,
+      "monthly": 0,
+      "stock": 6,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/compshare",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-featurize-rtx-3090-4",
+      "provider": "Featurize",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.62,
+      "monthly": 0,
+      "stock": 1,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/featurize",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-智星云-rtx-3090-5",
+      "provider": "智星云",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.1,
+      "monthly": 0,
+      "stock": 3,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/aistation",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-蓝耘-rtx-4090-6",
+      "provider": "蓝耘",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 2.3,
+      "monthly": 0,
+      "stock": 1,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "实时抓取",
+        "待核实"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/lanyun",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "reference",
+      "fetchedAt": "—"
+    },
+    {
+      "id": "live-晨涧云-rtx-3090-7",
+      "provider": "晨涧云",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 0.83,
+      "monthly": 0,
+      "stock": 3,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/chenjian",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-算家云-rtx-4090d-24gb-8",
+      "provider": "算家云",
+      "region": "中国大陆",
+      "gpu": "RTX 4090D 24GB",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 1.14,
+      "monthly": 0,
+      "stock": 6,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/suanjiayun",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-并行智算云-v100-32gb-9",
+      "provider": "并行智算云",
+      "region": "中国大陆",
+      "gpu": "V100 32GB",
+      "memory": 32,
+      "gpuCount": 1,
+      "hourly": 3.1,
+      "monthly": 0,
+      "stock": 9,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "实时抓取",
+        "待核实"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/bingxing",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "reference",
+      "fetchedAt": "—"
+    },
+    {
+      "id": "live-ppio-派欧云-rtx-4090-10",
+      "provider": "PPIO 派欧云",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.16,
+      "monthly": 0,
+      "stock": 3,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/ppio",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
+    },
+    {
+      "id": "live-共绩算力-rtx-4090-11",
+      "provider": "共绩算力",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 0,
+      "gpuCount": 1,
+      "hourly": 1.98,
+      "monthly": 0,
+      "stock": 18,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "实时抓取"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "interconnect": "—",
+      "location": "以平台页面为准",
+      "source": "rentgpu.link",
+      "sourceUrl": "https://rentgpu.link/platform/gongji",
+      "updatedAt": "2026-11-27T14:23:32.340Z",
+      "status": "live",
+      "fetchedAt": "2026-11-27 21:45"
     }
   ]
 }
