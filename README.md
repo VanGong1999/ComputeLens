@@ -160,6 +160,8 @@ npm run watch:gpu -- --config config/watch.example.json --dry-run
 4. Live catalog refresh 定时更新并提交 catalog.json、platforms.json、history.json、coverage-audit.json。
 5. 采集工作流成功后由 workflow_run 再触发部署，避免机器人提交不触发 push 工作流的问题。
 
+发布产物使用运行ID与重试次数组成的独立名称，并在部署前等待产物元数据可读，避免首次读取未找到产物、重跑出现同名产物冲突。
+
 如部署失败，先查看 Actions 中失败步骤。请勿把整个源码目录当成构建产物上传；发布目录应为 dist/。库存工具凭据只用于你自己的本地进程，不要提交到仓库或放进前端。
 
 ## 主要目录
