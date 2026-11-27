@@ -1,0 +1,22 @@
+{
+  "sources": ["catalog"],
+  "catalogPath": "data/catalog.json",
+  "gpuModels": ["RTX 4090", "RTX 5090", "A100 SXM4", "H100 SXM", "H200", "B200"],
+  "providers": [],
+  "minGpus": 1,
+  "maxGpus": 2,
+  "minMemoryGb": 0,
+  "maxHourlyUsd": 2,
+  "diskGb": 20,
+  "pollIntervalMs": 30000,
+  "maxWaitMs": 3600000,
+  "maxPolls": 120,
+  "maxRetries": 2,
+  "requestTimeoutMs": 10000,
+  "requestIntervalMs": 10000,
+  "apiKeyEnv": "VAST_API_KEY",
+  "accountEnv": "VAST_ACCOUNT_ID",
+  "image": "",
+  "acknowledgeAdditionalCosts": false,
+  "stateFile": ".gpu-watcher-vast-reservation.jsonl"
+}

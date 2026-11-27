@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { runIngestion } from '../src/ingestion.mjs';
+import { appendHistory } from '../src/market.mjs';
 
 const catalogPath = new URL('../data/catalog.json', import.meta.url);
 const platformsPath = new URL('../data/platforms.json', import.meta.url);
@@ -27,6 +28,9 @@ const catalogJson = `${JSON.stringify(catalog, null, 2)}\n`;
 const platformsJson = `${JSON.stringify(platforms, null, 2)}\n`;
 await writeFile(platformsPath, platformsJson);
 await writeFile(catalogPath, catalogJson);
+const historyPath=new URL('../data/history.json',import.meta.url);
+const history=await readFile(historyPath,'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {version:1,snapshots:[]};throw error;});
+await writeFile(historyPath,JSON.stringify(appendHistory(history,catalog))+'\n');
 console.log(JSON.stringify({ updatedAt: catalog.meta.updatedAt, ...catalog.meta.coverage, rssItems: catalog.meta.rssItems.length, errors: catalog.meta.errors.length }, null, 2));
 const priceSources = catalog.meta.sourceHealth.filter(h => h.url === 'https://rentgpu.link/api/prices' || h.stage === 'directory-detail' && h.parsedOfferCount > 0);
 if (!priceSources.some(h => h.status === 'online')) {

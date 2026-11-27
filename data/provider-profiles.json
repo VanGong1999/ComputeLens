@@ -1,0 +1,573 @@
+{
+  "updatedAt": "2026-11-27",
+  "providers": [
+    {
+      "name": "AutoDL",
+      "url": "https://www.autodl.com/",
+      "region": "国内",
+      "audience": "以单机训练、课程实验、模型复现和交互开发为主的个人及科研团队；需公网服务或多机通信时应先核对产品类型。",
+      "summary": "提供容器实例、容器实例 Pro、镜像复用及弹性部署。普通容器与 Pro 的系统盘收费不同，不能仅用 GPU 小时价估算总成本；本次核实公开规则，未租机实测。",
+      "billing": "普通容器按开关机时长精确到秒，最低扣费 0.01 元，整点及关机结算；GPU 空闲仍计时。包日/周/月预付费并预留 GPU，关机不暂停租期。按量关机后不保证原机有空闲 GPU。付费存储另算。",
+      "storage": "普通容器的扩容数据盘关机后仍按日计费；Pro 系统盘基础 30GB 为 0.10 元/日，扩容后不能直接缩容。文件存储免费 20GB，超额 0.01 元/GB/日；网盘免费 20GB，扩容 0.30 元/GB/月。两类存储的计量方式不同，勿混用。",
+      "network": "同地区共享外网带宽，不另收实例带宽及流量费；文档所列地区总带宽约 3–10Gbps，不是每台独享速率。可用 SSH 隧道及开放端口方案部署应用；固定独立公网 IP 权益未核实。",
+      "multiGpu": "同一实例可以租用多张 GPU，关机后升降配可调整卡数。多机并行专页写明不再开通内网 IP，FAQ 又引导多机需求联系客服；因此标准自助多机互联未核实，不能把单机多卡视作已具备 IB 集群。",
+      "images": "支持选择框架镜像、保存自定义镜像、重置环境和迁移实例；自定义镜像存储免费 30GB，超出按当日峰值容量计费。镜像是环境复用方式，不能代替对各数据目录的备份核对。",
+      "access": "支持网页 JupyterLab、SSH，以及 VS Code/PyCharm 远程开发教程；API 可管理资源。长任务需使用后台运行方式，关闭浏览器本身不等于关机或停止扣费。",
+      "refund": "包年包月转按量会按已使用时长对应档位重算消费，先扣已支付代金券，再退未用现金部分至平台余额，未用券不退。发票页明确开票后不支持余额提现；一般充值提现的手续费、到账时间未核实，套餐退余额不等于原路退款。",
+      "invoicing": "支持按消费账单或充值金额开票，单张满 10 元；可申请企业普票、专票、个人及英文发票。按消费开票附账单明细，按充值开票附充值证明。2024 年 9 月起线上不再开纸质票，特殊需求联系客服。",
+      "discounts": "优惠：学生认证进入会员通道，享会员价格。conditions：需教育邮箱认证或客服审核，认证一次有效一年，到期重认证；具体机型会员价和券适用范围以购买页为准。期限：学生资格周期已核实，活动统一截止日未公布；不编造统一折扣比例。",
+      "limitations": "普通容器、Pro 与弹性部署不能混作同一种配置；长租关机仍占租期，按量重开可能无卡。共享带宽不是吞吐保证，多机互联口径存在差异。已释放数据不可找回；具体库存、账单实付和应用可用性未实测。",
+      "sources": [
+        {
+          "title": "充值与计费：秒级结算、套餐转换及各类存储",
+          "url": "https://www.autodl.com/docs/price/"
+        },
+        {
+          "title": "发票：开票方式及开票后提现限制",
+          "url": "https://www.autodl.com/docs/invoice/"
+        },
+        {
+          "title": "网络：共享带宽与流量费用",
+          "url": "https://www.autodl.com/docs/network/"
+        },
+        {
+          "title": "多机多卡并行：内网 IP 开通限制",
+          "url": "https://www.autodl.com/docs/distributed_training/"
+        },
+        {
+          "title": "FAQ：多卡、重开价格与释放数据",
+          "url": "https://www.autodl.com/docs/qa/"
+        },
+        {
+          "title": "学生认证：会员资格与有效期",
+          "url": "https://www.autodl.com/docs/student/"
+        },
+        {
+          "title": "文档导航：JupyterLab、SSH、镜像及 API",
+          "url": "https://www.autodl.com/docs/"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "恒源云",
+      "url": "https://gpushare.com/",
+      "region": "国内",
+      "audience": "需要中文训练环境、镜像备份和按量租机的个人或团队；特别需要管理临时盘留存期限的用户。",
+      "summary": "提供 GPU 实例、云盘、NAS、自定义镜像和公网自定义服务。临时数据盘、实例本身及共享存储有不同回收周期，提现还会触发全账户数据清除。",
+      "billing": "有按量及包天/周/月/年模式。按量开通预冻结一小时费用，整点按实际使用时长结算；已关机时不收实例计算费且不保留 GPU。价格与活动机型依下单页面核对，数据存储单独按小时结算。",
+      "storage": "/hy-tmp 初始 50GB，扩容 0.0004 元/GB/小时，已关机停止该临时盘计费；按量关机或包周月到期超过 24 小时可能删除临时盘。实例关机保存 10 天；中文价格页另列欠费第 15 天中午清理个人数据、NAS 和镜像，不能把 10 天套到所有存储。",
+      "network": "支持公网自定义服务，官方示例要求应用监听 0.0.0.0:8080，再从控制台访问。SSH 文档明确大量传输可能被风控限速。独立公网 IP、专属带宽、流量单价与跨节点内网规则未核实。",
+      "multiGpu": "价格文档支持单实例多卡，并列充值额度相关配额门槛；实际可选卡数以账户与主机资源为准。NVLink、IB/RDMA 和跨机分布式网络是否可用未核实，不将多卡选择直接解释成高速互联。",
+      "images": "官方镜像可选 CUDA、cuDNN、Python 环境，预装 JupyterLab/TensorBoard；支持备份镜像及通过个人数据导入镜像文件。镜像文档说明已取消 Docker Hub 直接导入；导入镜像不会自动安装 JupyterLab/TensorBoard。",
+      "access": "可通过 SSH、JupyterLab 和远程 IDE 使用实例；支持团队管理与实例迁移。SSH 主机名、端口、密码从控制台获取；自定义服务与 SSH 连接是不同入口。",
+      "refund": "可申请未使用资金提现，按总充值减总使用金额（含券消费）核算，并非全部可用余额都能退。已开票部分及超过一年的充值不退；微信/支付宝退款扣 1% 手续费。价格页列次月 10 日统一审核、通过后预计 7 个工作日原路退回。提交会清空余额、券和全部数据，须先停机并迁出。",
+      "invoicing": "充值后可申请个人/企业/组织增值税普通电子发票，通常 5 个工作日内开具；已退款、已开票及券抵扣部分不可重复开票。高校需要盖章消费证明可联系客服；专票支持情况未核实。",
+      "discounts": "优惠：邀请规则列受邀用户获 10 元代金券。conditions：经邀请注册、绑定微信并启动实例，双方须通过真实用户审核；限支持代金券的实例及临时存储，不可转赠、不可抵欠费。期限：券面为准，固定有效天数未核实。文档的 11 月发帖活动缺年份，不认定为 2026 年活动；邀请人奖励不计作受邀者福利。",
+      "limitations": "提现会删数据，临时盘可能早于实例保留期清理。中英文文档对存储欠费保留期有差异，本记录采用中文价格页并保留复核要求。镜像文档含旧系统示例，不代表当前可租的全部版本。",
+      "sources": [
+        {
+          "title": "产品价格：计算、存储、配额及提现清理",
+          "url": "https://www.gpushare.com/docs/product/price/"
+        },
+        {
+          "title": "充值退费 FAQ：退款手续费",
+          "url": "https://www.gpushare.com/docs/faq/deposit/"
+        },
+        {
+          "title": "发票相关：普票、时效及明细",
+          "url": "https://www.gpushare.com/docs/faq/receipt/"
+        },
+        {
+          "title": "镜像：备份与导入方式",
+          "url": "https://www.gpushare.com/docs/instance/image/"
+        },
+        {
+          "title": "公网暴露服务：监听地址与端口",
+          "url": "https://www.gpushare.com/docs/best_practices/custom/"
+        },
+        {
+          "title": "登录 Linux 实例：SSH 与传输限速",
+          "url": "https://www.gpushare.com/docs/getting-started/login_instance/"
+        },
+        {
+          "title": "邀请券：领取步骤与无年份活动",
+          "url": "https://www.gpushare.com/docs/free_ride/coupon/"
+        },
+        {
+          "title": "代金券相关：使用范围与限制",
+          "url": "https://www.gpushare.com/docs/faq/coupon/"
+        },
+        {
+          "title": "英文价格页：与中文保留期口径不同",
+          "url": "https://en.gpushare.com/docs/product/price/"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "矩池云",
+      "url": "https://matpool.com/",
+      "region": "国内",
+      "audience": "高校教学、学生实验、需要网页开发和环境保存的研究者；也适用于按配额组建小规模训练集群的团队。",
+      "summary": "提供 GPU 租用、区域网盘、保存环境、分布式集群及矩阵课堂。课堂可分配算力、共享环境和管理作业；网盘与机器的地域必须匹配。",
+      "billing": "按量以分钟计费，仅运行状态收费，启动/保存/恢复/不可用不收计算费。支持包日/周/月；FAQ 写明这些套餐不支持手动释放。按量结算先抵时长卡、算力豆，再以优惠券抵余额，GPU 单价不是含网盘的总账单。",
+      "storage": "每用户网盘免费 5GB，默认挂载 /mnt，实例释放不清空网盘；不同区域不互通。保存环境的 .snap 文件占用网盘容量。支持按月扩容，教程列最高 8000GB，超过需咨询；欠费清理规则不等于无限期免费保存。",
+      "network": "网盘可选择运营商或教育网线路。实例有自定义端口及映射功能；入门教程要求租用前设置端口，实例启动后不能直接追加导出端口。独立公网 IP、流量收费和保证带宽未核实。",
+      "multiGpu": "支持单节点多卡及有集群标识的多机互联，默认每用户 1 个集群、每集群 5 台机器。基础集群可网络互通，深度学习集群配置主节点和 SSH/NCCL 环境；HC Docker 实例不能加入，深度学习集群不支持 Windows 节点。",
+      "images": "可选框架镜像、自行安装依赖，并将本地文件变更保存为环境，下次从我的环境启动。网盘不足会导致保存失败；自动释放如同时要求保存环境，保存失败可能恢复运行并继续产生费用。",
+      "access": "支持 JupyterLab、SSH、VS Code/PyCharm 和 VNC 指引；充值前需实名认证。教学平台支持课程、成员与算力管理，团队版提供共享网盘及权限；具体角色权限以相应产品说明为准。",
+      "refund": "个人账户现金余额提现、手续费与到账期限：未核实。已核实包日/周/月实例不支持用户提前手动释放；不能据此推导所有账户余额不可退，也不能把结束按量租用视作充值退款。",
+      "invoicing": "默认开电子发票，可选 GPU 云服务器租用或软件服务费；消费满 100 元可在个人中心的我的账户自助申请，未出现入口时联系客服。支持租赁明细；专票条件、低于门槛的人工办理结果未核实。",
+      "discounts": "优惠：教育认证学生采购算力豆 95 折、教师 9 折；邀请新用户双方获券面合计 118 元礼包。conditions：教育折扣针对算力豆采购；邀请券仅抵按时租用的余额部分，不用于网盘或包日/周/月，叠券须满足累计门槛，时长卡及豆抵扣部分不计门槛。期限：邀请券 7 天，活动截止日未公布；118 元不是无门槛现金。",
+      "limitations": "网盘、环境与实例有区域绑定；包租无法自行提前释放。集群配额及机型标识限制实际部署范围，文档示范框架版本不代表推荐新版本。退款信息缺口已明确保留。",
+      "sources": [
+        {
+          "title": "FAQ：结算、开票、端口及邀请券",
+          "url": "https://matpool.com/supports/reference/faqs"
+        },
+        {
+          "title": "入门教程：存储、环境、访问及教育折扣",
+          "url": "https://matpool.com/supports/doc-quick-start"
+        },
+        {
+          "title": "分布式集群：配额、节点与网络限制",
+          "url": "https://matpool.com/supports/distributed-training"
+        },
+        {
+          "title": "矩阵课堂：教学功能与算力管理",
+          "url": "https://matpool.com/supports/doc-class"
+        },
+        {
+          "title": "团队版：共享网盘、角色和账单",
+          "url": "https://www.matpool.com/supports/doc-use-team-on-matpool"
+        },
+        {
+          "title": "官方联系方式：未公开退款条件的核实入口",
+          "url": "https://matpool.com/supports/contact/methods"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "优云智算",
+      "url": "https://www.compshare.cn/",
+      "region": "国内",
+      "audience": "需要容器与 Windows/Linux 虚机选择、独立 IP 可用区、团队账单和企业开票的开发者及企业。",
+      "summary": "提供 GPU 实例、框架/系统/私有/社区镜像、共享存储及 API。各可用区的网络、磁盘和镜像能力不同；只有部分区域有独立公网 IP。",
+      "billing": "按量后付费按秒计量、整点生成账单；关机回收 CPU/GPU/内存并停收计算费，云盘和镜像仍可收费。包日/月预付费默认自动续费，需主动核查。总费用包含实例、云盘、私有镜像、云存储、独享带宽及付费社区镜像。",
+      "storage": "华北二A/上海二B 的 SSD 系统盘免费 100GB，A800 的 RSSD 系统盘无免费额度；华北一C 本地系统盘免费 50GB。新增数据盘创建即收费，不以挂载为条件；华北一C 不支持数据盘，持久化可选云存储 Pro。私有镜像免费 30GB，超额计费。",
+      "network": "端口专页区分：华北二A/上海二B 有固定独立公网 IP 和账号级防火墙，支持 TCP/UDP/ICMP/GRE；其他列明区域为域名加映射端口，只支持 HTTP/TCP，各最多 10 个，不能套用独立 IP 宣传。独享带宽单独计费。",
+      "multiGpu": "计费页明确存在多卡配置，需按实际卡数和资源组合查询控制台。已核实实例可升降配；不同机型的 NVLink、跨机 RDMA、集群调度和拓扑保证未核实。",
+      "images": "基础镜像为 Docker 框架环境，系统镜像为 Windows/Ubuntu 虚机；支持私有及社区镜像。社区镜像可能收费，从付费社区镜像保存后的实例再次使用仍可能收作者费用；不能将保存镜像解释为免除授权费用。",
+      "access": "提供 Linux 入门、Windows 远程登录、Jupyter、API 与团队管理文档。个人/高校/企业认证权益不同；网络端口和镜像类型应按可用区一起选择。",
+      "refund": "提现页按现金余额扣累计补贴、待付订单、冻结及多开票金额计算。支付宝 90 天内、微信一年内可快捷提现，单次上限 1 万元、每日 3 次；较早订单或线下充值需工单。用户协议另限制无理由退服务费且年付不允许删除退费；现金提现与订单退订不能混同，冲突适用范围需客服书面确认。",
+      "invoicing": "财务中心支持数电普票及专票。个人实名申请企业普票需升级认证或补充任职/代付材料；企业专票要求高校或企业认证并核对付款方与抬头。境外公司可申请 invoice；多开票金额影响提现额度，可按规则办理退票。",
+      "discounts": "优惠：个人实名成功发 5 元赠金，高校或企业认证购买算力资源享 95 折。conditions：必须完成对应主体认证，赠金不是可提现现金；与其他优惠是否叠加未核实。期限：认证页未公布固定活动截止日或赠金到期日，按账户权益核对；邀请者消费佣金不列为客户福利。",
+      "limitations": "功能概览概括为固定 IP，端口专页却列区域例外，本记录按区域细则表达。存储免费额度和盘类型不能跨区通用。年付退款限制及默认续费需要单独评估；实时库存、实际开票与提现未操作。",
+      "sources": [
+        {
+          "title": "计费方式：秒级计量、关机及自动续费",
+          "url": "https://compshare.cn/docs/operation/charge/billdescribe"
+        },
+        {
+          "title": "计费概览：区域存储额度及附加费用",
+          "url": "https://www.compshare.cn/docs/operation/charge/bill"
+        },
+        {
+          "title": "功能概览：镜像与资源管理",
+          "url": "https://www.compshare.cn/docs/operation/introduce/basicconcepts"
+        },
+        {
+          "title": "防火墙及端口：不同区域的公网能力",
+          "url": "https://www.compshare.cn/docs/operation/gpu/firewall"
+        },
+        {
+          "title": "提现规则：余额公式、渠道与时间",
+          "url": "https://www.compshare.cn/docs/uaccount/bill/withdrawalrules"
+        },
+        {
+          "title": "用户协议：服务退款及年付限制",
+          "url": "https://www.compshare.cn/docs/overview/serviceagreement/user"
+        },
+        {
+          "title": "开具发票：认证、抬头与材料",
+          "url": "https://www.compshare.cn/docs/uaccount/bill/invoice"
+        },
+        {
+          "title": "认证区别：个人赠金、高校和企业折扣",
+          "url": "https://www.compshare.cn/docs/uaccount/identity/authentication"
+        },
+        {
+          "title": "Linux 快速开始：实例部署与访问",
+          "url": "https://www.compshare.cn/docs/operation/gpu/quickstart"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "算家云",
+      "url": "https://suanjiayun.com/",
+      "region": "国内",
+      "audience": "需要按秒租用、项目网盘和应用镜像的学生、个人开发者及科研团队；长租用户应先确认套餐不可逆转换与退款限制。",
+      "summary": "提供容器实例、项目网盘、项目镜像、AI 应用镜像及科研软件指引。项目化管理便于区分资源，但计算、磁盘、镜像和积分具有各自费用规则。",
+      "billing": "按量开机计费，不满小时按秒计算，整点与关机结算。仅按量实例可无卡开机，文档价 0.01 元/小时、不满一小时按 0.01 元。包天/周/月预付费，关机仍计租期；只支持按量转套餐，套餐不能反向转换，一个计费月为 30 天。",
+      "storage": "本地数据盘免费 50GB，项目网盘 30GB，镜像 50GB；超额均列 0.01 元/GB/日，按当日峰值结算，关机仍可能产生费用。连续关机 7 天释放实例的系统盘及本地盘；连续三个月未登录或欠费达到 50 元可能释放包括网盘在内的资源。",
+      "network": "帮助中心提供开放端口、SSH 隧道、Nginx 多服务转发和学术资源加速指引。独立公网 IP、协议数量限制、带宽保证和流量是否另计费未核实；不能从有端口教程推断无限制公网服务。",
+      "multiGpu": "帮助中心有实例租用、配置管理及裸金属入口，但本次未取得明确单实例卡数上限或高速互联配置表；多卡额度、NVLink、IB/RDMA 与跨机集群能力均未核实。",
+      "images": "提供项目镜像、镜像社区和 JupyterLab 基础镜像教程，并覆盖 NAMD、Gromacs、LAMMPS、VNC 与 TensorBoard。镜像免费额度与网盘分开计算；具体框架版本和镜像是否收费应在部署页核对。",
+      "access": "官方文档提供 VS Code、PyCharm、SSH 隧道、Xshell/WindTerm 文件传输、网页 JupyterLab 和 VNC 指引。实名认证涉及新人权益；对外 API 的开放条件本次未核实。",
+      "refund": "仅经官方客服线下申请并沿原支付渠道退回，须审核，不是无条件退款。已使用的赠送算家币价值和已消费现金均会扣除，还可能扣手续费；剩余赠币清零。退款页将误充、需求变化等列入不退款情形。具体费率、到账时间未核实，不推导为扣固定百分比即可退。",
+      "invoicing": "按已实际消费的充值金额核算可开票额，算家币不可开票。个人中心费用→发票，先填单位信息；最低 2 元，文档预计 5–7 个工作日。专票类型、税率及加盖章明细条件未核实。",
+      "discounts": "优惠：新用户注册并关注公众号得 2 枚算家币，实名得 3 枚；专业版有连续租期折扣。conditions：手机号验证、同一身份证仅一次新人奖励，积分仅用于平台消费，不可提现/转赠/开票；专业版折扣不外推青春版，按实时价格。期限：新人活动结束时间以通知为准，积分固定有效期未核实；推荐官佣金不计客户福利。",
+      "limitations": "计费规则只允许按量转包租，不能照搬其他平台的随时退包租。退款审核存在较广限制；关机 7 天会清除实例资源。青春版资源优化可能提前 24 小时通知，长期任务需关注通知。",
+      "sources": [
+        {
+          "title": "计费说明：按量、包租、存储及回收",
+          "url": "https://suanjiayun.com/help/68b6bc64482ba172c827c2df"
+        },
+        {
+          "title": "财务与发票：开票额度、门槛与时效",
+          "url": "https://suanjiayun.com/help/68b6bc92482ba172c827c2e2"
+        },
+        {
+          "title": "退款与欠费：退款渠道、扣减和拒退情形",
+          "url": "https://suanjiayun.com/help/68b6bcaf482ba172c827c2e3"
+        },
+        {
+          "title": "新用户活动：积分条件及期限口径",
+          "url": "https://suanjiayun.com/help/68b6c4bc482ba172c827c2e5"
+        },
+        {
+          "title": "项目网盘：管理入口",
+          "url": "https://suanjiayun.com/help/68b6988d482ba172c827c291"
+        },
+        {
+          "title": "帮助中心：镜像、端口和开发工具指引",
+          "url": "https://suanjiayun.com/help"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "智星云",
+      "url": "https://www.ai-galaxy.cn/",
+      "region": "国内",
+      "audience": "需要 Linux/Windows 云主机、GPU 容器或裸金属，并希望分别调整 CPU、内存、磁盘和带宽的个人、高校及企业。",
+      "summary": "算力市场分云主机、云容器和裸金属；创建时选 GPU 卡数、镜像、磁盘保留及续费方式。磁盘保留和算力券处理是停租后的重要差异。",
+      "billing": "官网云主机说明支持按小时/日/月付费；创建时可设自动续费并选择算力券优先。保留磁盘和付费带宽属于另行扣费项目。秒/分钟取整、停机后的完整计算费规则及账单导出格式未核实。",
+      "storage": "创建时必须选择是否保留磁盘，可添加硬盘或挂载共享盘。FAQ 明确本地数据盘多数为物理盘、无冗余备份，共享云盘采用多副本；实例结束前应核对保留全部磁盘选项。当前各类盘免费额度、单价与欠费清理时间未核实。",
+      "network": "FAQ 说明连接地址共享，通过预留端口及映射访问业务；带宽可在控制台修改，每 24 小时一次。固定独立公网 IP 权益、内网 RDMA 与公网速度保证未核实，官网概括性网络能力不外推全部产品。",
+      "multiGpu": "租用流程明确可以选择 GPU 数量，CPU/内存可后续调整，另有多卡裸金属产品。各卡型最大卡数、NVLink 拓扑和跨主机高速网络未核实；创建页显示多卡不等于保证分布式训练效率。",
+      "images": "创建时选系统镜像，支持 Windows/Linux 相关使用教程，二代镜像可安装可选插件；控制台支持重置系统。自定义镜像的具体收费、跨产品兼容及可迁移范围未核实。",
+      "access": "控制台提供连接信息与预留端口；官方教程覆盖 SSH、Jupyter Notebook、VS Code，Windows 镜像可用远程桌面。旧版 API 文档仅面向签约企业客户，当前新版 API 的一般账号资格未核实。",
+      "refund": "FAQ 明确未用账户余额可联系客服申请退款；算力券及已开票余额不可退。未核实退款手续费、原路处理时限。算力券可能来自实例费用返还，因此结束实例后获得券不等于获得可提现现金。",
+      "invoicing": "控制台可申请专票或普票，填写金额、抬头和内容，开具后发送邮箱并可查看进度。支持高性能云计算服务、增值电信服务费等所列项目。未消费余额为开票转成算力券后不可兑现；最低开票额与处理时效未核实。",
+      "discounts": "优惠：FAQ 列新人注册获券面总计 500 元礼包，官网另展示限时机型价及企业/高校定制折扣。conditions：礼包包含不同券种，门槛、适用订单和折扣须看账户票面；算力券不可兑现且不能抵欠款，500 元不是现金余额。期限：活动年份、统一截止日和各券有效期未核实；不把首页最低价当成所有配置通用价。",
+      "limitations": "官网泛称多副本备份，但 FAQ 明确本地盘无冗余，应按盘类型判断。不同产品不能共用停机或网络假设；旧版 API 开放限制不可冒充新版承诺。租机、领券和退款均未实测。",
+      "sources": [
+        {
+          "title": "官网产品说明：云主机、裸金属与计费周期",
+          "url": "https://www.ai-galaxy.cn/"
+        },
+        {
+          "title": "新版使用流程：配置、续费、镜像与磁盘保留",
+          "url": "https://gpu.ai-galaxy.cn/docs_v2/"
+        },
+        {
+          "title": "新版 FAQ：退款、发票、券、数据及带宽",
+          "url": "https://gpu.ai-galaxy.cn/docs_v2/常见问题.html"
+        },
+        {
+          "title": "旧版 API 简介：企业客户开放限制",
+          "url": "https://gpu.ai-galaxy.cn/docs_v1/1.7-智星云API简介/"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "Featurize",
+      "url": "https://featurize.cn/",
+      "region": "国内",
+      "audience": "习惯 JupyterLab、希望快速开始机器学习实验，并通过同步盘和子账户管理代码、模型及费用的个人或实验室。",
+      "summary": "以在线工作区、实例租用、同步盘和环境复用为核心。按量与长租的退出规则不同，同步盘与本地盘的生命周期也不同。",
+      "billing": "按量标价每小时，实际以分钟计费，从租用起开始；可在不中断运行的情况下转长租。长租有 1/7/30 天档，到期可自动归还或转按量，未设置自动归还可能继续扣费。同步盘扩容单独收费。",
+      "storage": "持久化目录为 /home/featurize/work，默认 30GB；扩容订阅 0.1 元/GB/月，修改或取消通常在下次周期生效。部分老账号超额按 0.001 元/GB/小时计费，不能混作订阅价。归还或重置清理本地数据；同步盘也有长期未使用清理规则。",
+      "network": "可用 featurize port export 将实例服务暴露到公网，服务须监听 0.0.0.0；每台最多暴露 10 个端口，公网访问者不自动经过应用鉴权。独立 IP、带宽保证与流量收费未核实。",
+      "multiGpu": "2024 年官方维护通知提及多机多卡训练与内网通信，但不是当前可售配置承诺。现有单实例多卡数量、节点间互联、NVLink/RDMA 与申请条件未核实。",
+      "images": "有镜像、环境持久化、数据集与 Stable Diffusion 指引；可借持久化目录和启动脚本复用环境。同步盘经网络访问，官方不建议用它承载大量训练数据集的高频读取；具体镜像版本应按实例选择。",
+      "access": "定制 JupyterLab 工作区、SSH、VS Code 和 PyCharm 均有官方指引。子账户可共享主账户余额或受额度管理，主账户付费不意味着可访问子账户虚拟机；云盘扩容不在主账户实例计费范围内。",
+      "refund": "长租实例本身无问题时不能中途退换，且不可用代金券支付。余额退款规则存在冲突：发票页称已申请开票部分不支持退还，服务协议则写明退票/红冲后退剩余现金的流程。适用边界、手续费与到账期限需客服确认，不作全额可退承诺。",
+      "invoicing": "账户中心申请学校或企业发票，服务项目为信息技术服务下的云计算；官方列每周一、四统一开票，前一日 23:59 后至开票前申请冻结不可修改。可另申请导出消费明细；可开额度以账户显示为准。",
+      "discounts": "优惠：账户文档说明充值按档赠代金券，但本次未核实当前档位与比例。conditions：需实际充值并按充值页规则领取；长租不能使用代金券，活动无明确书面说明不可叠加。期限：券有效期、活动截止日未核实。带新奖励给邀请人，不计作新客户获得的福利。",
+      "limitations": "work 同步盘并非永久保管：服务协议按会员等级规定未使用清理期，负余额时缩至 30 天，存在使用中实例或仍计费扩容等例外；镜像/数据集一年未使用也可能删除。开票退款与故障补偿页面有口径差异，需核对实际订单。",
+      "sources": [
+        {
+          "title": "实例租用：分钟计费、长租限制与到期行为",
+          "url": "https://docs.featurize.cn/docs/manual/instance-rent"
+        },
+        {
+          "title": "同步盘：目录、容量、计费及清理",
+          "url": "https://docs.featurize.cn/docs/manual/work"
+        },
+        {
+          "title": "连接实例：工作区、SSH 与 IDE",
+          "url": "https://docs.featurize.cn/docs/manual/instance-connection"
+        },
+        {
+          "title": "公网端口：转发与数量限制",
+          "url": "https://docs.featurize.cn/docs/manual/port-exporting"
+        },
+        {
+          "title": "发票与使用明细：开票及退款限制",
+          "url": "https://docs.featurize.cn/docs/user/invoice"
+        },
+        {
+          "title": "用户服务协议：退款、补偿与数据清理",
+          "url": "https://docs.featurize.cn/docs/agreement/agreement"
+        },
+        {
+          "title": "账户：充值赠券与消费记录",
+          "url": "https://docs.featurize.cn/docs/user/basic"
+        },
+        {
+          "title": "子账户：支付及访问权限",
+          "url": "https://docs.featurize.cn/docs/manual/subaccount"
+        },
+        {
+          "title": "维护补偿：与协议口径需要区分",
+          "url": "https://docs.featurize.cn/docs/user/maintain"
+        },
+        {
+          "title": "官方博客：2024 年多机通信历史线索",
+          "url": "https://docs.featurize.cn/blog"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "丹摩 DAMODEL",
+      "url": "https://www.damodel.com/",
+      "region": "国内",
+      "audience": "需要 GPU 容器、中文应用部署教程，以及指定高配机型 NVLink/RDMA 能力的训练和推理开发者。",
+      "summary": "提供 GPU 云容器、共享文件存储、云磁盘、镜像快照和 OpenAPI；有多机训练与 SGLang、ComfyUI 等应用教程。须区分系统盘、本地数据盘和独立存储。",
+      "billing": "按量后付费按小时结算，不足一小时释放按实际时长计算；包日/月预付费，按 GPU 数量计费。按量欠费有 30 分钟仍计费宽限期，结束释放；包日/月到期立即释放。微信、支付宝及对公转账充值，未核实仅关机能否免除所有实例费用。",
+      "storage": "计费文档列容器 100GB 系统盘、50GB 本地数据盘；文件与镜像存储各免费 20GB，超额按日峰值计费。云磁盘按配额收费，可选择不随实例释放；数据盘不保存进镜像。官网部分卡片出现 40GB 系统盘，需以具体规格确认；欠费独立存储保留期另有 15 日规则。",
+      "network": "网络规格页说明公网为共享带宽，不单收带宽和流量费，列出的 5Gbps 是共享总带宽。相同账户实例可内网互访；高配机型映射 RDMA 网卡，不能外推所有机型或每实例独享该网络速率。",
+      "multiGpu": "官方有多机多卡训练教程，列部分 A800/A100/H20 机型的 NVLink 和 IB/RoCE 网络。需按实际规格检查 nvidia-smi topo -m 与 RDMA 设备；社区镜像可能缺 RDMA 依赖，不能仅选多张卡就认为通信环境就绪。",
+      "images": "支持镜像快照、选择应用/框架镜像及 OpenAPI 镜像管理；教程覆盖 SGLang、Qwen、ComfyUI 与视觉模型训练。系统盘可保存为镜像，本地数据盘与云磁盘不会随镜像保存。",
+      "access": "创建实例前要求主账户实名及密钥对；支持 SSH、JupyterLab、自定义服务与 SSH 隧道端口映射。控制台可选择 GPU 数量、数据盘扩容和镜像；OpenAPI 覆盖规格、实例、云磁盘及镜像。",
+      "refund": "服务协议费用条款称，除单因服务方原因外，已支付费用不退；双十一活动页另说明如发生退费，要扣除已使用算力券。后者不是无理由退款授权。充值余额提现、包租提前退订的具体流程、手续费和到账时间未核实。",
+      "invoicing": "服务协议确认销售退回等情形涉及退票或红字发票，不能据此确认完整开票服务。普票/专票选择、金额门槛、抬头限制、开票时效及消费明细导出均未核实，应向官方确认。",
+      "discounts": "优惠：2026 双十一列 A800 限 20 台 5.11 元/卡时；充值 1000/10000 元以上分别返 15%/20% 代金券；学生认证 95 折。conditions：秒杀不可叠加；充值返券需截图联系客服，12 月 1 日才生效、有效 3 个月；学生折扣可叠平台活动但不含秒杀，认证有效一年；均不折现。期限：公告明确活动 2026-11-11 00:00 至 11-30 23:59:59，剩余库存与实际到账未实测。",
+      "limitations": "到期释放会删除系统盘、本地盘及设置随实例释放的云磁盘。首页与文档的系统盘额度不完全一致。NVLink/RDMA 只对相应硬件规格成立；活动价有库存和叠加限制，充值返券并非当期即可使用。",
+      "sources": [
+        {
+          "title": "充值与计费：计算、存储、宽限期和释放",
+          "url": "https://doc.damodel.com/cost/charging.html"
+        },
+        {
+          "title": "快速开始：密钥、镜像与存储目录",
+          "url": "https://doc.damodel.com/profile/quick-start.html"
+        },
+        {
+          "title": "网络规格：共享带宽、内网及 RDMA",
+          "url": "https://doc.damodel.com/gpu/network-spec.html"
+        },
+        {
+          "title": "多机多卡训练：NVLink 与 RDMA 环境",
+          "url": "https://doc.damodel.com/gpu/nvlink-rdma.html"
+        },
+        {
+          "title": "服务协议：费用不退原则及票据处理",
+          "url": "https://doc.damodel.com/agreements/service.html"
+        },
+        {
+          "title": "2026 双十一公告：日期、库存、返券及叠加条件",
+          "url": "https://doc.damodel.com/notice/2026-11-10-1.html"
+        },
+        {
+          "title": "官网产品卡片：系统盘容量差异核对",
+          "url": "https://www.damodel.com/"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "RunPod",
+      "url": "https://www.runpod.io/",
+      "region": "海外",
+      "audience": "需要自定义 Docker、交互 GPU 开发、弹性推理端点或多节点训练的开发者和团队。",
+      "summary": "提供 Pods、Serverless 和 Instant Clusters。Pods 分 Secure Cloud 与 Community Cloud；Serverless 根据请求管理 worker，但空闲等待期也可能计费。",
+      "billing": "一般账户先充值 credits，再按资源扣费；Pods 计算按秒计量，创建按需 Pod 至少需要该配置一小时余额。Serverless 按 worker 运行时间收费，处理完请求后的 idle timeout 仍计费。启用自动充值会继续扣付款卡；组织后付费属于另一套条件。",
+      "storage": "Container disk 在停止时清除；Volume disk 保留到 Pod 删除，运行时 0.10、停止时 0.20 美元/GB/月。标准 Network volume 前 1TB 为 0.07、超过部分 0.05 美元/GB/月，按小时计费，可独立于 Pod 留存；仅限相应数据中心及 Secure Cloud Pod，创建时挂载。",
+      "network": "Pods 不收数据传入/传出费；提供 SSH、HTTP 代理和 TCP 连接，不支持 UDP。网络卷绑定数据中心，可能收窄可用 GPU 范围；跨数据中心的多个卷不自动同步。独立公网 IP 及具体带宽保证未作统一承诺。",
+      "multiGpu": "Instant Clusters 官方说明为同数据中心多节点高速互联，列 A100/H100/H200/B200、2–8 节点即 16–64 GPU 配置，更大集群需销售确认。该集群能力不能外推到任意独立 Pods 之间。",
+      "images": "Pods 可使用官方模板或兼容镜像仓库中的自定义 Docker 镜像；Serverless 使用自定义 worker 容器及处理函数/HTTP 服务。Pod 由平台运行 Docker，不支持在 Pod 内再启动普通 Docker 实例或 Docker Compose，且不支持 Windows。",
+      "access": "Pods 支持 SSH、JupyterLab、VS Code/Cursor 及网页代理访问；API/CLI 可管理部署，Serverless 提供端点请求接口。使用普通容器和使用托管推理端点的启动、存储和计费路径不同。",
+      "refund": "当前计费文档明确充值 credits 不退款、不可提现，仅用于 RunPod 服务；服务条款也规定除明确例外外费用不退。历史 Savings Plans 不退款；账单争议需提供资源 ID 和计费时间由支持核查，不保证获退。",
+      "invoicing": "Billing 页面可查看消费与交易记录；支持在 Stripe 结账或账户设置中添加适用国家的税号，是否免税取决于资格。中国增值税发票、对公付款及特定报销凭据形式未核实，不将国际付款凭证等同国内专票。",
+      "discounts": "优惠：现有文档提供企业/大规模用量定制报价，未核实面向所有新客的通用免费额度或充值券。conditions：需联系销售确认配置与用量；Savings Plans 已停止新购，旧计划仅到原到期日、只覆盖对应 GPU 计算且不退费。期限：无已核实的通用促销截止日；推广分成不列为客户优惠。",
+      "limitations": "账户归零时无 Network volume 的 Pod 可能直接终止并丢数据；即使有网络卷，持续欠费也可能删除。网络卷可扩不能缩，绑定地域且多个 worker 并发写需自行协调。按需 Pod、旧 Savings Plans、组织后付费与 Serverless 不能套同一账单口径。",
+      "sources": [
+        {
+          "title": "Billing overview：credits、自动充值及退款",
+          "url": "https://docs.runpod.io/accounts-billing/billing"
+        },
+        {
+          "title": "Pods pricing：存储价格及 Savings Plans 停售",
+          "url": "https://docs.runpod.io/pods/pricing"
+        },
+        {
+          "title": "Pods overview：镜像、连接及 Windows/UDP/Docker 限制",
+          "url": "https://docs.runpod.io/pods/overview"
+        },
+        {
+          "title": "Network volumes：数据中心、挂载及容量限制",
+          "url": "https://docs.runpod.io/storage/network-volumes"
+        },
+        {
+          "title": "Serverless overview：自动伸缩与空闲计费",
+          "url": "https://docs.runpod.io/serverless/overview"
+        },
+        {
+          "title": "Instant Clusters：多节点配置与互联",
+          "url": "https://docs.runpod.io/instant-clusters"
+        },
+        {
+          "title": "Tax ID：结账与税号",
+          "url": "https://docs.runpod.io/accounts-billing/add-tax-id"
+        },
+        {
+          "title": "Terms of Service：费用退款例外边界",
+          "url": "https://www.runpod.io/legal/terms-of-service"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "Vast.ai",
+      "url": "https://vast.ai/",
+      "region": "海外",
+      "audience": "能够自行选择主机、核对可靠性和流量成本，并管理容器与任务中断的开发者；适合需要比较多供应商报价的用户。",
+      "summary": "GPU 算力市场，由主机供应商分别定价；实例通常是独占 GPU 的 Docker 容器，提供按需、预留和可中断模式，以及 Serverless。",
+      "billing": "先购买美元 credits，计算按秒收取；GPU、预留磁盘及上传/下载流量分别计费，各主机价格不同。停止实例不停止存储收费，主机离线例外；可绑定信用卡自动补余额。应比较含存储和流量的总成本，而非只看 GPU 卡时价。",
+      "storage": "提供容器存储和持久卷，支持实例间数据迁移及云端同步。停止后磁盘通常仍计费，删除资源才停止相应存储费用；零余额可能触发实例、卷及数据删除。跨主机卷可挂载性、统一免费容量和备份 SLA 未核实。",
+      "network": "上传和下载都可能按字节收费，单位报价可显示为美元/TB，费率依主机而变。连接可选 SSH、Jupyter 或自定义入口；带宽、端口和直连条件应逐条 offer 核对，不能将其他平台免流量费规则套用。",
+      "multiGpu": "定价文档明确支持多 GPU 配置，数量会影响实例费用。具体 NVLink、GPU 间拓扑、跨节点 RDMA 与统一集群网络承诺未核实；同型号多张卡不代表具有相同通信性能。",
+      "images": "可使用模板或自选 Docker 镜像，选择 SSH/Jupyter/自定义 entrypoint。Serverless 以底层实例的计算、存储、带宽收费，不另设平台附加收费档；不同模板的启动脚本和依赖兼容需要自行验证。",
+      "access": "提供控制台、CLI 搜索 offers 和 API，支持 SSH/Jupyter。团队和账单管理有独立文档；账户与主机资源条件需在租用前核对，当前注册或付款验证的地区限制未核实。",
+      "refund": "已消费 credits 不退。未消费部分需联系客服，服务条款保留平台按支付方式决定是否退款的权利；计费 FAQ 列信用卡未用余额可申请、加密货币购买的 credits 不退。手续、处理时效及部分退款计算未核实，不承诺自动获批。",
+      "invoicing": "交易历史区分 Invoices 与 Charges，可查看充值、自动扣款、退款，以及 GPU/磁盘/流量费用细项，并按自选时间范围导出 invoice。可在账户填 Invoice Information；中国增值税发票与国内对公报销适配未核实。",
+      "discounts": "优惠：预付 Reserved 和 Interruptible 可能低于按需价。conditions：预留需要承诺/预付，可中断模式可能暂停；折扣依主机及租期，不保证固定五折。期限：按具体 offer 或预留合同，未核实通用新人促销截止日；主机收入、推广佣金不是租户优惠。",
+      "limitations": "供应商各自定价和配置，不能用最低报价推导平台统一可靠性、性能或流量费。自动补余额可能产生后续扣款，可中断任务应保存检查点；退款和存储留存需结合支付方式、主机状态及余额判断。",
+      "sources": [
+        {
+          "title": "实例概览：容器、GPU 独占、连接与存储",
+          "url": "https://docs.vast.ai/guides/instances/overview"
+        },
+        {
+          "title": "实例价格：供应商定价及预留/可中断模式",
+          "url": "https://docs.vast.ai/guides/instances/pricing"
+        },
+        {
+          "title": "Billing：收费组成、余额、退款及 invoice",
+          "url": "https://docs.vast.ai/guides/reference/billing"
+        },
+        {
+          "title": "服务条款：未用 credits 的裁量退款规则",
+          "url": "https://vast.ai/terms"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "Lambda",
+      "url": "https://lambda.ai/",
+      "region": "海外",
+      "audience": "需要预装深度学习环境、标准 GPU 虚机或大规模高速互联训练集群的研究团队和企业。",
+      "summary": "提供 On-Demand Cloud Linux 虚机、区域文件系统和 1-Click Clusters。当前官方文档从 docs.lambda.ai 跳转至 docs.lambda.com；按需虚机和预订集群采用不同计费周期。",
+      "billing": "按需实例标小时价、以分钟计量，启动并通过健康检查后计费，终止实例才结束；运行但没有 GPU 任务仍收费，每周出上周用量 invoice。1-Click Clusters 按 GPU 小时定价、按预订条款以周计费。税费依据账单所在地。",
+      "storage": "实例含规格对应的根卷；持久化文件系统独立于计算资源，须与实例在同区域和 workspace，创建实例时挂载，路径为 /lambda/nfs/文件系统名。文件系统按实际 GiB 使用量、小时粒度计费，未挂载也收费；文档 0.20 美元示例不是当前报价。",
+      "network": "按需实例可通过 SSH 连接，防火墙可设 TCP/UDP 入站规则，默认仅开 SSH 22，ICMP 默认允许。文件系统计费页说明不收其进出流量费；1-Click Cluster 外网是机房边缘共享容量，不是每租户独享带宽。",
+      "multiGpu": "按需实例有单机多卡规格，部分 SXM 型号提供更高卡间带宽；1-Click Clusters 专页列 16–512 张 H100/B200 SXM，采用 400Gb/s InfiniBand 网络。普通按需 VM 不自动获得这套多节点集群网络。",
+      "images": "默认按需环境预装 Lambda Stack，包含驱动、CUDA、NCCL 与常用深度学习框架及 JupyterLab；API 可选择其他基础镜像，包括 GPU Base 或 Ubuntu Server。GH200 为 ARM CPU，需确认 Python wheel、容器及本地扩展架构。",
+      "access": "控制台、SSH 密钥、JupyterLab 和 Cloud API；支持资源 workspace、访问权限管理和防火墙。1-Click Clusters 有管理节点用于 SSH 跳板及调度，计算节点在隔离私网内。",
+      "refund": "公开云计费页称退款以未来 Lambda Cloud 可用的 service credits 发放，不可兑现金、不可用于其他 Lambda 产品或服务，发放后 12 个月过期。具体订单是否有退款资格仍依条款，不把该说明解释为任意租用可无条件退。",
+      "invoicing": "按需服务每周生成前一周用量 invoice；集群预订批准后邮件发送 invoice，文档要求收到后 10 天内支付。账单包括所在地相关销售税；国内增值税发票、人民币付款及国内报销适用性未核实。",
+      "discounts": "优惠：本次未核实普通新客统一赠金、学生自动折扣或限时优惠。conditions：若取得服务补偿 credits，仅可抵未来 Lambda Cloud 用量，不是现金返现或通用折扣。期限：此类 service credits 发放后 12 个月到期；不得把该期限当作促销活动期限。",
+      "limitations": "文件系统有区域与 workspace 绑定，删除计算实例不会自动停止独立存储费用。部分 GPU/地区可能无库存，机型表含历史时间说明；根卷不应当作独立持久化承诺。ARM/x86 和集群/按需规格不能混用。",
+      "sources": [
+        {
+          "title": "Billing：分钟计费、周账单、存储及 service credits",
+          "url": "https://docs.lambda.com/public-cloud/billing/"
+        },
+        {
+          "title": "On-Demand 概览：镜像、网络、多卡及 ARM 限制",
+          "url": "https://docs.lambda.com/public-cloud/on-demand/"
+        },
+        {
+          "title": "Filesystems：区域持久化存储",
+          "url": "https://docs.lambda.com/public-cloud/filesystems/"
+        },
+        {
+          "title": "1-Click Clusters：多节点、InfiniBand 与部署环境",
+          "url": "https://docs.lambda.com/public-cloud/1-click-clusters/"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    },
+    {
+      "name": "TensorDock",
+      "url": "https://www.tensordock.com/",
+      "region": "海外",
+      "audience": "需要完整 Linux/Windows 虚机、独立调整 vCPU/RAM/磁盘，或选择不同托管地点的开发者与渲染用户。",
+      "summary": "通过供应商网络提供 GPU 虚机，Core Compute 与 Distributed Compute 的存储和 IP 能力不同。可用虚机镜像与 cloud-init 自动初始化，不应按容器平台理解其运行环境。",
+      "billing": "官方部署 beta 页标明按秒计费、无最低时长，分别展示运行和停止费用；正式部署页本次返回 403，当前具体报价及结算粒度仍需账户内复核。Spot 竞价以整台 VM 为单位，磁盘按供应商标准价另加，抢占后仍可收磁盘费。",
+      "storage": "Core Compute 包含网络存储，同地点有可用 GPU 时可在另一台服务器重新启动；旧 Distributed Compute 说明为绑定原服务器。创建页需确认 Network Storage 选项；统一存储单价、免费容量、删除恢复与欠费保留期未核实。",
+      "network": "Core Compute 文档说明每 VM 有静态独立 IP，可使用完整端口范围并自行配置系统防火墙；该能力不外推旧 Distributed Compute。流量是否收费、各地点公网带宽和跨节点私网/RDMA 保证未核实。",
+      "multiGpu": "Spot 文档有多卡 VM 的竞价示例，说明多 GPU 配置存在；实际卡数和可租组合取决于供应商。跨卡 NVLink、跨主机训练网络及集群调度能力未核实。",
+      "images": "支持选择操作系统镜像，官方教程覆盖 Ubuntu SSH、Windows RDP、NVIDIA 驱动安装、Jupyter 和 Docker 应用；cloud-init 可自动配置 VM。Windows 镜像授权成本、驱动版本和自定义镜像导入收费未核实。",
+      "access": "Core Compute 部署流程要求选择 SSH key；Linux 可 SSH，Windows 可 RDP，亦有 API 文档入口。正式控制台的创建、账单和支付流程未登录实测，不声称当前所有地区和机型可立即部署。",
+      "refund": "2024-07-06 官方比较页写余额退款扣 5% 手续费，但该页明确不保证信息仍准确；当前服务条款未核实到对应通用余额退款细则，因此现行费率、适用支付渠道和到账时间均标为未核实。停机/数据丢失补偿文档给账户 credits，不等于现金退款。",
+      "invoicing": "税费说明称展示价不含适用税费，并要求部分 VAT/GST 地区提供企业税号，说明存在服务资格限制；文档中提及 invoice 可显示 EIN。当前 invoice 下载流程、中国增值税发票及各地区最新税务处理未核实。",
+      "discounts": "优惠：Spot 可通过竞价获得不同于按需的价格，文档仍标 beta。conditions：仅 GPU 实例、可能被更高整体报价取代，磁盘无 Spot 折扣；文中约五折最低出价只是通常值，不保证所有主机适用。期限：依主机报价，无已核实的通用新人券或截止日；白标销售佣金不列为客户福利。",
+      "limitations": "正式部署页访问受限，beta 页仅作计费线索，未证明当日库存。Core Compute 的静态 IP/网络存储不能扩展到所有老实例。退款宣传页年代较早，税费说明与账户规则需在购买前复核。",
+      "sources": [
+        {
+          "title": "Core Compute：网络存储、静态 IP 与部署流程",
+          "url": "https://docs.tensordock.com/virtual-machines/introduction-to-core-compute-vms"
+        },
+        {
+          "title": "Spot Instances：整机竞价、标准磁盘价与 beta 状态",
+          "url": "https://docs.tensordock.com/virtual-machines/spot-instances"
+        },
+        {
+          "title": "官方部署 beta 页：运行/停止报价及计费提示",
+          "url": "https://beta.dashboard.tensordock.com/deploy"
+        },
+        {
+          "title": "2024 官方比较页：旧余额退款说法及准确性声明",
+          "url": "https://www.tensordock.com/comparison-runpod.html"
+        },
+        {
+          "title": "Terms of Service：支付及服务协议边界",
+          "url": "https://docs.tensordock.com/legal-information/terms-of-service-tos"
+        },
+        {
+          "title": "Taxes, VAT, GST：税费与客户资格说明",
+          "url": "https://docs.tensordock.com/legal-information/taxes-vat-gst"
+        },
+        {
+          "title": "Downtime Compensation：账户额度补偿",
+          "url": "https://docs.tensordock.com/legal-information/downtime-compensation"
+        },
+        {
+          "title": "官方文档索引：SSH、RDP、cloud-init 与应用教程",
+          "url": "https://docs.tensordock.com/llms.txt"
+        }
+      ],
+      "checkedAt": "2026-11-27"
+    }
+  ]
+}

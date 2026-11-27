@@ -1,0 +1,1947 @@
+{
+  "updatedAt": "2026-11-27",
+  "methodology": "仅比较单GPU、FP16输入的稠密Tensor/矩阵峰值；区分累加精度时使用FP32累加。FP32为非Tensor/vector。仅精确匹配matchNames且fp16DenseTflops为正数的完整配置具备计算资格；null、未知变体、改显存和共享切片排除。成本=同币种单GPU小时价/FP16 TFLOPS；报价新鲜度、计费范围和实机配置还须单独核验。详见docs/gpu-spec-methodology.md。",
+  "gpus": [
+    {
+      "id": "nvidia-rtx-3090-24gb",
+      "name": "GeForce RTX 3090 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 24,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 936,
+      "fp16DenseTflops": 71.2,
+      "fp32Tflops": 35.6,
+      "tdpW": 350,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "24GB 容量适合入门级模型开发和图像生成。租赁时应结合显存占用与每步耗时判断价值，老一代 Tensor 核心的吞吐不能由 FP32 数值直接替代。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表3：71.2/142.4 为 FP32 累加 dense/sparse；142.3 为 FP16 累加 dense。",
+      "matchNames": [
+        "RTX 3090",
+        "RTX 3090 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-4090-24gb",
+      "name": "GeForce RTX 4090 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 24,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 1008,
+      "fp16DenseTflops": 165.2,
+      "fp32Tflops": 82.6,
+      "tdpW": 450,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "适合单卡图像生成、轻量微调和渲染。24GB 容量限制大模型批量与上下文长度；选择它需要同时衡量算子吞吐和显存，不能只看宣传 AI TOPS。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "Ada v2.02 表2及 RTX Blackwell 表3：FP16 输入/FP32 累加 dense=165.2，sparse=330.4；FP16 累加 dense=330.3、sparse=660.6。330.3 不是本排行口径。",
+      "matchNames": [
+        "RTX 4090",
+        "RTX 4090 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        },
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-5090-32gb",
+      "name": "GeForce RTX 5090 32GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 32,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 1792,
+      "fp16DenseTflops": 209.5,
+      "fp32Tflops": 104.8,
+      "tdpW": 575,
+      "interconnect": "PCIe Gen5 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "32GB GDDR7 扩大了单卡模型与图形场景的容量空间，较高显存带宽也有助于数据搬运密集的推理。租赁环境需要提供支持 Blackwell 的驱动和框架，FP4 宣传峰值不能用于 FP16 比价。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表3：FP32 累加 dense=209.5、sparse=419；FP16 累加 dense=419。3352 AI TOPS 是 FP4 稀疏，禁止当成 FP16。",
+      "matchNames": [
+        "RTX 5090",
+        "RTX 5090 32GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-5080-16gb",
+      "name": "GeForce RTX 5080 16GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 16,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 960,
+      "fp16DenseTflops": 112.6,
+      "fp32Tflops": 56.3,
+      "tdpW": 360,
+      "interconnect": "PCIe Gen5 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "适合模型原型、图像生成和渲染任务。16GB 显存可能先于算力成为瓶颈；运行量化模型仍需给 KV cache 和运行时缓冲保留空间。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表4，页49–51：FP32 累加 dense=112.6，sparse=225.1；225.1/2 与112.6的差异来自独立舍入。",
+      "matchNames": [
+        "RTX 5080 16GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-5070-ti-16gb",
+      "name": "GeForce RTX 5070 Ti 16GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 16,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 896,
+      "fp16DenseTflops": 87.9,
+      "fp32Tflops": 43.9,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen5 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "面向容量适中的开发与创作任务，16GB 显存适合做小规模验证。它与 5070 的容量和带宽不同，租赁比较应保持 Ti 后缀，避免当作同一配置。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表5，页51–53：FP32 累加 dense/sparse=87.9/175.8。",
+      "matchNames": [
+        "RTX 5070 Ti 16GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-5070-12gb",
+      "name": "GeForce RTX 5070 12GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 12,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 672,
+      "fp16DenseTflops": 61.7,
+      "fp32Tflops": 30.9,
+      "tdpW": 250,
+      "interconnect": "PCIe Gen5 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "12GB 容量适合较小模型实验与可控分辨率的图像任务。对大模型推理而言，是否装得下权重和缓存通常比峰值算力更先决定可用性。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表6，页54–56：FP32 累加 dense/sparse=61.7/123.5。",
+      "matchNames": [
+        "RTX 5070 12GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-4080-16gb",
+      "name": "GeForce RTX 4080 16GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 16,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 716.8,
+      "fp16DenseTflops": 97.5,
+      "fp32Tflops": 48.7,
+      "tdpW": 320,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "适合中等规模图像生成、渲染和单卡模型实验。与 4080 Super 是不同 SKU，本条只覆盖标准 4080，不能把更高规格版本的性能混入报价。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "Ada 表3与 RTX Blackwell 表4：FP32 累加 dense/sparse=97.5/195。",
+      "matchNames": [
+        "RTX 4080 16GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        },
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-4070-ti-12gb",
+      "name": "GeForce RTX 4070 Ti 12GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 12,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 504,
+      "fp16DenseTflops": 80.2,
+      "fp32Tflops": 40.1,
+      "tdpW": 285,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "适合对显存要求较低的推理、图像处理和开发。12GB 版本不能与 16GB 的 Ti Super 合并；扩大批量或上下文前需先检查内存余量。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "RTX Blackwell 表5：FP32 累加 dense/sparse=80.2/160.4。",
+      "matchNames": [
+        "RTX 4070 Ti 12GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-4070-12gb",
+      "name": "GeForce RTX 4070 12GB GDDR6X",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 12,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 504,
+      "fp16DenseTflops": 58.3,
+      "fp32Tflops": 29.1,
+      "tdpW": 200,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "适合轻量推理、原型验证和渲染。此处展示白皮书中的 GDDR6X 参考配置；租赁名称若实际指 GDDR6 等其他显存版本，应核实配置后再使用本条。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片",
+        "catalog名称未标明GDDR6/GDDR6X，本规格不直接匹配报价"
+      ],
+      "precisionNotes": "RTX Blackwell 表6：FP32 累加 dense/sparse=58.3/116.6；带宽仅对应白皮书 GDDR6X 版。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA RTX Blackwell GPU Architecture，附录 A–C：各 GeForce 型号完整规格",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-3090-ti-24gb",
+      "name": "GeForce RTX 3090 Ti 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 24,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": 1008,
+      "fp16DenseTflops": 80,
+      "fp32Tflops": 40,
+      "tdpW": 450,
+      "interconnect": "PCIe Gen4 x16；实际多卡拓扑须另核实",
+      "formFactor": "PCIe 桌面显卡（参考配置）",
+      "summary": "24GB 容量适合单卡微调与渲染，较高功耗意味着租赁服务的功率限制可能明显影响持续频率。型号中的 Ti 必须保留，不与普通 3090 共用性能数值。",
+      "workloads": [
+        "单卡模型开发",
+        "图像生成",
+        "GPU 渲染"
+      ],
+      "limitations": [
+        "显存不足时不能用理论 TFLOPS 弥补",
+        "第三方板卡、功率限制与散热会改变持续性能",
+        "仅匹配标准容量整卡，排除改显存、移动版及共享切片"
+      ],
+      "precisionNotes": "Ada v2.02 表2：FP32 累加 dense/sparse=80/160；FP16 累加 dense/sparse=160/320。",
+      "matchNames": [
+        "RTX 3090 Ti 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-4090d-24gb",
+      "name": "GeForce RTX 4090 D 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 24,
+      "memoryType": "GDDR6X",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": 74,
+      "tdpW": 425,
+      "interconnect": "PCIe Gen4",
+      "formFactor": "PCIe 桌面显卡",
+      "summary": "中国市场的 4090 D 是独立配置。官网可以确认显存、Shader 性能和功耗，但没有提供满足本表口径的 FP16 Tensor 数值，不能按普通 4090 的核心比例推算。",
+      "workloads": [
+        "图像生成（需实测）",
+        "GPU 渲染",
+        "模型开发"
+      ],
+      "limitations": [
+        "FP16 未核实，不参与单位 FP16 算力成本排行",
+        "不适用于 48GB 改显存报价"
+      ],
+      "precisionNotes": "官网 Shader Core 74 TFLOPS 记入 FP32；1177 Tensor TOPS 未给出本表要求的 FP16/FP32 累加稠密口径，fp16DenseTflops=null。",
+      "matchNames": [
+        "RTX 4090D 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA GeForce RTX 4090 D 官方完整规格：显存、Shader FP32 与功耗；未列 FP16",
+          "url": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"
+        }
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "nvidia-a100-40gb-pcie",
+      "name": "A100 40GB PCIe",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 40,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 1555,
+      "fp16DenseTflops": 312,
+      "fp32Tflops": 19.5,
+      "tdpW": 250,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计最高 600GB/s（PCIe 桥接最多两卡；SXM 经底板连接）",
+      "formFactor": "PCIe",
+      "summary": "40GB 的 A100 PCIe 面向混合精度训练、推理及科学计算。容量较适合中等模型；大模型训练需进一步核算优化器与激活内存。PCIe 桥接不等同于 HGX 全互联。",
+      "workloads": [
+        "混合精度训练",
+        "大模型推理",
+        "科学计算"
+      ],
+      "limitations": [
+        "catalog 未区分 PCIe/SXM，本条没有直接匹配报价",
+        "MIG 切片不能使用整卡峰值",
+        "NVLink 是硬件能力，不证明租赁实例已配置"
+      ],
+      "precisionNotes": "官方 A100 规格表 FP16 dense=312、sparse=624；FP32=19.5 为非 Tensor。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a100-40gb-sxm4",
+      "name": "A100 40GB SXM4",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 40,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 1555,
+      "fp16DenseTflops": 312,
+      "fp32Tflops": 19.5,
+      "tdpW": 400,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计最高 600GB/s（PCIe 桥接最多两卡；SXM 经底板连接）",
+      "formFactor": "SXM4",
+      "summary": "40GB 的 A100 SXM4 面向混合精度训练、推理及科学计算。容量较适合中等模型；大模型训练需进一步核算优化器与激活内存。SXM 需要匹配服务器底板，实际通信收益由实例拓扑决定。",
+      "workloads": [
+        "混合精度训练",
+        "大模型推理",
+        "科学计算"
+      ],
+      "limitations": [
+        "catalog 未区分 PCIe/SXM，本条没有直接匹配报价",
+        "MIG 切片不能使用整卡峰值",
+        "NVLink 是硬件能力，不证明租赁实例已配置"
+      ],
+      "precisionNotes": "官方 A100 规格表 FP16 dense=312、sparse=624；FP32=19.5 为非 Tensor。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a100-80gb-pcie",
+      "name": "A100 80GB PCIe",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 80,
+      "memoryType": "HBM2e",
+      "bandwidthGBs": 1935,
+      "fp16DenseTflops": 312,
+      "fp32Tflops": 19.5,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计最高 600GB/s（PCIe 桥接最多两卡；SXM 经底板连接）",
+      "formFactor": "PCIe",
+      "summary": "80GB 的 A100 PCIe 面向混合精度训练、推理及科学计算。较大容量减少模型切分压力，但不代表 Tensor 峰值比 40GB 版翻倍。PCIe 桥接不等同于 HGX 全互联。",
+      "workloads": [
+        "混合精度训练",
+        "大模型推理",
+        "科学计算"
+      ],
+      "limitations": [
+        "catalog 未区分 PCIe/SXM，本条没有直接匹配报价",
+        "MIG 切片不能使用整卡峰值",
+        "NVLink 是硬件能力，不证明租赁实例已配置"
+      ],
+      "precisionNotes": "官方 A100 规格表 FP16 dense=312、sparse=624；FP32=19.5 为非 Tensor。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        },
+        {
+          "title": "NVIDIA A100 数据表，页1：80GB PCIe/SXM",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a100-80gb-sxm4",
+      "name": "A100 80GB SXM4",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 80,
+      "memoryType": "HBM2e",
+      "bandwidthGBs": 2039,
+      "fp16DenseTflops": 312,
+      "fp32Tflops": 19.5,
+      "tdpW": 400,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计最高 600GB/s（PCIe 桥接最多两卡；SXM 经底板连接）",
+      "formFactor": "SXM4",
+      "summary": "80GB 的 A100 SXM4 面向混合精度训练、推理及科学计算。较大容量减少模型切分压力，但不代表 Tensor 峰值比 40GB 版翻倍。SXM 需要匹配服务器底板，实际通信收益由实例拓扑决定。",
+      "workloads": [
+        "混合精度训练",
+        "大模型推理",
+        "科学计算"
+      ],
+      "limitations": [
+        "catalog 未区分 PCIe/SXM，本条没有直接匹配报价",
+        "MIG 切片不能使用整卡峰值",
+        "NVLink 是硬件能力，不证明租赁实例已配置"
+      ],
+      "precisionNotes": "官方 A100 规格表 FP16 dense=312、sparse=624；FP32=19.5 为非 Tensor。80GB SXM 标准 TDP 400W；定制 CTS 可达500W，本条未混入。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        },
+        {
+          "title": "NVIDIA A100 数据表，页1：80GB PCIe/SXM",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-h100-80gb-pcie",
+      "name": "H100 80GB PCIe",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 80,
+      "memoryType": "HBM2e",
+      "bandwidthGBs": 2039,
+      "fp16DenseTflops": 756,
+      "fp32Tflops": 51.2,
+      "tdpW": 350,
+      "interconnect": "PCIe Gen5 x16；第四代 NVLink（实际桥接与交换拓扑须核实）",
+      "formFactor": "PCIe",
+      "summary": "Hopper 的 Transformer Engine 为支持的模型提供低精度加速路径；本表仍按 FP16 比较。PCIe 版本的功耗、带宽及 Tensor 吞吐均不同于 SXM，不能因为同为80GB而合并。",
+      "workloads": [
+        "大模型训练",
+        "混合精度推理",
+        "HPC"
+      ],
+      "limitations": [
+        "catalog 的 H100 80GB 未标明版本，本条不匹配该泛称",
+        "不能套用到 H100 NVL 94GB",
+        "分区与降功耗实例应单独核验"
+      ],
+      "precisionNotes": "H100 白皮书表3直接列出 FP16/FP32 累加 dense=756 TFLOPS；FP32 非 Tensor=51.2。带宽采用表3的 GB/s 数值，该表仍保留未最终确定带宽的旧脚注；SXM 当前产品页约写3.35TB/s。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA H100 Tensor Core GPU Architecture，表3，页39–40：PCIe/SXM 的稠密与稀疏值",
+          "url": "https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c"
+        },
+        {
+          "title": "NVIDIA H100 官方产品规格：SXM 与 NVL，带星号为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-h100-80gb-sxm5",
+      "name": "H100 80GB SXM5",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 80,
+      "memoryType": "HBM3",
+      "bandwidthGBs": 3352,
+      "fp16DenseTflops": 989.4,
+      "fp32Tflops": 66.9,
+      "tdpW": 700,
+      "interconnect": "PCIe Gen5 x16；第四代 NVLink（实际桥接与交换拓扑须核实）",
+      "formFactor": "SXM5",
+      "summary": "Hopper 的 Transformer Engine 为支持的模型提供低精度加速路径；本表仍按 FP16 比较。SXM 适合通信密集的多卡训练，但单卡峰值并不能保证跨卡线性加速。",
+      "workloads": [
+        "大模型训练",
+        "混合精度推理",
+        "HPC"
+      ],
+      "limitations": [
+        "catalog 的 H100 80GB 未标明版本，本条不匹配该泛称",
+        "不能套用到 H100 NVL 94GB",
+        "分区与降功耗实例应单独核验"
+      ],
+      "precisionNotes": "H100 白皮书表3直接列出 FP16/FP32 累加 dense=989.4 TFLOPS；FP32 非 Tensor=66.9。带宽采用表3的 GB/s 数值，该表仍保留未最终确定带宽的旧脚注；SXM 当前产品页约写3.35TB/s。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA H100 Tensor Core GPU Architecture，表3，页39–40：PCIe/SXM 的稠密与稀疏值",
+          "url": "https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c"
+        },
+        {
+          "title": "NVIDIA H100 官方产品规格：SXM 与 NVL，带星号为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-h100-nvl-94gb",
+      "name": "H100 NVL 94GB（单 GPU）",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 94,
+      "memoryType": "HBM3",
+      "bandwidthGBs": 3900,
+      "fp16DenseTflops": 835.5,
+      "fp32Tflops": 60,
+      "tdpW": 400,
+      "interconnect": "PCIe Gen5 x16；NVLink 双向合计 600GB/s",
+      "formFactor": "PCIe 双槽",
+      "summary": "NVL 面向大模型部署，单 GPU 为94GB；常见双卡方案总计188GB。单卡报价只能除以单卡吞吐，不能把双卡容量或性能拿来计算单卡成本。",
+      "workloads": [
+        "大模型推理",
+        "模型微调"
+      ],
+      "limitations": [
+        "350–400W 可配置，本表记上限",
+        "双卡桥接能力不表示报价包含两张卡"
+      ],
+      "precisionNotes": "官方当前单 GPU 规格：FP16 稀疏1671/2=835.5；该值为产品页舍入数值换算。FP32为60；显存94GB，不用双卡188GB。",
+      "matchNames": [
+        "H100 NVL 94GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA H100 官方产品规格：SXM 与 NVL，带星号为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-h200-141gb-sxm",
+      "name": "H200 141GB SXM",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 141,
+      "memoryType": "HBM3e",
+      "bandwidthGBs": 4800,
+      "fp16DenseTflops": 989.5,
+      "fp32Tflops": 67,
+      "tdpW": 700,
+      "interconnect": "PCIe Gen5 x16；NVLink 双向合计最高900GB/s",
+      "formFactor": "SXM",
+      "summary": "141GB HBM3e 为较大模型与 KV cache 留出空间，适合容量和带宽敏感的推理。SXM 配置适合多卡服务器，但模型规模和通信方式仍决定实际利用率。",
+      "workloads": [
+        "长上下文推理",
+        "大模型微调",
+        "带宽敏感的科学计算"
+      ],
+      "limitations": [
+        "官网仍标注 preliminary specifications，参数可能调整",
+        "整卡规格不适用于 MIG 切片",
+        "泛称 H200 141GB 无法确定 SXM，本条不匹配报价"
+      ],
+      "precisionNotes": "当前官方产品表 FP16 稀疏 1979/2=989.5 TFLOPS；基于官方舍入值换算，非更精确芯片计算值。FP32为非 Tensor。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA H200 官方产品规格：SXM 与 NVL，脚注2为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h200/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-h200-141gb-nvl",
+      "name": "H200 141GB NVL",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 141,
+      "memoryType": "HBM3e",
+      "bandwidthGBs": 4800,
+      "fp16DenseTflops": 835.5,
+      "fp32Tflops": 60,
+      "tdpW": 600,
+      "interconnect": "PCIe Gen5 x16；NVLink 双向合计最高900GB/s，NVL可使用2/4卡桥接",
+      "formFactor": "PCIe 双槽",
+      "summary": "141GB HBM3e 为较大模型与 KV cache 留出空间，适合容量和带宽敏感的推理。NVL 使用 PCIe 形态，不能与 SXM 共用 Tensor 峰值。",
+      "workloads": [
+        "长上下文推理",
+        "大模型微调",
+        "带宽敏感的科学计算"
+      ],
+      "limitations": [
+        "官网仍标注 preliminary specifications，参数可能调整",
+        "整卡规格不适用于 MIG 切片"
+      ],
+      "precisionNotes": "当前官方产品表 FP16 稀疏 1671/2=835.5 TFLOPS；基于官方舍入值换算，非更精确芯片计算值。FP32为非 Tensor。",
+      "matchNames": [
+        "H200 NVL 141GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA H200 官方产品规格：SXM 与 NVL，脚注2为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h200/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-b200-180gb-hgx",
+      "name": "B200 180GB（HGX 单 GPU）",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 180,
+      "memoryType": "HBM3e",
+      "bandwidthGBs": 7700,
+      "fp16DenseTflops": 2200,
+      "fp32Tflops": 75,
+      "tdpW": 1000,
+      "interconnect": "NVLink 5，双向合计最高1.8TB/s/GPU；PCIe Gen5",
+      "formFactor": "HGX GPU 模组",
+      "summary": "Blackwell 双芯粒在软件中组成一个 GPU，不能把芯粒数当成可租 GPU 数。适合大模型训练和高吞吐推理；这里采用较新技术简报的 HGX 参数，与发布初期的峰值宣传保持区分。",
+      "workloads": [
+        "大模型训练",
+        "高吞吐推理",
+        "MoE 模型服务"
+      ],
+      "limitations": [
+        "180GB 为官方部署资料容量；技术简报另写最高192GB，二者口径不同",
+        "功率上限和服务器配置会影响实际吞吐",
+        "不能与 GB200 Superchip 或整台 HGX 性能互换"
+      ],
+      "precisionNotes": "Blackwell Technical Brief v2.1 表3每 GPU：FP16 dense/sparse=2.2/4.5 PFLOPS，直接采用2200 TFLOPS，不反除稀疏值得到2250；FP32=75、带宽7.7TB/s、TDP1000W。180GB依据官方HGX B200技术博客。",
+      "matchNames": [
+        "B200 180GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Blackwell Architecture Technical Brief v2.1，表3，页25–26：HGX B200 每 GPU 规格",
+          "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/gl2l4l4812s5fw0p614s6i8bv6mi3vx5.pdf"
+        },
+        {
+          "title": "NVIDIA 技术博客：HGX B200 单 GPU 180GB HBM3E 与 NVLink",
+          "url": "https://developer.nvidia.com/blog/nvidia-hgx-b200-reduces-embodied-carbon-emissions-intensity/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-l4",
+      "name": "L4 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 24,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 300,
+      "fp16DenseTflops": 121,
+      "fp32Tflops": 30.3,
+      "tdpW": 72,
+      "interconnect": "PCIe Gen4 x16",
+      "formFactor": "PCIe 半高单槽",
+      "summary": "低功耗、小体积设计适合视频处理和推理服务。24GB 容量有利于部署较小模型，但显存带宽有限，大模型解码不能仅按 Tensor 峰值估算。",
+      "workloads": [
+        "视频推理",
+        "语音与视觉模型",
+        "小模型服务"
+      ],
+      "limitations": [
+        "理论峰值不代表持续应用吞吐",
+        "vGPU 切片需独立核实资源份额",
+        "本条互联为硬件能力，不是租赁拓扑承诺"
+      ],
+      "precisionNotes": "Ada 附录D：FP16 dense/sparse=121/242，FP32=30.3。",
+      "matchNames": [
+        "L4 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-l40",
+      "name": "L40 48GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 48,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 864,
+      "fp16DenseTflops": 181,
+      "fp32Tflops": 90.5,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen4 x16",
+      "formFactor": "PCIe 全高双槽",
+      "summary": "48GB 容量、图形与媒体单元适合渲染和生成式工作负载。L40 与 L40S 是不同产品，特别是 FP16 Tensor 性能不能直接沿用带 S 后缀的型号。",
+      "workloads": [
+        "渲染",
+        "数字孪生",
+        "生成式推理"
+      ],
+      "limitations": [
+        "理论峰值不代表持续应用吞吐",
+        "vGPU 切片需独立核实资源份额",
+        "本条互联为硬件能力，不是租赁拓扑承诺"
+      ],
+      "precisionNotes": "Ada 附录C：FP16 dense/sparse=181/362；724 是 FP8 稀疏，不能填入 FP16。",
+      "matchNames": [
+        "L40 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-l40s",
+      "name": "L40S 48GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 48,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 864,
+      "fp16DenseTflops": null,
+      "fp32Tflops": 91.6,
+      "tdpW": 350,
+      "interconnect": "PCIe Gen4 x16，双向合计64GB/s",
+      "formFactor": "PCIe 全高双槽、被动散热",
+      "summary": "适合同时需要模型推理与图形能力的服务器。48GB 显存可减少部分任务的切分需求；跨卡通信和显存带宽仍可能成为瓶颈，不能从单卡算力推断训练扩展效率。",
+      "workloads": [
+        "生成式推理",
+        "模型微调",
+        "渲染与视频"
+      ],
+      "limitations": [
+        "理论峰值不代表持续应用吞吐",
+        "vGPU 切片需独立核实资源份额",
+        "本条互联为硬件能力，不是租赁拓扑承诺",
+        "官方dense/sparse表内部冲突，本次排除FP16排行"
+      ],
+      "precisionNotes": "官网完整规格表写FP16 dense=362.05、sparse=733，两者不成两倍；页面另一处只列733稀疏。既不擅自修正为366.5，也不选择冲突中的一个值排行，fp16DenseTflops=null，等待一致的官方证据。FP32、显存与带宽不受该冲突影响。",
+      "matchNames": [
+        "L40S 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA L40S 官方完整规格表：FP16 dense 362.05 / sparse 733",
+          "url": "https://www.nvidia.com/en-us/data-center/l40s/"
+        }
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "nvidia-a40",
+      "name": "A40 48GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 48,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 696,
+      "fp16DenseTflops": 149.7,
+      "fp32Tflops": 37.4,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计112.5GB/s（最多两卡桥接）",
+      "formFactor": "PCIe 全高双槽",
+      "summary": "面向机房中的图形计算与模型开发，48GB 显存可容纳较复杂场景。与 RTX A6000 同属 Ampere 但带宽不同，不应只凭显存容量把两者合并。",
+      "workloads": [
+        "专业渲染",
+        "虚拟工作站",
+        "模型开发"
+      ],
+      "limitations": [
+        "理论峰值不代表持续应用吞吐",
+        "vGPU 切片需独立核实资源份额",
+        "本条互联为硬件能力，不是租赁拓扑承诺"
+      ],
+      "precisionNotes": "Ada 附录C A40列：FP16 dense/sparse=149.7/299.4。",
+      "matchNames": [
+        "A40 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        },
+        {
+          "title": "NVIDIA A40 官方产品规格：NVLink、PCIe与形态",
+          "url": "https://www.nvidia.com/en-us/data-center/a40/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a10",
+      "name": "A10 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 24,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 600,
+      "fp16DenseTflops": 125,
+      "fp32Tflops": 31.2,
+      "tdpW": 150,
+      "interconnect": "PCIe Gen4 x16，双向合计64GB/s",
+      "formFactor": "PCIe 全高单槽",
+      "summary": "兼顾图形、视频和推理，单槽形态适合常规服务器。24GB 容量与150W 功耗上限适合中等模型部署，服务延迟还会受并发、CPU和磁盘影响。",
+      "workloads": [
+        "视觉推理",
+        "虚拟工作站",
+        "视频处理"
+      ],
+      "limitations": [
+        "理论峰值不代表持续应用吞吐",
+        "vGPU 切片需独立核实资源份额",
+        "本条互联为硬件能力，不是租赁拓扑承诺"
+      ],
+      "precisionNotes": "官方 A10 表列 FP16 dense/sparse=125/250；不适用于 A10G 等其他 SKU。",
+      "matchNames": [
+        "A10 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA A10 官方技术规格",
+          "url": "https://www.nvidia.com/en-us/data-center/products/a10-gpu/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-a6000",
+      "name": "RTX A6000 48GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 48,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 768,
+      "fp16DenseTflops": 154.8,
+      "fp32Tflops": 38.7,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen4 x16；NVLink 双卡桥接（须核实实例是否配置）",
+      "formFactor": "PCIe 工作站显卡",
+      "summary": "工作站用大显存专业卡，适合复杂渲染场景与模型开发。型号代际与版本影响算力；不能仅按“6000”这个编号归类。",
+      "workloads": [
+        "大场景渲染",
+        "模型开发",
+        "专业可视化"
+      ],
+      "limitations": [
+        "驱动、框架和任务形态影响实际速度",
+        "不匹配 Quadro RTX 6000 24GB 或其他6000型号"
+      ],
+      "precisionNotes": "RTX PRO Blackwell v1.1表4：FP16 输入/FP32 累加 dense=154.8，FP32非Tensor=38.7，TGP=300W。优先使用白皮书，保留与营销页面舍入差异。",
+      "matchNames": [
+        "A6000 48GB",
+        "RTX A6000 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO Blackwell GPU Architecture v1.1，表4，页46–47",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        },
+        {
+          "title": "NVIDIA RTX A6000 官方产品页：NVLink双卡连接",
+          "url": "https://www.nvidia.com/en-us/products/workstations/rtx-a6000/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-6000-ada",
+      "name": "RTX 6000 Ada 48GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 48,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 960,
+      "fp16DenseTflops": 364,
+      "fp32Tflops": 91.1,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen4 x16",
+      "formFactor": "PCIe 工作站显卡",
+      "summary": "工作站用大显存专业卡，适合复杂渲染场景与模型开发。型号代际与版本影响算力；不能仅按“6000”这个编号归类。",
+      "workloads": [
+        "大场景渲染",
+        "模型开发",
+        "专业可视化"
+      ],
+      "limitations": [
+        "驱动、框架和任务形态影响实际速度",
+        "不匹配 Quadro RTX 6000 24GB 或其他6000型号"
+      ],
+      "precisionNotes": "RTX PRO Blackwell v1.1表4：FP16 输入/FP32 累加 dense=364，FP32非Tensor=91.1，TGP=300W。优先使用白皮书，保留与营销页面舍入差异。",
+      "matchNames": [
+        "RTX 6000 Ada 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO Blackwell GPU Architecture v1.1，表4，页46–47",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-pro-6000-workstation",
+      "name": "RTX PRO 6000 Blackwell Workstation 96GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 96,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 1792,
+      "fp16DenseTflops": 503.8,
+      "fp32Tflops": 126,
+      "tdpW": 600,
+      "interconnect": "PCIe Gen5 x16",
+      "formFactor": "PCIe 工作站显卡",
+      "summary": "96GB 专业显存适合容量敏感的模型服务与大型图形场景。型号代际与版本影响算力；不能仅按“6000”这个编号归类。",
+      "workloads": [
+        "大场景渲染",
+        "模型开发",
+        "专业可视化"
+      ],
+      "limitations": [
+        "驱动、框架和任务形态影响实际速度",
+        "catalog未标明Server/Workstation/Max-Q，本条不直接匹配泛称报价"
+      ],
+      "precisionNotes": "RTX PRO Blackwell v1.1表4：FP16 输入/FP32 累加 dense=503.8，FP32非Tensor=126，TGP=600W。优先使用白皮书，保留与营销页面舍入差异。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO Blackwell GPU Architecture v1.1，表4，页46–47",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        },
+        {
+          "title": "NVIDIA RTX PRO 6000 Blackwell 系列：Server / Workstation / Max-Q 区分",
+          "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-rtx-pro-6000-max-q",
+      "name": "RTX PRO 6000 Blackwell Max-Q Workstation 96GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 96,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 1792,
+      "fp16DenseTflops": 438.9,
+      "fp32Tflops": 109.7,
+      "tdpW": 300,
+      "interconnect": "PCIe Gen5 x16",
+      "formFactor": "PCIe 工作站显卡",
+      "summary": "96GB 专业显存适合容量敏感的模型服务与大型图形场景。Max-Q 版本降低功耗，同时也降低峰值吞吐，不能用标准工作站版本数值。",
+      "workloads": [
+        "大场景渲染",
+        "模型开发",
+        "专业可视化"
+      ],
+      "limitations": [
+        "驱动、框架和任务形态影响实际速度",
+        "catalog未标明Server/Workstation/Max-Q，本条不直接匹配泛称报价"
+      ],
+      "precisionNotes": "RTX PRO Blackwell v1.1表4：FP16 输入/FP32 累加 dense=438.9，FP32非Tensor=109.7，TGP=300W。优先使用白皮书，保留与营销页面舍入差异。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO Blackwell GPU Architecture v1.1，表4，页46–47",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        },
+        {
+          "title": "NVIDIA RTX PRO 6000 Blackwell 系列：Server / Workstation / Max-Q 区分",
+          "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-v100-16gb-pcie",
+      "name": "V100 16GB PCIe",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 16,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 900,
+      "fp16DenseTflops": 112,
+      "fp32Tflops": 14,
+      "tdpW": 250,
+      "interconnect": "PCIe Gen3（双向32GB/s）",
+      "formFactor": "PCIe",
+      "summary": "Volta 代的 16GB 配置适合既有 CUDA 工作流、混合精度训练及科学计算。16GB 显存对较大模型的容量约束较强。PCIe 与 SXM2 的性能和功耗不同，不能合并为一个数值。",
+      "workloads": [
+        "既有混合精度训练",
+        "科学计算",
+        "CUDA 应用"
+      ],
+      "limitations": [
+        "catalog未区分PCIe/SXM，本条不匹配泛称报价",
+        "不支持 Ampere 式2:4结构化稀疏加速",
+        "不适用于 V100S 或其他特殊服务器版本"
+      ],
+      "precisionNotes": "V100 MAR18数据表：PCIe Tensor性能112 TFLOPS，使用Volta FP16矩阵混合精度路径，无稀疏翻倍；FP32为14。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-v100-16gb-sxm2",
+      "name": "V100 16GB SXM2",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 16,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 900,
+      "fp16DenseTflops": 125,
+      "fp32Tflops": 15.7,
+      "tdpW": 300,
+      "interconnect": "NVLink（双向合计300GB/s）",
+      "formFactor": "SXM2",
+      "summary": "Volta 代的 16GB 配置适合既有 CUDA 工作流、混合精度训练及科学计算。16GB 显存对较大模型的容量约束较强。PCIe 与 SXM2 的性能和功耗不同，不能合并为一个数值。",
+      "workloads": [
+        "既有混合精度训练",
+        "科学计算",
+        "CUDA 应用"
+      ],
+      "limitations": [
+        "catalog未区分PCIe/SXM，本条不匹配泛称报价",
+        "不支持 Ampere 式2:4结构化稀疏加速",
+        "不适用于 V100S 或其他特殊服务器版本"
+      ],
+      "precisionNotes": "V100 MAR18数据表：SXM2 Tensor性能125 TFLOPS，使用Volta FP16矩阵混合精度路径，无稀疏翻倍；FP32为15.7。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-v100-32gb-pcie",
+      "name": "V100 32GB PCIe",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 32,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 900,
+      "fp16DenseTflops": 112,
+      "fp32Tflops": 14,
+      "tdpW": 250,
+      "interconnect": "PCIe Gen3（双向32GB/s）",
+      "formFactor": "PCIe",
+      "summary": "Volta 代的 32GB 配置适合既有 CUDA 工作流、混合精度训练及科学计算。32GB 版扩展容量，但同形态 Tensor 峰值不因此翻倍。PCIe 与 SXM2 的性能和功耗不同，不能合并为一个数值。",
+      "workloads": [
+        "既有混合精度训练",
+        "科学计算",
+        "CUDA 应用"
+      ],
+      "limitations": [
+        "catalog未区分PCIe/SXM，本条不匹配泛称报价",
+        "不支持 Ampere 式2:4结构化稀疏加速",
+        "不适用于 V100S 或其他特殊服务器版本"
+      ],
+      "precisionNotes": "V100 MAR18数据表：PCIe Tensor性能112 TFLOPS，使用Volta FP16矩阵混合精度路径，无稀疏翻倍；FP32为14。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-v100-32gb-sxm2",
+      "name": "V100 32GB SXM2",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 32,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 900,
+      "fp16DenseTflops": 125,
+      "fp32Tflops": 15.7,
+      "tdpW": 300,
+      "interconnect": "NVLink（双向合计300GB/s）",
+      "formFactor": "SXM2",
+      "summary": "Volta 代的 32GB 配置适合既有 CUDA 工作流、混合精度训练及科学计算。32GB 版扩展容量，但同形态 Tensor 峰值不因此翻倍。PCIe 与 SXM2 的性能和功耗不同，不能合并为一个数值。",
+      "workloads": [
+        "既有混合精度训练",
+        "科学计算",
+        "CUDA 应用"
+      ],
+      "limitations": [
+        "catalog未区分PCIe/SXM，本条不匹配泛称报价",
+        "不支持 Ampere 式2:4结构化稀疏加速",
+        "不适用于 V100S 或其他特殊服务器版本"
+      ],
+      "precisionNotes": "V100 MAR18数据表：SXM2 Tensor性能125 TFLOPS，使用Volta FP16矩阵混合精度路径，无稀疏翻倍；FP32为15.7。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-t4-16gb",
+      "name": "T4 16GB",
+      "vendor": "NVIDIA",
+      "architecture": "Turing",
+      "memoryGB": 16,
+      "memoryType": "GDDR6",
+      "bandwidthGBs": 320,
+      "fp16DenseTflops": 65,
+      "fp32Tflops": 8.1,
+      "tdpW": 70,
+      "interconnect": "PCIe Gen3 x16",
+      "formFactor": "PCIe 半高单槽",
+      "summary": "低功耗推理卡，适合成熟的视觉、语音和视频服务。16GB 容量与较旧 Tensor 架构限制大模型部署规模；价格低不代表单位请求成本必然更低。",
+      "workloads": [
+        "视觉与语音推理",
+        "视频转码",
+        "传统推理服务"
+      ],
+      "limitations": [
+        "无 Ampere 式结构化稀疏加速",
+        "整卡性能不适用于共享 vGPU"
+      ],
+      "precisionNotes": "Ada 附录D T4列：FP16 Tensor=65、FP32=8.1；不是把INT8 130 TOPS转换为FP16。",
+      "matchNames": [
+        "T4 16GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a30-24gb",
+      "name": "A30 24GB",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 24,
+      "memoryType": "HBM2",
+      "bandwidthGBs": 933,
+      "fp16DenseTflops": 165,
+      "fp32Tflops": 10.3,
+      "tdpW": 165,
+      "interconnect": "PCIe Gen4 x16；NVLink 双向合计200GB/s（最多两卡桥接）",
+      "formFactor": "PCIe 全高双槽",
+      "summary": "HBM2 和较高显存带宽适合推理与科学计算，支持 MIG 便于资源划分。24GB 的容量仍需满足模型权重和运行时开销，租用切片不能按整卡算力比价。",
+      "workloads": [
+        "推理服务",
+        "科学计算",
+        "混合精度训练"
+      ],
+      "limitations": [
+        "MIG切片必须另建规格",
+        "NVLink桥接依赖实际服务器配置"
+      ],
+      "precisionNotes": "官方 FP16 dense/sparse=165/330；FP32非Tensor=10.3。",
+      "matchNames": [
+        "A30 24GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA A30 官方技术规格",
+          "url": "https://www.nvidia.com/en-gb/data-center/products/a30-gpu/"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "amd-mi300x-192gb",
+      "name": "MI300X 192GB",
+      "vendor": "AMD",
+      "architecture": "CDNA 3",
+      "memoryGB": 192,
+      "memoryType": "HBM3",
+      "bandwidthGBs": 5300,
+      "fp16DenseTflops": 1307.4,
+      "fp32Tflops": 163.4,
+      "tdpW": 750,
+      "interconnect": "PCIe Gen5 x16；Infinity Fabric，8 GPU平台每GPU聚合P2P带宽896GB/s",
+      "formFactor": "OAM",
+      "summary": "192GB 的单 GPU 容量适合大模型与较大 KV cache。CDNA 3 通过矩阵核心提供训练和推理吞吐，选型还需核实 ROCm、框架与目标算子的实现效率；不能假设 CUDA 程序无需适配。",
+      "workloads": [
+        "大模型推理",
+        "混合精度训练",
+        "科学计算"
+      ],
+      "limitations": [
+        "需确认ROCm与目标框架、算子版本兼容",
+        "矩阵峰值不等于端到端模型速度",
+        "Infinity Fabric拓扑需要平台支持"
+      ],
+      "precisionNotes": "AMD CDNA3 白皮书页24–25：FP16矩阵 dense/sparse=1307.4/2614.9；FP32采用vector=163.4，非TF32。TB/s按1000换算GB/s；容量按厂商标称。",
+      "matchNames": [
+        "MI300X 192GB",
+        "AMD MI300X 192GB"
+      ],
+      "sources": [
+        {
+          "title": "AMD CDNA 3 白皮书，页24–25：MI300X / MI325X 算力与硬件",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "amd-mi325x-256gb",
+      "name": "MI325X 256GB",
+      "vendor": "AMD",
+      "architecture": "CDNA 3",
+      "memoryGB": 256,
+      "memoryType": "HBM3e",
+      "bandwidthGBs": 6000,
+      "fp16DenseTflops": 1307.4,
+      "fp32Tflops": 163.4,
+      "tdpW": 1000,
+      "interconnect": "PCIe Gen5 x16；Infinity Fabric，8 GPU平台每GPU聚合P2P带宽896GB/s",
+      "formFactor": "OAM",
+      "summary": "256GB 的单 GPU 容量适合大模型与较大 KV cache。CDNA 3 通过矩阵核心提供训练和推理吞吐，选型还需核实 ROCm、框架与目标算子的实现效率；不能假设 CUDA 程序无需适配。",
+      "workloads": [
+        "大模型推理",
+        "混合精度训练",
+        "科学计算"
+      ],
+      "limitations": [
+        "需确认ROCm与目标框架、算子版本兼容",
+        "矩阵峰值不等于端到端模型速度",
+        "Infinity Fabric拓扑需要平台支持"
+      ],
+      "precisionNotes": "AMD CDNA3 白皮书页24–25：FP16矩阵 dense/sparse=1307.4/2614.9；FP32采用vector=163.4，非TF32。TB/s按1000换算GB/s；容量按厂商标称。",
+      "matchNames": [
+        "AMD MI325X 256GB"
+      ],
+      "sources": [
+        {
+          "title": "AMD CDNA 3 白皮书，页24–25：MI300X / MI325X 算力与硬件",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "nvidia-a100-40gb-specnull",
+      "name": "A100 40GB（PCIe/SXM未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 40,
+      "memoryType": "HBM2",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "A100 40GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-a100-80gb-specnull",
+      "name": "A100 80GB（PCIe/SXM未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "memoryGB": 80,
+      "memoryType": "HBM2e",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "A100 80GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA A100 官方四变体规格表：40/80GB、PCIe/SXM",
+          "url": "https://www.nvidia.com/es-la/data-center/a100/"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-h100-80gb-specnull",
+      "name": "H100 80GB（PCIe/SXM未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 80,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "H100 80GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA H100 Tensor Core GPU Architecture，表3，页39–40：PCIe/SXM 的稠密与稀疏值",
+          "url": "https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c"
+        },
+        {
+          "title": "NVIDIA H100 官方产品规格：SXM 与 NVL，带星号为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-h200-141gb-specnull",
+      "name": "H200 141GB（SXM/NVL未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "memoryGB": 141,
+      "memoryType": "HBM3e",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "H200 141GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA H200 官方产品规格：SXM 与 NVL，脚注2为稀疏",
+          "url": "https://www.nvidia.com/en-us/data-center/h200/"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-v100-16gb-specnull",
+      "name": "V100 16GB（PCIe/SXM未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 16,
+      "memoryType": "HBM2",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "V100 16GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-v100-32gb-specnull",
+      "name": "V100 32GB（PCIe/SXM未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "memoryGB": 32,
+      "memoryType": "HBM2",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "V100 32GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Tesla V100 数据表 MAR18：16/32GB、PCIe/SXM2",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-rtx-pro-6000-96gb-specnull",
+      "name": "RTX PRO 6000 96GB（版本未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 96,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "即使部分版本FP16相同（如A100），本表仍坚持匹配配置规则。带宽、功耗、形态及FP16保留null；获得规范化精确名称后再匹配具体条目。",
+      "matchNames": [
+        "RTX PRO 6000 96GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO 6000 Blackwell 系列：Server / Workstation / Max-Q 区分",
+          "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-family/"
+        },
+        {
+          "title": "NVIDIA RTX PRO Blackwell GPU Architecture v1.1，表4，页46–47",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "moore-threads-s4000-48gb",
+      "name": "MTT S4000 48GB",
+      "vendor": "Moore Threads",
+      "architecture": "MUSA 第三代",
+      "memoryGB": 48,
+      "memoryType": null,
+      "bandwidthGBs": 768,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": 450,
+      "interconnect": "PCIe 5.0 x16；MTLink",
+      "formFactor": "加速卡，266×112×39mm",
+      "summary": "摩尔线程面向大模型训练、微调与推理的加速卡。官方确认48GB容量及MTLink互联，但公开表格把FP16/FP32写作“支持”；软件迁移能力需结合MUSA与目标模型测试。",
+      "workloads": [
+        "MUSA模型训练与微调",
+        "推理部署",
+        "图形与视频处理"
+      ],
+      "limitations": [
+        "未公开可核实的FP16稠密吞吐，不参与排行",
+        "CUDA迁移需要检查算子和通信实现",
+        "未从带宽或芯片核心数反推算力"
+      ],
+      "precisionNotes": "官方产品页没有FP16/FP32 TFLOPS数值，也未明确本条显存类型；对应字段为null。768GB/s与450W直接取自官方规格。",
+      "matchNames": [
+        "MTT S4000 48GB",
+        "摩尔线程 S4000 48GB"
+      ],
+      "sources": [
+        {
+          "title": "摩尔线程 MTT S4000 官方产品规格：FP16 仅标支持，未公布吞吐量",
+          "url": "https://www.mthreads.com/product/S4000"
+        }
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "ascend-910b2-specnull",
+      "name": "昇腾910B2（报价标称64GB）",
+      "vendor": "Huawei Ascend",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "该条保留租赁目录中的昇腾型号用于展示和后续核实。华为官方资料确认910B/910C家族及CANN生态，但本次没有找到足以绑定该精确报价配置的官方完整规格表。",
+      "workloads": [
+        "CANN模型迁移验证",
+        "国产AI推理或训练适配评估"
+      ],
+      "limitations": [
+        "全部未核实硬件数值为null，不参与排行",
+        "报价名称的容量不是官方规格证据",
+        "910B不自动等于910B2；910C不由910B峰值倍乘"
+      ],
+      "precisionNotes": "不能把原始Ascend 910、910B家族、板卡/服务器整机或超节点性能移植到本条。无官方精确变体FP16稠密证据。",
+      "matchNames": [
+        "昇腾910B2 64GB"
+      ],
+      "sources": [
+        {
+          "title": "华为官方技术演讲：确认 Ascend 910B/910C 产品家族，未提供本条精确变体规格",
+          "url": "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ascend-910b-specnull",
+      "name": "昇腾910B（报价标称64GB，子型号未明确）",
+      "vendor": "Huawei Ascend",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "该条保留租赁目录中的昇腾型号用于展示和后续核实。华为官方资料确认910B/910C家族及CANN生态，但本次没有找到足以绑定该精确报价配置的官方完整规格表。",
+      "workloads": [
+        "CANN模型迁移验证",
+        "国产AI推理或训练适配评估"
+      ],
+      "limitations": [
+        "全部未核实硬件数值为null，不参与排行",
+        "报价名称的容量不是官方规格证据",
+        "910B不自动等于910B2；910C不由910B峰值倍乘"
+      ],
+      "precisionNotes": "不能把原始Ascend 910、910B家族、板卡/服务器整机或超节点性能移植到本条。无官方精确变体FP16稠密证据。",
+      "matchNames": [
+        "昇腾 910B 64GB"
+      ],
+      "sources": [
+        {
+          "title": "华为官方技术演讲：确认 Ascend 910B/910C 产品家族，未提供本条精确变体规格",
+          "url": "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ascend-910c-specnull",
+      "name": "昇腾910C（报价标称128GB）",
+      "vendor": "Huawei Ascend",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "该条保留租赁目录中的昇腾型号用于展示和后续核实。华为官方资料确认910B/910C家族及CANN生态，但本次没有找到足以绑定该精确报价配置的官方完整规格表。",
+      "workloads": [
+        "CANN模型迁移验证",
+        "国产AI推理或训练适配评估"
+      ],
+      "limitations": [
+        "全部未核实硬件数值为null，不参与排行",
+        "报价名称的容量不是官方规格证据",
+        "910B不自动等于910B2；910C不由910B峰值倍乘"
+      ],
+      "precisionNotes": "不能把原始Ascend 910、910B家族、板卡/服务器整机或超节点性能移植到本条。无官方精确变体FP16稠密证据。",
+      "matchNames": [
+        "昇腾910C 128GB",
+        "昇腾 910C 128GB"
+      ],
+      "sources": [
+        {
+          "title": "华为官方技术演讲：确认 Ascend 910B/910C 产品家族，未提供本条精确变体规格",
+          "url": "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "hygon-bw1000-specnull",
+      "name": "海光 BW1000（报价标称64GB）",
+      "vendor": "Hygon",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "海光公开公司资料介绍了DCU及其DTK等软件生态，但没有提供能核实BW1000租赁名称、显存与精度性能的产品规格表。本条作为待核实报价入口，不能当成已确认的深算代际。",
+      "workloads": [
+        "国产DCU应用适配评估",
+        "模型算子与软件环境验证"
+      ],
+      "limitations": [
+        "未核实BW1000与具体芯片/板卡的对应关系",
+        "不参与单位FP16算力成本排行"
+      ],
+      "precisionNotes": "官方公司报告仅支撑DCU生态背景，不支撑BW1000的64GB容量或任何TFLOPS。全部硬件数值保留null。",
+      "matchNames": [
+        "海光BW1000 64GB",
+        "海光 BW1000 64GB"
+      ],
+      "sources": [
+        {
+          "title": "海光信息 2026 半年度行动方案评估报告：DCU 软件栈；非 BW1000 规格表",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472509.PDF"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "nvidia-rtx-4090-48gb-specnull",
+      "name": "RTX 4090（报价标称48GB，非已核实标准配置）",
+      "vendor": "NVIDIA",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价容量与官方标准24GB配置不同，可能涉及改显存或其他板级改动。没有对应板卡的官方规格和频率证据，不能沿用标准版FP16、带宽及功耗。",
+      "workloads": [
+        "核实硬件后再评估大显存任务"
+      ],
+      "limitations": [
+        "不参与排行",
+        "48GB仅为报价名称，不写成官方确认显存",
+        "需确认板卡型号、可用显存、稳定性和功率设置"
+      ],
+      "precisionNotes": "来源仅证明官方标准24GB配置；不为48GB报价背书。所有硬件字段为null。",
+      "matchNames": [
+        "RTX 4090 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Ada GPU Architecture v2.02，附录 A/C/D：算力、显存、带宽、功耗",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "nvidia-rtx-4090d-48gb-specnull",
+      "name": "RTX 4090D（报价标称48GB，非已核实标准配置）",
+      "vendor": "NVIDIA",
+      "architecture": null,
+      "memoryGB": null,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价容量与官方标准24GB配置不同，可能涉及改显存或其他板级改动。没有对应板卡的官方规格和频率证据，不能沿用标准版FP16、带宽及功耗。",
+      "workloads": [
+        "核实硬件后再评估大显存任务"
+      ],
+      "limitations": [
+        "不参与排行",
+        "48GB仅为报价名称，不写成官方确认显存",
+        "需确认板卡型号、可用显存、稳定性和功率设置"
+      ],
+      "precisionNotes": "来源仅证明官方标准24GB配置；不为48GB报价背书。所有硬件字段为null。",
+      "matchNames": [
+        "RTX 4090D 48GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA GeForce RTX 4090 D 官方完整规格：显存、Shader FP32 与功耗；未列 FP16",
+          "url": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d/"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "nvidia-rtx-4070-12gb-specnull",
+      "name": "RTX 4070 12GB（显存版本未明确）",
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "memoryGB": 12,
+      "memoryType": null,
+      "bandwidthGBs": null,
+      "fp16DenseTflops": null,
+      "fp32Tflops": null,
+      "tdpW": null,
+      "interconnect": null,
+      "formFactor": null,
+      "summary": "报价名称只确定产品家族与标称容量，未能确定具体硬件版本。可参照同系列的独立规格条目了解差异；当前名称不足以将该报价纳入某一版本的单位算力排行。",
+      "workloads": [
+        "确认具体配置后评估训练或推理"
+      ],
+      "limitations": [
+        "排除单位FP16算力成本排行",
+        "不根据价格高低、容量或泛NVLink字样猜测型号",
+        "catalog.memory与实例实际容量仍需核验"
+      ],
+      "precisionNotes": "官方4070家族页面提供GDDR6/GDDR6X版本；catalog只写RTX 4070 12GB，不能确定显存配置。本条保留null；GDDR6X参考规格另列。",
+      "matchNames": [
+        "RTX 4070 12GB"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA GeForce RTX 4070 家族官方规格：显存版本",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+        }
+      ],
+      "status": "variant-unknown"
+    },
+    {
+      "id": "nvidia-rtx-pro-6000-server",
+      "name": "RTX PRO 6000 Blackwell Server 96GB",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "memoryGB": 96,
+      "memoryType": "GDDR7",
+      "bandwidthGBs": 1597,
+      "fp16DenseTflops": null,
+      "fp32Tflops": 120,
+      "tdpW": 600,
+      "interconnect": "PCIe Gen5 x16",
+      "formFactor": "PCIe：风冷双槽FHFL或液冷单槽FHXL",
+      "summary": "服务器版针对机房中的推理、微调、图形和视频任务。官网当前列出的带宽和FP32与工作站白皮书不同，必须按Server Edition独立记录；不能由96GB容量判定具体版本。",
+      "workloads": [
+        "服务器推理",
+        "模型微调",
+        "图形与视频服务"
+      ],
+      "limitations": [
+        "官网FP16表未明确稠密/稀疏口径，本次不参与排行",
+        "600W为可配置上限",
+        "catalog泛称RTX PRO 6000 96GB不能映射到Server Edition"
+      ],
+      "precisionNotes": "官方Server页面列FP16/BF16=1 PFLOP，但该表未标明dense/sparse及累加口径，因此FP16留null，不直接填1000或自行除以2。FP32=120、带宽1597GB/s直接取当前官方表，不能套用Workstation数值。",
+      "matchNames": [],
+      "sources": [
+        {
+          "title": "NVIDIA RTX PRO 6000 Blackwell Server Edition 官方规格",
+          "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+        }
+      ],
+      "status": "partial"
+    }
+  ]
+}

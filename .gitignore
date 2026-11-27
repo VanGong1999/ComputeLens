@@ -4,3 +4,5 @@ node_modules/
 dist/
 output/
 .playwright-cli/
+.gpu-watcher-*.jsonl
+.env
