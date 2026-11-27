@@ -10,7 +10,7 @@ const sources = [{ name: 'GPU算力雷达', url: 'https://rentgpu.link/china', t
 
 async function probe(source) {
   try {
-    const response = await fetch(source.url, { headers: { 'user-agent': 'JYGPU-Infra-Radar/1.0 (open data aggregator)' }, signal: AbortSignal.timeout(8000) });
+    const response = await fetch(source.url, { headers: { 'user-agent': 'Compute-Insight-Platform/1.0 (open data aggregator)' }, signal: AbortSignal.timeout(8000) });
     return { ...source, status: response.ok ? 'online' : `http-${response.status}` };
   } catch (error) {
     return { ...source, status: 'unreachable', error: error.name };
@@ -18,7 +18,7 @@ async function probe(source) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: { 'user-agent': 'JYGPU-Infra-Radar/1.1 (+https://github.com/)' }, signal: AbortSignal.timeout(15000) });
+  const response = await fetch(url, { headers: { 'user-agent': 'Compute-Insight-Platform/1.1 (+https://github.com/)' }, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.text();
 }

@@ -1,4 +1,4 @@
-# 极智算力雷达 · JYGPU Infra Radar
+# 算力洞察平台 · Compute Insight Platform
 
 面向 AI Infra 工程师的 GPU / NPU 资源搜索、比价与国产算力生态决策平台。项目是零构建静态站点，可直接部署到 GitHub Pages。
 

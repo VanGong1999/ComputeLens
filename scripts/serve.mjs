@@ -10,4 +10,4 @@ createServer(async (request, response) => {
   const target = normalize(join(root, requested));
   if (!target.startsWith(root)) { response.writeHead(403); response.end('Forbidden'); return; }
   try { const body = await readFile(target); response.writeHead(200, { 'content-type': types[extname(target)] ?? 'application/octet-stream' }); response.end(body); } catch { response.writeHead(404); response.end('Not found'); }
-}).listen(4173, () => console.log('JYGPU radar running at http://localhost:4173'));
+}).listen(4173, () => console.log('Compute Insight Platform running at http://localhost:4173'));
