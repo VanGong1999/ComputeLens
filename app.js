@@ -1,69 +1,110 @@
-import { filterOffers, sortOffers, summarizeOffers, normalizeOffer } from './src/data-utils.mjs';
-import { AUTO_REFRESH_MS, cacheBustedUrl } from './src/refresh-config.mjs';
-
-const defaultFilters = () => ({ region: '全部', chip: '全部', tag: '', deployment: '全部', gpu: '全部', minStock: 0, minMemory: 0, gpuCount: '全部', interconnect: '全部', query: '' });
-const state = { offers: [], platforms: [], meta: {}, filters: defaultFilters(), sort: 'price', resultTab: 'all', directoryTab: '全部', directoryQuery: '', loading: false };
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char]));
-
-async function loadData({ silent = false } = {}) {
-  if (state.loading) return;
-  state.loading = true;
-  const refreshLabel = $('#syncState');
-  if (refreshLabel) refreshLabel.textContent = silent ? 'REFRESHING / LIVE' : 'LOADING / LIVE';
-  const updated = Date.now();
-  try {
-  const [catalogResponse, platformsResponse] = await Promise.all([fetch(cacheBustedUrl('./data/catalog.json', updated)), fetch(cacheBustedUrl('./data/platforms.json', updated))]);
-  if (!catalogResponse.ok || !platformsResponse.ok) throw new Error('catalog request failed');
-  const catalog = await catalogResponse.json();
-  state.platforms = await platformsResponse.json(); state.meta = catalog.meta; state.offers = catalog.offers.map(normalizeOffer);
-  const summary = summarizeOffers(state.offers);
-  $('#heroOffers').textContent = summary.offers; $('#heroStock').textContent = summary.stock; $('#heroProviders').textContent = summary.providers; $('#datasetCount').textContent = summary.offers; $('#allCount').textContent = summary.offers; $('#nvidiaCount').textContent = state.offers.filter((offer) => offer.chip === 'nvidia').length; $('#ascendCount').textContent = state.offers.filter((offer) => offer.chip === 'ascend').length;
-  $('#updatedAt').textContent = new Date(catalog.meta.updatedAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); $('#liveOfferCount').textContent = catalog.meta.liveOfferCount ?? state.offers.length; $('#rssCount').textContent = catalog.meta.rssItemCount ?? 0; $('#platformCount').textContent = state.platforms.length; $('#liveSources').textContent = (catalog.meta.sourceHealth ?? []).filter((item) => item.status === 'online').length; $('#nativeCount').textContent = state.offers.filter((offer) => offer.chip === 'ascend').length;
-  const models = [...new Set(state.offers.map((offer) => offer.gpu))].sort((a, b) => a.localeCompare(b)); $('#gpuSelect').querySelectorAll('option:not(:first-child)').forEach((option) => option.remove()); $('#gpuSelect').insertAdjacentHTML('beforeend', models.map((model) => `<option value="${escapeHtml(model)}">${escapeHtml(model)}</option>`).join(''));
-  render(); renderNetwork(); renderDirectory(); renderLiveLog();
-  if (refreshLabel) refreshLabel.textContent = `SYNC / ${new Date().toLocaleTimeString('zh-CN', { hour12: false })}`;
-  } finally { state.loading = false; }
+import {selectOffers,estimateCost,number,safeUrl,csvExport,matchesGpuFamily} from './src/decision.mjs';
+const $=s=>document.querySelector(s);
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=v=>v===null||v===undefined||v===''||(Array.isArray(v)&&!v.length)?'未披露':e(Array.isArray(v)?v.join(' · '):v);
+const money=v=>number(v)===null?'未披露':'¥'+Number(v).toFixed(2);
+const date=v=>v&&!isNaN(Date.parse(v))?new Date(v).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'时间未披露';
+const link=(url,label)=>safeUrl(url)?'<a href="'+e(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">'+e(label)+' ↗</a>':'<span class="hint">链接待核实</span>';
+function saved(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
+function persist(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
+const state={offers:[],platforms:[],meta:{},knowledge:{},compare:new Set(),favorites:saved('computelens-favorites',[]),onlyFavorites:false,pages:{国内:1,海外:1},loading:false};
+if(!Array.isArray(state.favorites))state.favorites=[];
+const filterIds=['query','region','chip','gpu','memory','cards','budget','monthly','priceType','cpu','ram','disk','network','software','deployment','multi','stock','sort'];
+function filters(){return Object.fromEntries(filterIds.map(k=>[k,$('#'+k).type==='checkbox'?$('#'+k).checked:$('#'+k).value]).concat([['favorites',state.onlyFavorites]]));}
+function notify(text){$('#notice').textContent=text;setTimeout(()=>$('#notice').textContent='',3500);}
+async function read(path){const r=await fetch(path+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+async function load(){
+  if(state.loading)return;state.loading=true;$('#refresh').disabled=true;$('#syncState').textContent='正在检查更新…';
+  try{
+    const [c,p,k]=await Promise.all([read('./data/catalog.json'),read('./data/platforms.json'),read('./data/knowledge.json').catch(()=>null)]);
+    if(!Array.isArray(c.offers)||!Array.isArray(p))throw Error('目录格式无效');
+    if(c.offers.some(o=>o.currency!=='CNY'||o.priceBasis!=='per-gpu-hour'))throw Error('报价币种或计费单位无效');
+    state.offers=c.offers;state.platforms=p;state.meta=c.meta||{};if(k)state.knowledge=k;
+    const old=$('#gpu').value;$('#gpu').innerHTML='<option>全部</option>'+[...new Set(c.offers.map(o=>o.gpu))].sort().map(g=>'<option>'+e(g)+'</option>').join('');$('#gpu').value=[...$('#gpu').options].some(o=>o.value===old)?old:'全部';
+    const ids=new Set(c.offers.map(o=>o.id));state.compare=new Set([...state.compare].filter(id=>ids.has(id)));
+    $('#syncState').textContent='● 快照已加载 · 每 5 分钟检查';
+    $('#updatedAt').textContent='最近采集任务：'+date(c.meta?.updatedAt);
+  renderMetrics();renderMarket();renderCompare();renderDirectory();renderKnowledge();
+  }catch(err){$('#syncState').textContent='更新失败 · 5 分钟后重试';if(!state.offers.length)$('#marketResults').innerHTML='<p class="empty">无法加载目录。请通过网站地址或本地 HTTP 服务访问，稍后将自动重试。</p>';}
+  finally{state.loading=false;$('#refresh').disabled=false;}
 }
-
-function getVisibleOffers() { let visible = filterOffers(state.offers, state.filters); if (state.resultTab !== 'all') visible = visible.filter((offer) => offer.chip === state.resultTab); return sortOffers(visible, state.sort); }
-
-function offerMarkup(offer) {
-  const price = offer.hourly === 0 ? '<span class="price free">FREE<small> / 活动额度</small></span>' : offer.hourly === null ? '<span class="price">—</span>' : `<span class="price">¥${offer.hourly.toFixed(2)}<small> / 小时</small></span>`; const stockWidth = Math.min(100, Math.max(12, offer.stock * 2)); const tags = offer.tags.slice(0, 2).map((tag) => `<span class="tag-pill">${escapeHtml(tag)}</span>`).join('');
-  return `<article class="offer-row" data-id="${escapeHtml(offer.id)}" tabindex="0"><div class="provider"><span class="provider-logo">${escapeHtml(offer.provider.slice(0, 2))}</span><div><div class="provider-name">${escapeHtml(offer.provider)}</div><div class="provider-sub">${escapeHtml(offer.region)} · ${escapeHtml(offer.location)}</div><a class="provider-link" href="${escapeHtml(offer.sourceUrl)}" target="_blank" rel="noreferrer">访问网站 ↗</a></div></div><div class="offer-cell"><span class="cell-label">芯片 / 显存</span><span class="cell-value">${escapeHtml(offer.gpu)} · ${offer.memory}G</span></div><div class="offer-cell"><span class="cell-label">起步价格</span>${price}</div><div class="offer-cell"><span class="cell-label">库存</span><span class="stock-bar"><i><b style="width:${stockWidth}%"></b></i><span class="cell-value">${offer.stock}</span></span></div><div class="offer-cell"><span class="cell-label">能力标签</span><span class="tag-pills">${tags}</span></div><div class="offer-cell"><span class="priority">${escapeHtml(offer.priority)} <span class="cell-label">采集优先级</span></span></div></article>`;
+function renderMetrics(){
+  const o=state.offers,providers=new Set(o.map(x=>x.provider)),native=o.filter(x=>/ascend|domestic/.test(x.chip||'')),priced=o.filter(x=>number(x.hourly)!==null);
+  const metrics=[['已收录平台',state.platforms.length,'含待接入与公开资料'],['可比较报价',priced.length,'保留来源计费类型'],['有报价的平台',providers.size,'独立于官网访问状态'],['国内报价',o.filter(x=>/中国|国内/.test(x.region)).length,'人民币参考价'],['国产算力',native.length,'芯片与版本分别核对'],['已收藏',state.favorites.length,'保存在当前浏览器']];
+  $('#metrics').innerHTML=metrics.map(([label,v,note])=>'<div class="metric"><span>'+label+'</span><strong>'+v+'</strong><small>'+note+'</small></div>').join('');
+  $('#focusPrices').innerHTML=['4090','A100','910B'].map(g=>{const candidates=selectOffers(o.filter(x=>matchesGpuFamily(x,g)),{region:'国内'}).filter(x=>number(x.hourly)!==null),x=candidates[0];return '<div><span>'+g+'</span><strong>'+money(x?.hourly)+'</strong><small>'+e(x?.provider||'暂无公开报价')+'</small><small>'+e(x?.gpu||'')+'</small><small>'+e(typeName(x?.priceType))+' · 参考报价</small></div>';}).join('');
+  const counts=[['有报价',providers.size],['目录平台',state.platforms.length],['未披露库存数量',o.filter(x=>number(x.stock)===null).length]];
+  const failed=state.meta.errors||[],coverage=state.meta.coverage||{};
+  $('#coverage').innerHTML=counts.map(([label,n])=>'<div class="coverage-row"><span>'+label+'</span><b>'+n+'</b></div>').join('')+'<div class="coverage-bar"><i style="width:'+Math.min(100,providers.size/Math.max(1,state.platforms.length)*100)+'%"></i></div><p class="hint">以原始报价时间判断新鲜度；可访问状态不是实时库存。</p><details><summary>采集诊断 · '+failed.length+' 条异常记录</summary><div class="source-health"><p>可读取官网 '+show(coverage.reachableHomepages)+' / 已确认网址 '+show(coverage.officialUrls)+'</p>'+failed.slice(0,40).map(f=>'<p>'+e(f.name||f.source||'来源')+' · '+e(f.status||f.stage||'解析')+'<br>'+e(f.message||f.error||'')+'</p>').join('')+(failed.length>40?'<p>其余记录保存在数据文件。</p>':'')+'<a href="./data/catalog.json" target="_blank" rel="noopener">查看完整采集记录 ↗</a></div></details>';
+  const news=[...new Map((state.meta.rssItems||[]).filter(n=>/GPU|NPU|CUDA|CANN|算力|显卡|推理|训练|data.?cent(er|re)|inference|accelerator|vLLM|SGLang/i.test(n.title)&&safeUrl(n.link)&&!/^.*\/(undefined|null)(\/|$)/.test(n.link)).map(n=>[n.link,n])).values()].sort((a,b)=>(Date.parse(b.pubDate)||0)-(Date.parse(a.pubDate)||0));
+  $('#news').innerHTML=news.slice(0,4).map(n=>'<div class="news-item" title="'+e(n.title)+'">'+link(n.link,n.title)+'<small class="date">'+date(n.pubDate)+'</small></div>').join('')||'<p class="hint">暂无可核验 RSS 更新。</p>';
 }
-
-function render() { const offers = getVisibleOffers(); $('#results').innerHTML = offers.map(offerMarkup).join(''); $('#emptyState').hidden = offers.length !== 0; $$('.offer-row').forEach((row) => { row.addEventListener('click', (event) => { if (event.target.closest('a')) return; openDetail(row.dataset.id); }); row.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.target.closest('a')) openDetail(row.dataset.id); }); }); }
-
-function openDetail(id) {
-  const offer = state.offers.find((item) => item.id === id); if (!offer) return;
-  $('#detailContent').innerHTML = `<div class="detail-inner"><p class="eyebrow">RESOURCE DETAIL / ${escapeHtml(offer.priority)}</p><h2>${escapeHtml(offer.provider)} · ${escapeHtml(offer.gpu)}</h2><p class="detail-meta">${escapeHtml(offer.region)} · ${escapeHtml(offer.location)} · 数据源：${escapeHtml(offer.source)}</p><div class="detail-stats"><div class="detail-stat"><small>每小时起价</small><b>${offer.hourly === 0 ? 'FREE' : offer.hourly === null ? '—' : `¥${offer.hourly.toFixed(2)}`}</b></div><div class="detail-stat"><small>显存 / 数量</small><b>${offer.memory}G × ${offer.gpuCount}</b></div><div class="detail-stat"><small>可用库存</small><b>${offer.stock} 台</b></div></div><ul><li>软件栈：${escapeHtml(offer.framework.join(' · ') || '待补充')}</li><li>互联：${escapeHtml(offer.interconnect)}</li><li>标签：${escapeHtml(offer.tags.join(' · '))}</li></ul><a class="detail-source" href="${escapeHtml(offer.sourceUrl)}" target="_blank" rel="noreferrer">访问 ${escapeHtml(offer.provider)} 来源链接 ↗</a></div>`; $('#detailDialog').showModal();
+function providerUrl(o){return safeUrl(o.providerUrl)||safeUrl(state.platforms.find(p=>p.name===o.provider)?.url);}
+const typeName=t=>({ondemand:'按量',spot:'竞价 / 抢占',night:'夜间',monthly:'包月'}[t]||t||'计费待核实');
+function renderOffer(o){
+ const stale=!o.updatedAt||!Number.isFinite(Date.parse(o.updatedAt))||Date.now()-Date.parse(o.updatedAt)>86400000||/stale|reference|seed/.test(o.status||'');
+ return '<article class="offer"><div class="offer-head"><div><h3>'+e(o.gpu)+'</h3><div class="provider">'+e(o.provider)+'</div></div><div class="price">'+money(o.hourly)+'<small> / 卡时</small></div></div><div class="offer-spec"><span class="badge">'+show(o.memory)+' GB</span><span class="badge">'+e(typeName(o.priceType))+'</span><span class="badge">'+show(o.location||o.region)+'</span>'+(stale?'<span class="badge warn">参考 / 需复核</span>':'')+'</div><div class="offer-spec"><span class="badge">'+e(o.source||'来源待核实')+'</span><span class="badge">'+e(({available:'来源报告有货',scarce:'来源报告紧张',unavailable:'来源报告无货'}[o.availability])||'库存未披露')+'</span></div><p class="notes">'+e(o.notes||'配置、计费与活动条件请核对来源页面。')+'</p><span class="date">报价时间 '+date(o.updatedAt)+'</span><div class="offer-actions"><label><input type="checkbox" data-compare="'+e(o.id)+'" '+(state.compare.has(o.id)?'checked':'')+'>加入对比</label><button data-favorite="'+e(o.id)+'" aria-label="收藏 '+e(o.provider)+' '+e(o.gpu)+'" aria-pressed="'+state.favorites.includes(o.id)+'">'+(state.favorites.includes(o.id)?'★':'☆')+'</button><button data-detail="'+e(o.id)+'">详细配置</button>'+link(providerUrl(o)||o.sourceUrl,providerUrl(o)?'平台官网':'报价来源')+'</div></article>';
 }
-
-function renderNetwork() {
-  const svg = $('#networkGraph'); const edges = $('#networkEdges'); const nodes = $('#networkNodes'); const grid = $('.graph-grid'); grid.innerHTML = Array.from({ length: 12 }, (_, index) => `<line x1="${index * 70}" y1="0" x2="${index * 70}" y2="390"/><line x1="0" y1="${index * 38}" x2="760" y2="${index * 38}"/>`).join('');
-  const topOffers = sortOffers(state.offers.filter((offer) => offer.stock > 0), 'stock').slice(0, 10); const chipNames = [...new Set(topOffers.map((offer) => offer.gpu))].slice(0, 5); const chipPositions = chipNames.map((name, index) => ({ name, x: 280 + (index % 3) * 95, y: 125 + Math.floor(index / 3) * 105 })); const providerPositions = topOffers.map((offer, index) => ({ offer, x: 55 + (index % 2) * 155, y: 55 + Math.floor(index / 2) * 70 }));
-  edges.innerHTML = providerPositions.map(({ offer, x, y }) => { const chip = chipPositions.find((item) => item.name === offer.gpu); return chip ? `<line class="network-edge" x1="${x}" y1="${y}" x2="${chip.x}" y2="${chip.y}"/>` : ''; }).join('');
-  const chipMarkup = chipPositions.map(({ name, x, y }) => { const offer = state.offers.find((item) => item.gpu === name); const type = offer?.chip === 'ascend' ? 'ascend' : 'nvidia'; return `<g class="network-node ${type} pulse" data-gpu="${escapeHtml(name)}"><circle cx="${x}" cy="${y}" r="${Math.max(12, Math.min(24, (offer?.stock ?? 1) / 2))}"/><text x="${x}" y="${y + 4}" text-anchor="middle">${escapeHtml(name.replace('RTX ', ''))}</text><text class="node-label" x="${x}" y="${y + 34}" text-anchor="middle">${offer?.stock ?? 0} 台库存</text></g>`; }).join('');
-  const providerMarkup = providerPositions.map(({ offer, x, y }) => `<g class="network-node platform" data-provider="${escapeHtml(offer.provider)}"><circle cx="${x}" cy="${y}" r="${Math.max(5, Math.min(10, offer.stock / 4))}"/><text x="${x + 15}" y="${y + 3}">${escapeHtml(offer.provider.slice(0, 8))}</text></g>`).join(''); nodes.innerHTML = chipMarkup + providerMarkup; $$('.network-node.platform').forEach((node) => node.addEventListener('click', () => { const offer = state.offers.find((item) => item.provider === node.dataset.provider); if (offer) openDetail(offer.id); })); svg.querySelectorAll('.network-node').forEach((node) => node.addEventListener('mouseenter', () => node.classList.add('pulse')));
+function renderGraph(rows){
+ const providers=[...new Set(rows.map(o=>o.provider))].slice(0,12),gpus=[...new Set(rows.filter(o=>providers.includes(o.provider)).map(o=>o.gpu))].slice(0,10);
+ const height=Math.max(220,providers.length*32+30,gpus.length*36+30);
+ const lines=rows.filter(o=>providers.includes(o.provider)&&gpus.includes(o.gpu)).map(o=>'<line x1="260" y1="'+(30+providers.indexOf(o.provider)*32)+'" x2="650" y2="'+(30+gpus.indexOf(o.gpu)*36)+'" stroke="#51dfeb" stroke-opacity=".14"/>').join('');
+ $('#resourceGraph').innerHTML='<svg viewBox="0 0 940 '+height+'" role="img" aria-label="平台和 GPU 报价关系">'+lines+providers.map((p,i)=>'<circle cx="260" cy="'+(30+i*32)+'" r="4" fill="#51dfeb"/><text x="245" y="'+(34+i*32)+'" text-anchor="end" fill="#b9cce0" font-size="12">'+e(p)+'</text>').join('')+gpus.map((g,i)=>'<circle cx="650" cy="'+(30+i*36)+'" r="6" fill="#7ae9b4"/><text x="670" y="'+(34+i*36)+'" fill="#7ae9b4" font-size="12">'+e(g)+'</text>').join('')+'</svg><div class="presets">'+gpus.map(g=>'<button data-graph-gpu="'+e(g)+'">'+e(g)+'</button>').join('')+'</div>';
 }
-
-function renderLiveLog() { const items = state.meta.rssItems ?? []; const fallback = state.offers.slice(0, 8).map((offer) => ({ title: `${offer.provider} / ${offer.gpu}`, description: `¥${offer.hourly ?? '—'} / 小时 · ${offer.source}` })); $('#liveLog').innerHTML = (items.length ? items : fallback).slice(0, 8).map((item, index) => `<div><b>${String(index + 1).padStart(2, '0')}</b> ${escapeHtml(item.title || item.description || 'source sync')}</div>`).join(''); }
-
-function renderDirectory() {
-  const health = new Map((state.meta.sourceHealth ?? []).map((item) => [item.name, item.status])); const query = state.directoryQuery.toLowerCase(); const platforms = state.platforms.filter((platform) => (state.directoryTab === '全部' || platform.region === state.directoryTab || (state.directoryTab === '国内' && platform.region === '全球')) && platform.name.toLowerCase().includes(query));
-  $('#platformDirectory').innerHTML = platforms.map((platform) => { const status = health.get(platform.name); const isOffline = status && status !== 'online'; return `<article class="directory-card ${isOffline ? 'offline' : ''}"><a href="${escapeHtml(platform.url)}" target="_blank" rel="noreferrer"><strong>${escapeHtml(platform.name)}</strong><span class="external">↗</span></a><p>${escapeHtml(platform.type)} · ${escapeHtml(platform.region)}${status ? ` · ${escapeHtml(status)}` : ''}</p><div class="directory-badges"><span class="priority">${escapeHtml(platform.priority)}</span><span>${status === 'online' ? 'ONLINE' : '待核实'}</span></div></article>`; }).join('');
+function renderMarket(){
+ const selected=selectOffers(state.offers,filters(),state.favorites);renderGraph(selected);$('#resultCount').textContent='匹配 '+selected.length+' / '+state.offers.length+' 条 · 默认价格从低到高';
+ $('#marketResults').innerHTML=['国内','海外'].map(region=>{
+   const rows=selected.filter(o=>(region==='国内')===/中国|国内/.test(o.region));const pages=Math.max(1,Math.ceil(rows.length/12));state.pages[region]=Math.min(state.pages[region],pages);const page=state.pages[region];
+   return '<div class="market-column '+(region==='海外'?'overseas':'')+'"><h3 class="column-title">'+region+'算力 <span>'+rows.length+' 条</span></h3>'+ (rows.slice((page-1)*12,page*12).map(renderOffer).join('')||'<p class="empty">暂无匹配报价。放宽筛选条件可查看其他资源。</p>')+'<div class="pagination"><button data-page="'+region+'" data-step="-1" '+(page===1?'disabled':'')+'>上一页</button><span>'+page+' / '+pages+'</span><button data-page="'+region+'" data-step="1" '+(page===pages?'disabled':'')+'>下一页</button></div></div>';
+ }).join('');
 }
-
-function bindFilters() {
-  $('#searchInput').addEventListener('input', (event) => { state.filters.query = event.target.value; render(); }); $('#gpuSelect').addEventListener('change', (event) => { state.filters.gpu = event.target.value; render(); }); $('#stockRange').addEventListener('input', (event) => { state.filters.minStock = Number(event.target.value); $('#stockOutput').textContent = event.target.value; render(); }); $('#sortSelect').addEventListener('change', (event) => { state.sort = event.target.value; render(); });
-  $('#memorySelect').addEventListener('change', (event) => { state.filters.minMemory = Number(event.target.value); render(); }); $('#gpuCountSelect').addEventListener('change', (event) => { state.filters.gpuCount = event.target.value; render(); }); $('#interconnectSelect').addEventListener('change', (event) => { state.filters.interconnect = event.target.value; render(); });
-  $$('[data-filter]').forEach((group) => group.addEventListener('click', (event) => { const button = event.target.closest('button'); if (!button) return; $$(`[data-filter="${group.dataset.filter}"] button`).forEach((item) => item.classList.remove('selected')); button.classList.add('selected'); state.filters[group.dataset.filter] = button.dataset.value === '全部' ? '全部' : button.dataset.value; render(); })); $$('[data-result-tab]').forEach((button) => button.addEventListener('click', () => { $$('[data-result-tab]').forEach((item) => item.classList.remove('active')); button.classList.add('active'); state.resultTab = button.dataset.resultTab; render(); })); $$('[data-directory-tab]').forEach((button) => button.addEventListener('click', () => { $$('[data-directory-tab]').forEach((item) => item.classList.remove('active')); button.classList.add('active'); state.directoryTab = button.dataset.directoryTab; renderDirectory(); })); $('#directorySearch').addEventListener('input', (event) => { state.directoryQuery = event.target.value; renderDirectory(); });
-  $('#clearFilters').addEventListener('click', resetFilters); $('#emptyReset').addEventListener('click', resetFilters); $('#dialogClose').addEventListener('click', () => $('#detailDialog').close()); $('#detailDialog').addEventListener('click', (event) => { if (event.target === $('#detailDialog')) $('#detailDialog').close(); }); $('#randomPick').addEventListener('click', () => { const offer = state.offers[Math.floor(Math.random() * state.offers.length)]; openDetail(offer.id); });
+function renderCompare(){
+ const rows=[...state.compare].map(id=>state.offers.find(o=>o.id===id)).filter(Boolean);$('#compareDock').hidden=!rows.length;$('#compareCount').textContent=rows.length+' / 4 个方案';
+ if(!rows.length){$('#comparison').innerHTML='<p class="empty">勾选报价卡片中的“加入对比”，最多同时比较 4 个方案。</p>';return;}
+ const hours=number($('#hours').value),cards=number($('#planCards').value),extra=number($('#extraCost').value);
+ const cost=o=>hours===null||hours<=0||cards===null||cards<1||extra===null||extra<0?null:estimateCost(o,hours,cards);
+ const fields=[['每卡每小时',o=>money(o.hourly)],['估算总费用',o=>'<span class="cost">'+(cost(o)===null?'无法估算':money(cost(o)+extra))+'</span>'],['正式包月报价',o=>money(o.monthly)],['单卡显存',o=>show(o.memory)+' GB'],['可租 GPU 数',o=>show(o.gpuCount)],['CPU 核 / 内存 GB / 磁盘 GB',o=>[show(o.cpu),show(o.ram),show(o.disk)].join(' / ')],['数据中心',o=>show(o.location||o.region)],['部署形态',o=>show(o.deployment)],['网络互联',o=>show(o.interconnect)],['软件栈',o=>show(o.framework)],['驱动 / CUDA / CANN',o=>[show(o.driver),show(o.cuda),show(o.cann)].join(' / ')],['多机训练',o=>o.multiNode===true?'支持':o.multiNode===false?'不支持':'未验证'],['库存',o=>number(o.stock)!==null?show(o.stock)+'（来源数量）':show(o.availability)],['计费类型',o=>e(typeName(o.priceType))],['计费与优惠条件',o=>show(o.notes)],['原始报价时间',o=>date(o.updatedAt)],['来源',o=>link(o.sourceUrl,o.source||'原始来源')]];
+ $('#comparison').innerHTML='<p class="hint">跨卡型的费用比较不代表性能比较。CPU、内存与存储未披露时，不推断为已包含；包月价不由小时价推算。</p><div class="table-wrap"><table><thead><tr><th>比较维度</th>'+rows.map(o=>'<th>'+e(o.provider)+'<br>'+e(o.gpu)+'<br>'+link(providerUrl(o)||o.sourceUrl,'访问网站')+'</th>').join('')+'</tr></thead><tbody>'+fields.map(([label,fn])=>'<tr><th>'+label+'</th>'+rows.map(o=>'<td>'+fn(o)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
-
-function resetFilters() { state.filters = defaultFilters(); $('#searchInput').value = ''; $('#gpuSelect').value = '全部'; $('#memorySelect').value = '0'; $('#gpuCountSelect').value = '全部'; $('#interconnectSelect').value = '全部'; $('#stockRange').value = 0; $('#stockOutput').textContent = 0; $$('[data-filter] button').forEach((button) => button.classList.toggle('selected', button.dataset.value === '全部')); render(); }
-function updateClock() { $('#clock').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false }); }
-
-bindFilters(); updateClock(); setInterval(updateClock, 1000); loadData().catch((error) => { $('#results').innerHTML = `<div class="empty-state">数据加载失败：${escapeHtml(error.message)}</div>`; const refreshLabel = $('#syncState'); if (refreshLabel) refreshLabel.textContent = 'SYNC / RETRYING'; }); setInterval(() => loadData({ silent: true }).catch(() => { const refreshLabel = $('#syncState'); if (refreshLabel) refreshLabel.textContent = 'SYNC / RETRYING'; }), AUTO_REFRESH_MS);
+let directoryPage=1;
+function renderDirectory(){
+ const query=$('#platformQuery').value.toLowerCase(),list=state.platforms.filter(p=>[p.name,p.description,p.region,p.status].join(' ').toLowerCase().includes(query));
+ const pages=Math.max(1,Math.ceil(list.length/24));directoryPage=Math.min(directoryPage,pages);
+ $('#directorySummary').textContent='已收录 '+state.platforms.length+' 个平台；匹配 '+list.length+' 个。每页 24 个，官网与报价状态分别记录。';
+ $('#directory').innerHTML=list.slice((directoryPage-1)*24,directoryPage*24).map(p=>'<article class="card"><h3>'+e(p.name)+' <span class="badge">'+show(p.region)+'</span></h3><p>'+e(p.description||'公开介绍待补充；价格与库存以官方控制台为准。')+'</p><div class="links">'+link(p.url,'官网')+(p.pricingUrl?' '+link(p.pricingUrl,'价格'):'')+(p.promoUrl?' '+link(p.promoUrl,'活动'):'')+(p.rssUrl?' '+link(p.rssUrl,'RSS'):'')+'</div><span class="url">'+show(p.url)+'</span><p>访问状态：'+show(p.status)+' · '+date(p.checkedAt)+'</p></article>').join('')||'<p class="empty">没有匹配的平台。</p>';
+ $('#directoryPages').innerHTML='<button data-directory-step="-1" '+(directoryPage===1?'disabled':'')+'>上一页</button><span>'+directoryPage+' / '+pages+'</span><button data-directory-step="1" '+(directoryPage===pages?'disabled':'')+'>下一页</button>';
+}
+function renderKnowledge(){
+ const k=state.knowledge;
+ $('#deals').innerHTML=(k.promotions||[]).map(p=>'<article class="card"><span class="badge warn">'+show(p.status)+'</span><h3>'+e(p.provider)+' · '+e(p.title)+'</h3><p>'+e(p.summary)+'</p><dl><dt>适用条件</dt><dd>'+show(p.conditions)+'</dd><dt>期限</dt><dd>'+show(p.expiry)+'</dd></dl>'+link(p.sourceUrl,'查看活动原文')+'<p>核查 '+date(p.checkedAt)+'</p></article>').join('')||'<p class="empty">暂未获得可核验的活动条款。</p>';
+ const fields=['chip','framework','version','driver','cann','precision','models','training','status','notes'];
+ $('#compatibility').innerHTML='<table><thead><tr>'+['芯片','框架','版本','驱动','CANN','精度','模型','训练','验证状态','说明','来源'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+(k.compatibility||[]).map(r=>'<tr>'+fields.map(f=>'<td>'+show(r[f])+'</td>').join('')+'<td>'+link(r.sourceUrl,'文档')+'</td></tr>').join('')+'</tbody></table>';
+ $('#guideList').innerHTML=(k.guides||[]).map(g=>'<article class="card"><span class="badge">'+show(g.audience)+'</span><h3>'+e(g.title)+'</h3><p>'+e(g.summary)+'</p>'+link(g.url,'阅读指南')+'</article>').join('');
+}
+function detail(id){
+ const o=state.offers.find(o=>o.id===id);if(!o)return;
+ const fields=[['地区',o.location||o.region],['单卡显存 GB',o.memory],['GPU 数量',o.gpuCount],['CPU',o.cpu],['内存 GB',o.ram],['磁盘 GB',o.disk],['包月 ¥',o.monthly],['库存数量',o.stock],['来源可用性',o.availability],['互联',o.interconnect],['框架',o.framework],['驱动',o.driver],['CUDA / CANN',[o.cuda,o.cann].filter(Boolean)],['报价时间',date(o.updatedAt)],['来源',o.source]];
+ $('#detailBody').innerHTML='<h2>'+e(o.provider)+' · '+e(o.gpu)+'</h2><p class="price">'+money(o.hourly)+' / 卡时</p><p>'+show(o.notes)+'</p><dl>'+fields.map(([label,v])=>'<dt>'+label+'</dt><dd>'+show(v)+'</dd>').join('')+'</dl><p>'+link(providerUrl(o),'平台官网')+' · '+link(o.sourceUrl,'报价原文')+'</p><span class="url">'+show(providerUrl(o)||o.sourceUrl)+'</span>';$('#detail').showModal();
+}
+filterIds.forEach(id=>$('#'+id).addEventListener('input',()=>{state.pages={国内:1,海外:1};renderMarket();}));
+function reset(){for(const id of filterIds){const el=$('#'+id);if(el.type==='checkbox')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}state.onlyFavorites=false;$('#favoriteOnly').setAttribute('aria-pressed','false');state.pages={国内:1,海外:1};}
+$('#reset').onclick=()=>{reset();renderMarket();};$('#favoriteOnly').onclick=()=>{state.onlyFavorites=!state.onlyFavorites;$('#favoriteOnly').setAttribute('aria-pressed',state.onlyFavorites);state.pages={国内:1,海外:1};renderMarket();};
+document.addEventListener('click',event=>{
+ const t=event.target.closest('button');if(!t)return;
+ if(t.dataset.detail)detail(t.dataset.detail);
+ if(t.dataset.graphGpu){$('#gpu').value=t.dataset.graphGpu;state.pages={国内:1,海外:1};renderMarket();$('#market').scrollIntoView();}
+ if(t.dataset.favorite){state.favorites=state.favorites.includes(t.dataset.favorite)?state.favorites.filter(id=>id!==t.dataset.favorite):[...state.favorites,t.dataset.favorite];persist('computelens-favorites',state.favorites);renderMarket();renderMetrics();}
+ if(t.dataset.page){state.pages[t.dataset.page]+=Number(t.dataset.step);renderMarket();}
+ if(t.dataset.directoryStep){directoryPage+=Number(t.dataset.directoryStep);renderDirectory();$('#platforms').scrollIntoView();}
+ if(t.dataset.preset){reset();const p=t.dataset.preset;if(p==='student')$('#budget').value=2;if(p==='image')$('#memory').value=24;if(p==='llm')$('#memory').value=48;if(p==='ascend')$('#chip').value='ascend';renderMarket();}
+});
+$('#marketResults').addEventListener('change',event=>{const id=event.target.dataset.compare;if(!id)return;if(event.target.checked){if(state.compare.size>=4){event.target.checked=false;notify('最多比较 4 个方案，请先移除一个。');return;}state.compare.add(id);}else state.compare.delete(id);renderCompare();});
+$('#clearCompare').onclick=()=>{state.compare.clear();renderCompare();renderMarket();};
+for(const id of ['hours','planCards','extraCost'])$('#'+id).addEventListener('input',renderCompare);
+$('#platformQuery').addEventListener('input',()=>{directoryPage=1;renderDirectory();});
+$('#closeDetail').onclick=()=>$('#detail').close();
+$('#export').onclick=()=>{const blob=new Blob([csvExport(selectOffers(state.offers,filters(),state.favorites))],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='computelens-quotes.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('#refresh').onclick=load;load();setInterval(load,300000);
+function memoryEstimate(){const size=number($('#modelSize').value),bits=number($('#modelBits').value),overhead=number($('#modelOverhead').value);const value=size>0&&bits>0&&overhead!==null&&overhead>=0?size*bits/8+overhead:null;$('#memoryEstimate').textContent=value===null?'请输入有效参数':value.toFixed(1)+' GB';$('#applyMemory').disabled=value===null;return value;}
+for(const id of ['modelSize','modelBits','modelOverhead'])$('#'+id).addEventListener('input',memoryEstimate);
+$('#applyMemory').onclick=()=>{const value=memoryEstimate();if(value!==null){$('#memory').value=Math.ceil(value);renderMarket();$('#market').scrollIntoView();}};memoryEstimate();

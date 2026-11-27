@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/build.mjs",
     "test": "node --test",
     "update:data": "node scripts/update-data.mjs",
     "serve": "node scripts/serve.mjs"

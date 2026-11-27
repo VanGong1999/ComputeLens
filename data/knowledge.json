@@ -1,0 +1,385 @@
+{
+  "promotions": [
+    {
+      "provider": "CANNLab",
+      "title": "初始免费 100 卡时",
+      "summary": "官方手册明确初始 NPU 额度为 100 卡时；单卡相当于 100 小时，8 卡相当于 12.5 小时。",
+      "conditions": "需 GitCode 登录、绑定华为云账号并实名及授权；可用资源以平台调度为准，额度耗尽会关机并释放资源。",
+      "expiry": "未公布固定截止日；初始额度不是每月重置承诺。",
+      "sourceUrl": "https://gitcode.com/cann/infrastructure/blob/main/docs/CANNLab/CANNLab用户手册.md",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "ModelScope 魔搭",
+      "title": "Notebook 免费资源入口",
+      "summary": "官方站点检索摘要有免费 CPU 与限额 GPU 说明；Notebook 正文此次未能读取，具体 GPU 小时数未核实。",
+      "conditions": "登录后核对 Notebook 配额与账号绑定要求；不把第三方的 36、64 或 100 小时说法当作当前承诺。",
+      "expiry": "未核实",
+      "sourceUrl": "https://modelscope.cn/docs/notebook/intro",
+      "checkedAt": "2026-11-27",
+      "status": "部分核实·正文不可读"
+    },
+    {
+      "provider": "ModelScope 魔搭 × AMD",
+      "title": "开发者激励计划入口",
+      "summary": "官方页面标题确认存在免费算力激励计划，正文不可读；具体基础赠额、任务奖励和显卡型号未核实。",
+      "conditions": "申请资格、绑定步骤、审核规则及是否可叠加均未核实；不与普通 Notebook 或 CANNLab 额度合并。",
+      "expiry": "未核实",
+      "sourceUrl": "https://www.modelscope.cn/posts/433641",
+      "checkedAt": "2026-11-27",
+      "status": "部分核实·仅标题可读"
+    },
+    {
+      "provider": "AutoDL",
+      "title": "注册赠炼丹会员",
+      "summary": "官方帮助文档写明注册赠 1 个月炼丹会员；会员价权益不等于免费 GPU 时长。",
+      "conditions": "适用新注册账号；具体机型会员价格以租用页为准。",
+      "expiry": "会员有效期 1 个月；活动截止日未公布。",
+      "sourceUrl": "https://www.autodl.com/docs/member/",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "AutoDL",
+      "title": "学生认证会员权益",
+      "summary": "教育邮箱认证后可享会员价，单次认证有效期一年。",
+      "conditions": "通过教育邮箱认证；无法邮箱认证时按官方客服渠道处理，到期重新认证。",
+      "expiry": "认证后一年；政策截止日未公布。",
+      "sourceUrl": "https://www.autodl.com/docs/student/",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "AutoDL",
+      "title": "包年包月优惠券规则",
+      "summary": "官方有领券入口和满减、折扣券规则；当前可领面额未核实。",
+      "conditions": "仅限包年包月新租、按量转包年包月或续费；受地区、主机和最大减免金额限制。",
+      "expiry": "按单券票面；当前券有效期未核实。",
+      "sourceUrl": "https://www.autodl.com/docs/cp/",
+      "checkedAt": "2026-11-27",
+      "status": "规则已核实·在售券未核实"
+    },
+    {
+      "provider": "恒源云",
+      "title": "邀请代金券",
+      "summary": "官方文档列邀请人 20 元、受邀人 10 元代金券；实际发放未实测。",
+      "conditions": "受邀人注册、绑定微信并开启实例，平台审核真实用户；用于代金券专区，不能视为全平台现金。",
+      "expiry": "文档未给明确券有效天数；以账户票面为准。",
+      "sourceUrl": "https://www.gpushare.com/docs/free_ride/coupon/",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "恒源云",
+      "title": "11 月种草活动（年份未核实）",
+      "summary": "文档列首发审核奖励 20 元、收藏达标额外 30 元；页面未标活动年份，不认定为 2026 年有效活动。",
+      "conditions": "知乎与 CSDN 双渠道当月首发、首次参加，交客服审核；额外奖励需收藏达到 10 个且限一次。",
+      "expiry": "仅写 11.1–11.30，年份未核实；券到期日未核实。",
+      "sourceUrl": "https://www.gpushare.com/docs/free_ride/coupon/",
+      "checkedAt": "2026-11-27",
+      "status": "未核实·活动年份缺失"
+    },
+    {
+      "provider": "恒源云",
+      "title": "活动专区与券适用范围",
+      "summary": "官方说明有活动专区；代金券适用指定实例和临时存储，优惠券适用指定包周/月/年实例。",
+      "conditions": "实时折扣和可用机型需登录核对；代金券不能转赠或抵欠费，失效后不可延期。",
+      "expiry": "各活动及票面为准；当前结束日期未核实。",
+      "sourceUrl": "https://www.gpushare.com/docs/faq/coupon/",
+      "checkedAt": "2026-11-27",
+      "status": "规则已核实·实时优惠未核实"
+    },
+    {
+      "provider": "矩池云 Matpool",
+      "title": "邀请优惠券礼包",
+      "summary": "官方 FAQ 列邀请成功双方各得 118 元券礼包；这是券面总额，不是无门槛现金。",
+      "conditions": "按时租用结束结算；券只抵余额，门槛不含时长卡和算力豆抵扣部分；不适用于网盘或包日/周/月。",
+      "expiry": "派发券有效期 7 天；活动截止日未公布。",
+      "sourceUrl": "https://matpool.com/supports/reference/faqs",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "矩池云 Matpool",
+      "title": "教育认证算力豆折扣",
+      "summary": "官方教程列学生算力豆采购 95 折、教师 9 折。",
+      "conditions": "须通过对应教育认证，优惠对象为算力豆采购，不直接推导所有机型最终单价。",
+      "expiry": "政策截止日未公布；认证与购买页为准。",
+      "sourceUrl": "https://www.matpool.com/supports/doc-quick-start",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "矩池云 Matpool",
+      "title": "新用户绑定公众号优惠券",
+      "summary": "官方入门教程列新用户关注并绑定公众号获赠 5 张 1 元优惠券。",
+      "conditions": "新注册用户按官方指引绑定公众号；实际发券及适用门槛以账户券详情为准。",
+      "expiry": "该教程未明确此券有效期，不套用邀请券的 7 天期限。",
+      "sourceUrl": "https://www.matpool.com/supports/doc-quick-start",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "优云智算 CompShare",
+      "title": "个人实名赠金",
+      "summary": "官方认证说明列个人实名成功后发放 5 元赠金。",
+      "conditions": "完成平台个人认证；余额用途及实际到账需在账户中核对。",
+      "expiry": "该页未公布赠金到期时间。",
+      "sourceUrl": "https://www.compshare.cn/docs/uaccount/identity/authentication",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "优云智算 CompShare",
+      "title": "高校／企业认证折扣",
+      "summary": "官方认证说明列高校或企业认证后购买算力资源享 95 折。",
+      "conditions": "通过对应主体认证；不推断可与其他券或促销叠加。",
+      "expiry": "该页未公布固定截止日期。",
+      "sourceUrl": "https://www.compshare.cn/docs/uaccount/identity/authentication",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    },
+    {
+      "provider": "优云智算 CompShare",
+      "title": "夜间折扣接口线索",
+      "summary": "官方价格接口定义夜间与节日折扣类型；仅能证明数据结构存在，不能证明今天有可购买的夜间优惠。",
+      "conditions": "需授权查询具体地区、机型、卡数和配置；优惠时段、比例、库存均未核实。",
+      "expiry": "未核实",
+      "sourceUrl": "https://compshare.cn/docs/gpus/instance/getcompshareinstanceuserprice",
+      "checkedAt": "2026-11-27",
+      "status": "部分核实·实时优惠未核实"
+    },
+    {
+      "provider": "OneLinkAI 万联易算",
+      "title": "注册模型体验金",
+      "summary": "官网写明新用户注册赠模型体验金，金额未公开。",
+      "conditions": "这是模型服务体验权益，GPU 租赁抵扣资格未核实。",
+      "expiry": "未核实",
+      "sourceUrl": "https://www.onelinkai.cloud/",
+      "checkedAt": "2026-11-27",
+      "status": "部分核实·金额与用途限制待确认"
+    },
+    {
+      "provider": "智川云",
+      "title": "充值赠送规则",
+      "summary": "官方计费页列充值 100/500/1000 元分别赠 5/50/150 元余额，同时注明金额以当时活动为准。",
+      "conditions": "充值后发放，实际优惠以充值页面为准；不是无门槛免费额度。",
+      "expiry": "文档称赠送余额长期有效；活动结束日期未公布。",
+      "sourceUrl": "https://docs.gpuhome.cc/docs/billing/pricing.html",
+      "checkedAt": "2026-11-27",
+      "status": "官方规则已核实·领取未实测"
+    }
+  ],
+  "compatibility": [
+    {
+      "chip": "昇腾 910B / Atlas A2（具体服务器型号待核对）",
+      "framework": "PyTorch + torch_npu",
+      "version": "PyTorch 2.5.1 + torch_npu 2.5.1.post1；版本分支 v2.5.1-7.1.0",
+      "driver": "未核实",
+      "cann": "8.2.RC1",
+      "precision": "FP16 / BF16 / INT8 / FP8 的具体模型组合：未核实",
+      "models": "具体大模型及权重 revision：未核实",
+      "training": "官方列 A2 训练设备；LoRA、全量微调的模型级组合未核实。",
+      "status": "官方版本配套已记录·完整环境未核实",
+      "notes": "2026-11-27 查阅；固定源码提交 7c59c54b2e5e73bbc8cb1e7bc88522c8366f0608，历史配套示例。Python 3.9–3.11；不能将 A2 系列支持直接等同于公司 910B 环境验证通过。",
+      "sourceUrl": "https://github.com/Ascend/pytorch/blob/7c59c54b2e5e73bbc8cb1e7bc88522c8366f0608/README.md"
+    },
+    {
+      "chip": "昇腾 910B / Atlas 800 A2",
+      "framework": "vLLM Ascend",
+      "version": "vLLM Ascend 0.9.1；安装页依赖下限 torch >=2.5.1、torch_npu >=2.5.1.post1，实际完整锁定版本未核实",
+      "driver": "未核实",
+      "cann": "官方要求 >=8.2.RC1；实际镜像完整版本未核实",
+      "precision": "FP16 / BF16 的模型级组合未核实；INT8 参见独立 W8A8 条目；FP8 未核实",
+      "models": "官方版本化教程提供 Qwen/Qwen3-8B；权重 revision 未核实",
+      "training": "此条为推理部署；LoRA 推理适配器不等于 LoRA 训练，全量微调未核实。",
+      "status": "官方版本教程已记录·完整环境未核实",
+      "notes": "2026-11-27 查阅；镜像标签 quay.io/ascend/vllm-ascend:v0.9.1，digest 未核实。需锁定 vLLM 本体、驱动、固件和依赖；没有硬件运行测试。",
+      "sourceUrl": "https://docs.vllm.ai/projects/ascend/en/v0.9.1/installation.html"
+    },
+    {
+      "chip": "昇腾 910B / Atlas A2（多卡实际配置待核对）",
+      "framework": "vLLM Ascend W8A8",
+      "version": "vLLM Ascend 0.9.1；其余依赖的完整锁定版本未核实",
+      "driver": "未核实",
+      "cann": ">=8.2.RC1 为同版本安装页要求；实际环境未核实",
+      "precision": "INT8 W8A8：该版本有官方量化示例；FP16 / BF16 / FP8 的完整组合未核实",
+      "models": "QwQ-32B W8A8；权重 revision 未核实",
+      "training": "推理量化示例；LoRA 与全量训练未核实。",
+      "status": "官方版本教程已记录·完整环境未核实",
+      "notes": "2026-11-27 查阅；不把 W8A8 外推成任意 INT8/FP8 模型支持；同版本功能矩阵将 Graph Mode 标为实验性。",
+      "sourceUrl": "https://docs.vllm.ai/projects/ascend/en/v0.9.1/tutorials/multi_npu_quantization.html"
+    },
+    {
+      "chip": "昇腾 910B / Atlas 800I A2",
+      "framework": "SGLang",
+      "version": "SGLang v0.5.5（固定提交 0c006b8809cd99e1f95926401a2823dd952641c8）；源码安装说明列 torch 2.6.0、torch_npu 2.6.0.post1、vLLM 0.8.5",
+      "driver": "未核实",
+      "cann": "源码安装文档未明确锁定：未核实；同提交 Dockerfile 默认 8.2.rc1，但依赖不同，不能混用",
+      "precision": "FP16 / BF16 / INT8 / FP8 在 910B 的完整组合：未核实",
+      "models": "教程有 Llama-3.1-8B-Instruct 启动示例；A2 端到端结果及权重 revision 未核实",
+      "training": "推理框架；LoRA、全量训练未核实。",
+      "status": "官方适配文档已记录·依赖不完全锁定",
+      "notes": "2026-11-27 查阅；文档提示 A2 仅映射 davinci0–7。Dockerfile 用 torch_npu 2.6.0.post2+git95d6260，且 SGLANG_TAG、SGLANG_KERNEL_NPU_TAG 默认 main；不可称为已验证可复现支持。构建证据：https://github.com/sgl-project/sglang/blob/0c006b8809cd99e1f95926401a2823dd952641c8/docker/npu.Dockerfile",
+      "sourceUrl": "https://github.com/sgl-project/sglang/blob/0c006b8809cd99e1f95926401a2823dd952641c8/docs/platforms/ascend_npu.md"
+    },
+    {
+      "chip": "昇腾 Atlas 800I A3（不外推到 910B）",
+      "framework": "SGLang PD 分离示例",
+      "version": "SGLang v0.5.5（提交 0c006b8809cd99e1f95926401a2823dd952641c8）；完整运行依赖未核实",
+      "driver": "未核实",
+      "cann": "未核实",
+      "precision": "示例使用 w8a8_int8；FP16 / BF16 / FP8 的完整组合未核实",
+      "models": "命令指定 State_Cloud/DeepSeek-R1-bf16-hfd-w8a8；章节标题却写 DeepSeek-V3，需复核",
+      "training": "推理与 KV cache 传输示例；训练未核实。",
+      "status": "官方示例存在·硬件与模型限制待复核",
+      "notes": "2026-11-27 查阅；示例为两台 Atlas 800I A3；不作为公司 910B 上 DeepSeek 支持或性能承诺。",
+      "sourceUrl": "https://github.com/sgl-project/sglang/blob/0c006b8809cd99e1f95926401a2823dd952641c8/docs/platforms/ascend_npu.md"
+    },
+    {
+      "chip": "NVIDIA RTX 4090",
+      "framework": "CUDA 生态（PyTorch / vLLM / SGLang 待选版本）",
+      "version": "未核实",
+      "driver": "未核实",
+      "cann": "不适用（CUDA 版本未核实）",
+      "precision": "FP16 / BF16 / INT8 / FP8 的目标框架组合：未核实",
+      "models": "未核实",
+      "training": "LoRA、全量微调及多机多卡配置：未核实。",
+      "status": "硬件能力已核对·软件组合未核实",
+      "notes": "2026-11-27 查阅；NVIDIA 官方表列 Compute Capability 8.9，该值不是性能评分。CUDA wheel、驱动、模型显存需求和通信拓扑须另行匹配。",
+      "sourceUrl": "https://developer.nvidia.com/cuda/gpus"
+    },
+    {
+      "chip": "NVIDIA A100",
+      "framework": "CUDA 生态（PyTorch / vLLM / SGLang 待选版本）",
+      "version": "未核实",
+      "driver": "未核实",
+      "cann": "不适用（CUDA 版本未核实）",
+      "precision": "FP16 / BF16 / INT8 / FP8 的目标框架组合：未核实",
+      "models": "未核实",
+      "training": "LoRA、全量微调及多机多卡配置：未核实。",
+      "status": "硬件能力已核对·软件组合未核实",
+      "notes": "2026-11-27 查阅；NVIDIA 官方表列 Compute Capability 8.0，该值不是性能评分。CUDA wheel、驱动、模型显存需求和通信拓扑须另行匹配。",
+      "sourceUrl": "https://developer.nvidia.com/cuda/gpus"
+    }
+  ],
+  "guides": [
+    {
+      "title": "CANNLab 官方用户手册",
+      "audience": "学生、昇腾算子开发者",
+      "summary": "账号绑定、申请 NPU、卡时管理和 WebIDE/SSH 入门；删除环境前须备份。",
+      "url": "https://gitcode.com/cann/infrastructure/blob/main/docs/CANNLab/CANNLab用户手册.md"
+    },
+    {
+      "title": "ModelScope Notebook 介绍（正文待复核）",
+      "audience": "学生、首次使用免费算力者",
+      "summary": "官方文档入口；本次正文不可读，进入个人 Notebook 核对额度后再安排任务。",
+      "url": "https://modelscope.cn/docs/notebook/intro"
+    },
+    {
+      "title": "AutoDL 快速开始",
+      "audience": "GPU 租用新手",
+      "summary": "选机与镜像、上传数据、终端训练及运行计费说明。",
+      "url": "https://www.autodl.com/docs/quick_start/"
+    },
+    {
+      "title": "AutoDL 昇腾 NPU 使用说明",
+      "audience": "从 CUDA 迁移的工程师",
+      "summary": "平台提供 PyTorch 使用与 NPU 监控指引；不代替版本配套核对。",
+      "url": "https://www.autodl.com/docs/huawei_ascend/"
+    },
+    {
+      "title": "恒源云选卡与活动价格规则",
+      "audience": "预算有限的训练用户",
+      "summary": "区分按量、预付费及活动专区；重新开机价格可能变化。",
+      "url": "https://www.gpushare.com/docs/getting-started/car/"
+    },
+    {
+      "title": "恒源云代金券与优惠券区别",
+      "audience": "使用赠券的学生",
+      "summary": "区分可抵扣费用和实例范围，避免把券面总额当成通用余额。",
+      "url": "https://www.gpushare.com/docs/faq/coupon/"
+    },
+    {
+      "title": "矩池云 PyTorch 入门实践",
+      "audience": "首次云端训练用户",
+      "summary": "包含 MNIST、SSH/Jupyter、网盘、保存环境和释放实例。教程旧镜像不代表当前推荐版本。",
+      "url": "https://www.matpool.com/supports/doc-quick-start"
+    },
+    {
+      "title": "CompShare Linux 快速开始",
+      "audience": "GPU 云主机新手",
+      "summary": "官方实例入门教程；购买前核对账户优惠、系统盘与数据盘费用。",
+      "url": "https://www.compshare.cn/docs/operation/gpu/quickstart"
+    },
+    {
+      "title": "torch_npu 固定版本安装与迁移入口",
+      "audience": "昇腾 910B 运维与训练工程师",
+      "summary": "固定源码提交列 PyTorch/torch_npu/CANN 配套及硬件表，并链接模型迁移手册；驱动需另外核对。",
+      "url": "https://github.com/Ascend/pytorch/blob/7c59c54b2e5e73bbc8cb1e7bc88522c8366f0608/README.md"
+    },
+    {
+      "title": "vLLM Ascend 0.9.1 单卡 Qwen3-8B",
+      "audience": "昇腾推理工程师",
+      "summary": "版本化镜像及离线/在线推理示例；按显存调整上下文，另锁定驱动和镜像 digest。",
+      "url": "https://docs.vllm.ai/projects/ascend/en/v0.9.1/tutorials/single_npu.html"
+    },
+    {
+      "title": "vLLM Ascend 0.9.1 功能矩阵",
+      "audience": "选型与量化工程师",
+      "summary": "查看 W8A8、LoRA 推理和实验性 Graph Mode 状态；不能据此宣称微调训练支持。",
+      "url": "https://docs.vllm.ai/projects/ascend/en/v0.9.1/user_guide/support_matrix/supported_features.html"
+    },
+    {
+      "title": "SGLang v0.5.5 昇腾安装说明",
+      "audience": "昇腾多卡推理工程师",
+      "summary": "固定源码历史示例；A2/A3 设备映射不同，源码安装与 Docker 的 torch_npu 版本不同，执行前整理锁定依赖。",
+      "url": "https://github.com/sgl-project/sglang/blob/0c006b8809cd99e1f95926401a2823dd952641c8/docs/platforms/ascend_npu.md"
+    },
+    {
+      "title": "SGLang 当前昇腾安装文档",
+      "audience": "维护兼容矩阵的工程师",
+      "summary": "滚动文档用于发现更新；必须按目标硬件固定提交和版本，不与历史 A2 教程交叉拼装。",
+      "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/ascend-npus/getting-started/installation.mdx"
+    },
+    {
+      "title": "NVIDIA CUDA 驱动兼容性",
+      "audience": "4090 / A100 运维工程师",
+      "summary": "核对驱动与 CUDA 家族的兼容边界；PTX、新特性和依赖库仍有单独限制。",
+      "url": "https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html"
+    }
+  ],
+  "missingPlatforms": [
+    {
+      "name": "OnLinkAI（用户写法）／OneLinkAI 万联易算",
+      "url": "https://www.onelinkai.cloud/",
+      "evidenceUrl": "https://www.onelinkai.cloud/",
+      "status": "官网产品名 OneLinkAI 已核对；OnLinkAI 为原始别名，拼写勿作新平台；GPU 市场实时价格未核实。"
+    },
+    {
+      "name": "智川云",
+      "url": "https://gpuhome.cc/",
+      "evidenceUrl": "https://docs.gpuhome.cc/docs/introduction/rivermind.html",
+      "status": "官方文档明确链接官网；价格、库存与可租配置未核实。"
+    },
+    {
+      "name": "骋风算力",
+      "url": "https://www.cfgpu.com/",
+      "evidenceUrl": "https://doc.cfgpu.com/index.html",
+      "status": "官方文档明确链接官网；不与名字相近的骋风而来直接合并。"
+    },
+    {
+      "name": "CANNLab",
+      "url": "https://gitcode.com/org/cann/cannlab",
+      "evidenceUrl": "https://gitcode.com/cann/infrastructure/blob/main/docs/CANNLab/CANNLab用户手册.md",
+      "status": "CANN 社区入口及初始 100 卡时已核实；个人账户可申请资源未实测。"
+    },
+    {
+      "name": "魔搭 ModelScope（plan.md 中 modescope 拼写更正）",
+      "url": "https://www.modelscope.cn/",
+      "evidenceUrl": "https://modelscope.cn/docs/notebook/intro",
+      "status": "官方域名已确认；Notebook 具体免费时长未核实。"
+    }
+  ]
+}
