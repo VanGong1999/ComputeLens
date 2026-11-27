@@ -1,0 +1,11 @@
+{
+  "name": "jygpu-infra-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "update:data": "node scripts/update-data.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

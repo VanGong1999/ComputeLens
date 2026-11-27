@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "updatedAt": "2026-11-27T14:01:59.694Z",
+    "sourceCount": 4,
+    "status": "daily-sync",
+    "sourceHealth": [
+      {
+        "name": "GPU算力雷达",
+        "url": "https://rentgpu.link/china",
+        "type": "html",
+        "status": "online"
+      },
+      {
+        "name": "GPU价网",
+        "url": "https://gpuprice.cn/",
+        "type": "html",
+        "status": "online"
+      },
+      {
+        "name": "ModelScope",
+        "url": "https://modelscope.cn/",
+        "type": "html",
+        "status": "online"
+      },
+      {
+        "name": "Gitee AI",
+        "url": "https://ai.gitee.com/",
+        "type": "html",
+        "status": "online"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "id": "autodl-4090",
+      "provider": "AutoDL",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 1.2,
+      "monthly": 1480,
+      "stock": 18,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "消费级",
+        "容器实例",
+        "LoRA"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "PCIe",
+      "location": "上海 / 北京",
+      "source": "公开报价 + 人工校准",
+      "sourceUrl": "https://www.autodl.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "hengyuan-a100",
+      "provider": "恒源云",
+      "region": "中国大陆",
+      "gpu": "A100",
+      "memory": 80,
+      "gpuCount": 1,
+      "hourly": 5.8,
+      "monthly": 5660,
+      "stock": 6,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "数据中心",
+        "多机多卡",
+        "裸金属"
+      ],
+      "framework": [
+        "CUDA 12.2",
+        "PyTorch",
+        "SGLang"
+      ],
+      "interconnect": "InfiniBand",
+      "location": "北京",
+      "source": "公开报价",
+      "sourceUrl": "https://www.hengyuancloud.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "juchi-3090",
+      "provider": "矩池云",
+      "region": "中国大陆",
+      "gpu": "RTX 3090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 0.78,
+      "monthly": 968,
+      "stock": 31,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "消费级",
+        "容器实例",
+        "低价"
+      ],
+      "framework": [
+        "CUDA 12.1",
+        "PyTorch"
+      ],
+      "interconnect": "PCIe",
+      "location": "杭州 / 成都",
+      "source": "公开报价",
+      "sourceUrl": "https://www.juchiyun.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "featurize-4090",
+      "provider": "Featurize",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 1.45,
+      "monthly": 0,
+      "stock": 9,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "消费级",
+        "容器实例"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "PCIe",
+      "location": "香港",
+      "source": "公开报价",
+      "sourceUrl": "https://featurize.ai/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "zhixing-a800",
+      "provider": "智星云",
+      "region": "中国大陆",
+      "gpu": "A800",
+      "memory": 80,
+      "gpuCount": 1,
+      "hourly": 5.2,
+      "monthly": 5080,
+      "stock": 4,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "数据中心",
+        "多机多卡"
+      ],
+      "framework": [
+        "CUDA 12.2",
+        "PyTorch",
+        "SGLang"
+      ],
+      "interconnect": "RoCE",
+      "location": "北京 / 上海",
+      "source": "公开报价",
+      "sourceUrl": "https://www.zhixingyun.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "suanji-4090d",
+      "provider": "算家云",
+      "region": "中国大陆",
+      "gpu": "RTX 4090D",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 1.14,
+      "monthly": 1320,
+      "stock": 22,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "消费级",
+        "低价",
+        "夜间优惠"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "ComfyUI"
+      ],
+      "interconnect": "PCIe",
+      "location": "上海 / 广州",
+      "source": "公开报价",
+      "sourceUrl": "https://www.suanji.cloud/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "youyun-h20",
+      "provider": "优云智算",
+      "region": "中国大陆",
+      "gpu": "H20",
+      "memory": 96,
+      "gpuCount": 1,
+      "hourly": 7.5,
+      "monthly": 7200,
+      "stock": 5,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "数据中心",
+        "多机多卡"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "NVLink",
+      "location": "北京",
+      "source": "公开报价",
+      "sourceUrl": "https://www.youyunsuan.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "damodel-a100",
+      "provider": "丹摩 DAMODEL",
+      "region": "中国大陆",
+      "gpu": "A100",
+      "memory": 40,
+      "gpuCount": 1,
+      "hourly": 3.2,
+      "monthly": 3020,
+      "stock": 7,
+      "chip": "nvidia",
+      "priority": "P0",
+      "tags": [
+        "数据中心",
+        "容器实例",
+        "LoRA"
+      ],
+      "framework": [
+        "CUDA 12.1",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "PCIe",
+      "location": "杭州",
+      "source": "公开报价",
+      "sourceUrl": "https://damodel.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "gitee-910b",
+      "provider": "Gitee AI",
+      "region": "中国大陆",
+      "gpu": "昇腾 910B",
+      "memory": 64,
+      "gpuCount": 1,
+      "hourly": 4,
+      "monthly": 3800,
+      "stock": 12,
+      "chip": "ascend",
+      "priority": "P1",
+      "tags": [
+        "国产",
+        "NPU",
+        "免费额度"
+      ],
+      "framework": [
+        "CANN 8.0",
+        "MindSpore",
+        "PyTorch"
+      ],
+      "interconnect": "RoCE",
+      "location": "北京",
+      "source": "公开报价",
+      "sourceUrl": "https://ai.gitee.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "cannlab-910b",
+      "provider": "CANN Lab",
+      "region": "中国大陆",
+      "gpu": "昇腾 910B",
+      "memory": 64,
+      "gpuCount": 1,
+      "hourly": 0,
+      "monthly": 0,
+      "stock": 25,
+      "chip": "ascend",
+      "priority": "P1",
+      "tags": [
+        "国产",
+        "NPU",
+        "免费 100h"
+      ],
+      "framework": [
+        "CANN",
+        "MindSpore",
+        "PyTorch"
+      ],
+      "interconnect": "RoCE",
+      "location": "中国大陆",
+      "source": "官方活动页",
+      "sourceUrl": "https://www.hiascend.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "jygpu-4090",
+      "provider": "极智算",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 1.3,
+      "monthly": 0,
+      "stock": 11,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "消费级",
+        "容器实例",
+        "夜间优惠"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "PCIe",
+      "location": "上海",
+      "source": "公开报价",
+      "sourceUrl": "https://www.jygpu.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "modelscope-4090",
+      "provider": "ModelScope",
+      "region": "中国大陆",
+      "gpu": "RTX 4090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 0,
+      "monthly": 0,
+      "stock": 16,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "消费级",
+        "免费额度",
+        "容器实例"
+      ],
+      "framework": [
+        "CUDA",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "PCIe",
+      "location": "中国大陆",
+      "source": "官方活动页",
+      "sourceUrl": "https://modelscope.cn/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "ppio-h100",
+      "provider": "PPIO 派欧云",
+      "region": "中国大陆",
+      "gpu": "H100",
+      "memory": 80,
+      "gpuCount": 8,
+      "hourly": 14.8,
+      "monthly": 13600,
+      "stock": 3,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "数据中心",
+        "多机多卡",
+        "裸金属"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM",
+        "SGLang"
+      ],
+      "interconnect": "NVLink",
+      "location": "北京 / 上海",
+      "source": "公开报价",
+      "sourceUrl": "https://ppio.com/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "parallel-910b",
+      "provider": "并行智算云",
+      "region": "中国大陆",
+      "gpu": "昇腾 910B",
+      "memory": 64,
+      "gpuCount": 8,
+      "hourly": 12,
+      "monthly": 11000,
+      "stock": 3,
+      "chip": "ascend",
+      "priority": "P1",
+      "tags": [
+        "国产",
+        "NPU",
+        "多机多卡"
+      ],
+      "framework": [
+        "CANN",
+        "MindSpore",
+        "PyTorch"
+      ],
+      "interconnect": "RoCE",
+      "location": "深圳",
+      "source": "公开报价",
+      "sourceUrl": "https://www.bjtu.edu.cn/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "lambda-a100",
+      "provider": "Lambda",
+      "region": "美国",
+      "gpu": "A100",
+      "memory": 80,
+      "gpuCount": 1,
+      "hourly": 8.9,
+      "monthly": 6240,
+      "stock": 10,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "数据中心",
+        "多机多卡"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "InfiniBand",
+      "location": "美国西部",
+      "source": "公开报价",
+      "sourceUrl": "https://lambda.ai/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "runpod-a100",
+      "provider": "RunPod",
+      "region": "美国",
+      "gpu": "A100",
+      "memory": 80,
+      "gpuCount": 1,
+      "hourly": 8.5,
+      "monthly": 0,
+      "stock": 42,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "数据中心",
+        "容器实例",
+        "按秒计费"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM",
+        "SGLang"
+      ],
+      "interconnect": "PCIe",
+      "location": "美国 / 欧洲",
+      "source": "公开报价",
+      "sourceUrl": "https://www.runpod.io/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "vast-4090",
+      "provider": "Vast.ai",
+      "region": "美国",
+      "gpu": "RTX 4090",
+      "memory": 24,
+      "gpuCount": 1,
+      "hourly": 0.65,
+      "monthly": 0,
+      "stock": 88,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "消费级",
+        "低价",
+        "容器实例"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch"
+      ],
+      "interconnect": "PCIe",
+      "location": "全球",
+      "source": "公开报价",
+      "sourceUrl": "https://vast.ai/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    },
+    {
+      "id": "crusoe-h100",
+      "provider": "Crusoe",
+      "region": "美国",
+      "gpu": "H100",
+      "memory": 80,
+      "gpuCount": 8,
+      "hourly": 13.2,
+      "monthly": 0,
+      "stock": 4,
+      "chip": "nvidia",
+      "priority": "P1",
+      "tags": [
+        "数据中心",
+        "裸金属",
+        "多机多卡"
+      ],
+      "framework": [
+        "CUDA 12.4",
+        "PyTorch",
+        "vLLM"
+      ],
+      "interconnect": "NVLink",
+      "location": "美国中部",
+      "source": "公开报价",
+      "sourceUrl": "https://www.crusoe.ai/",
+      "updatedAt": "2026-11-27T14:01:59.694Z"
+    }
+  ]
+}

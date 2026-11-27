@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="极智算力雷达：面向 AI Infra 工程师的 GPU / NPU 资源搜索、比价与兼容性决策平台。" />
+    <title>极智算力雷达 · JYGPU Infra Radar</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <header class="topbar shell">
+      <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark">JY</span><span><strong>极智算力雷达</strong><small>AI INFRA RESOURCE INTELLIGENCE</small></span></a>
+      <nav class="nav-links" aria-label="主导航"><a class="active" href="#market">资源市场</a><a href="#compatibility">国产生态</a><a href="#methodology">数据方法</a></nav>
+      <div class="top-actions"><span class="live-dot"></span><span class="mono">LIVE / <span id="clock">--:--:--</span></span><a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>算力资源搜索与决策平台 <span class="version">v1.0</span></p>
+          <h1>把每一小时的<br /><em>算力成本</em>算清楚。</h1>
+          <p class="hero-lede">聚合 GPU / NPU 实时报价、库存与软件栈信息。为训练、推理、微调和 AI Infra 选型提供一张高密度资源地图。</p>
+          <div class="hero-actions"><a class="button primary" href="#market">开始搜索 <span>↓</span></a><button class="button ghost" id="randomPick">随机选一台 <span>⌁</span></button></div>
+        </div>
+        <div class="radar-panel panel-grid" aria-label="实时监控概览">
+          <div class="panel-heading"><span>实时资源脉冲</span><span class="status-tag">● SYSTEM NOMINAL</span></div>
+          <div class="pulse-grid"><div class="pulse-number"><strong id="heroOffers">—</strong><span>可用报价</span></div><div class="pulse-number"><strong id="heroStock">—</strong><span>库存实例</span></div><div class="pulse-number"><strong id="heroProviders">—</strong><span>接入平台</span></div></div>
+          <div class="mini-chart" aria-label="过去 24 小时价格趋势"><span class="chart-label">24H PRICE SIGNAL <b>−8.4%</b></span><svg viewBox="0 0 500 105" role="img"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#24e6b5" stop-opacity=".25"/><stop offset="1" stop-color="#24e6b5" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0,79 C30,76 35,57 66,63 S91,47 120,54 S145,78 175,63 S214,52 240,60 S272,34 303,43 S327,66 352,53 S380,31 409,38 S446,24 500,15 L500,105 L0,105 Z"/><path class="line" d="M0,79 C30,76 35,57 66,63 S91,47 120,54 S145,78 175,63 S214,52 240,60 S272,34 303,43 S327,66 352,53 S380,31 409,38 S446,24 500,15"/></svg></div>
+          <div class="panel-footer"><span>最后更新 <b id="updatedAt">—</b></span><span class="mono">SYNC / AUTO</span></div>
+        </div>
+      </section>
+
+      <section id="market" class="market-section">
+        <div class="section-header"><div><p class="eyebrow">01 / RESOURCE MARKET</p><h2>算力搜索中心</h2></div><div class="market-meta"><span class="signal-key"><i class="key domestic"></i>国内</span><span class="signal-key"><i class="key overseas"></i>海外</span><span class="mono">DATASET / <b id="datasetCount">—</b></span></div></div>
+        <div class="market-layout">
+          <aside class="filter-panel panel-grid"><div class="filter-title"><span>FILTERS</span><button id="clearFilters">清除全部</button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索平台、芯片或标签..." /></label>
+            <div class="filter-block"><div class="filter-label">区域</div><div class="segmented" data-filter="region"><button class="selected" data-value="全部">全部</button><button data-value="国内">国内</button><button data-value="海外">海外</button></div></div>
+            <div class="filter-block"><div class="filter-label">芯片架构</div><div class="chip-options" data-filter="chip"><button class="selected" data-value="全部"><i class="dot all"></i>全部芯片</button><button data-value="nvidia"><i class="dot nvidia"></i>NVIDIA GPU</button><button data-value="ascend"><i class="dot ascend"></i>昇腾 NPU</button></div></div>
+            <div class="filter-block"><div class="filter-label">GPU / NPU 型号</div><select id="gpuSelect"><option value="全部">全部型号</option></select></div>
+            <div class="filter-block"><div class="filter-label">特殊能力</div><div class="tag-list" data-filter="tag"><button data-value="低价">低价优先</button><button data-value="夜间优惠">夜间优惠</button><button data-value="多机多卡">多机多卡</button><button data-value="免费额度">免费额度</button><button data-value="裸金属">裸金属</button></div></div>
+            <div class="filter-block"><div class="filter-label">最低库存 <output id="stockOutput">0</output> 台</div><input id="stockRange" type="range" min="0" max="50" value="0" /></div>
+            <div class="filter-note"><span>⌁</span><p>数据来自公开报价、RSS 与人工校准。价格仅作决策参考，跳转平台确认最终账单。</p></div>
+          </aside>
+          <div class="results-panel"><div class="results-toolbar"><div class="result-tabs"><button class="active" data-result-tab="all">全部资源 <b id="allCount">—</b></button><button data-result-tab="nvidia">NVIDIA <b id="nvidiaCount">—</b></button><button data-result-tab="ascend">国产算力 <b id="ascendCount">—</b></button></div><div class="sort-control"><span>排序</span><select id="sortSelect"><option value="price">价格最低</option><option value="stock">库存最多</option><option value="priority">采集优先级</option></select></div></div><div id="results" class="offer-list" aria-live="polite"></div><div id="emptyState" class="empty-state" hidden>没有符合当前筛选条件的算力报价。<button id="emptyReset">重置筛选</button></div></div>
+        </div>
+      </section>
+
+      <section id="compatibility" class="compatibility-section"><div class="section-header"><div><p class="eyebrow">02 / NATIVE COMPUTE</p><h2>国产算力 · 生态雷达</h2></div><p class="section-intro">同一颗芯片，在不同 CANN、驱动与框架版本上可能表现完全不同。我们把软件生态与硬件报价放在同一张决策表里。</p></div><div class="compat-grid"><article class="compat-card accent-cyan"><div class="compat-icon">昇</div><div><h3>昇腾 910B</h3><p>Ascend · 64 GB HBM</p></div><span class="compat-score">82<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:88%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:58%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:91%"></b></i><em>兼容</em></div></div><a href="https://www.hiascend.com/" target="_blank" rel="noreferrer">查看迁移手册 ↗</a></article><article class="compat-card accent-pink"><div class="compat-icon">摩</div><div><h3>摩尔线程 S4000</h3><p>MUSA · 48 GB</p></div><span class="compat-score">66<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:74%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:38%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:70%"></b></i><em>兼容</em></div></div><a href="#methodology">查看生态详情 ↗</a></article><article class="compat-card accent-yellow"><div class="compat-icon">海</div><div><h3>海光 DCU</h3><p>ROCm-like · 64 GB</p></div><span class="compat-score">71<span>/100</span></span><div class="compat-bars"><div><span>PyTorch</span><i><b style="width:82%"></b></i><em>兼容</em></div><div><span>vLLM</span><i><b style="width:44%"></b></i><em>适配中</em></div><div><span>LoRA</span><i><b style="width:62%"></b></i><em>验证中</em></div></div><a href="#methodology">查看生态详情 ↗</a></article></div></section>
+
+      <section id="methodology" class="method-section"><div class="method-copy"><p class="eyebrow">03 / DATA METHOD</p><h2>让数据自己<br /><em>保持新鲜。</em></h2><p>每天 08:00（UTC+8）由 GitHub Actions 触发采集任务：优先读取可公开访问的价格页与 RSS，失败时保留上一版数据并标记来源状态。</p><a class="text-link" href="https://github.com/" target="_blank" rel="noreferrer">查看更新工作流 ↗</a></div><div class="method-timeline"><div class="timeline-item"><span>01</span><div><b>采集</b><p>官网报价 · RSS · 公开 API</p></div><time>08:00</time></div><div class="timeline-item"><span>02</span><div><b>标准化</b><p>价格 / 显存 / 互联 / 框架</p></div><time>08:02</time></div><div class="timeline-item"><span>03</span><div><b>校验</b><p>异常价格与库存波动标记</p></div><time>08:04</time></div><div class="timeline-item"><span>04</span><div><b>发布</b><p>静态 JSON · GitHub Pages</p></div><time>08:05</time></div></div></section>
+    </main>
+    <footer class="footer shell"><span>JYGPU / 极智算力雷达</span><span class="mono">BUILT FOR AI INFRA ENGINEERS · 2026</span><span>开放数据项目 ↗</span></footer>
+    <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="dialogClose" aria-label="关闭">×</button><div id="detailContent"></div></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
