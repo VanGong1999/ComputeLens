@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-05T23:01:56.240Z",
+  "checkedAt": "2026-12-06T03:58:42.234Z",
   "summary": {
     "platforms": 337,
-    "offers": 1800,
+    "offers": 1799,
     "providersWithOffers": 175,
     "officialOffers": 641,
-    "aggregateOffers": 1152,
+    "aggregateOffers": 1151,
     "planRequired": 33,
     "planRegistered": 33,
     "directoryDiscovered": 333,
@@ -118,7 +118,7 @@
       "priority": "P1",
       "registered": true,
       "url": "https://ppio.com/",
-      "homepageStatus": "online",
+      "homepageStatus": "timeout",
       "officialOffers": 0,
       "aggregateOffers": 3,
       "status": "aggregate-only"
@@ -260,7 +260,7 @@
       "url": "https://gpushare.com/",
       "homepageStatus": "online",
       "officialOffers": 0,
-      "aggregateOffers": 5,
+      "aggregateOffers": 4,
       "status": "aggregate-only"
     },
     {
@@ -490,7 +490,7 @@
   ],
   "directory": {
     "sourceUrl": "https://gpuprice.cn/platforms",
-    "checkedAt": "2026-12-05T23:01:56.240Z",
+    "checkedAt": "2026-12-06T03:58:42.234Z",
     "status": "online",
     "completeSnapshot": true,
     "discovered": 333,
@@ -2850,7 +2850,7 @@
         "excludedRows": 0,
         "advertisedOfferCount": null,
         "officialOffers": 0,
-        "aggregateOffers": 5,
+        "aggregateOffers": 4,
         "status": "aggregate-only"
       },
       {
