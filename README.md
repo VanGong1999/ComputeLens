@@ -6,7 +6,7 @@
 
 [在线网站](https://vangong1999.github.io/ComputeLens/) · [显卡资料](https://vangong1999.github.io/ComputeLens/gpus.html) · [算力成本排行](https://vangong1999.github.io/ComputeLens/value.html) · [行情终端](https://vangong1999.github.io/ComputeLens/terminal.html)
 
-我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 GPU 选型、推理成本估算和部署实测，欢迎关注。
+我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 AI 前沿资讯、AI Agent 开发和 AI Infra 实践，也聊大模型实测和 GPU 选型。欢迎关注！
 
 ## 页面预览
 
