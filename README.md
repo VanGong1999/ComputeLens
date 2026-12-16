@@ -6,6 +6,8 @@
 
 [在线网站](https://vangong1999.github.io/ComputeLens/) · [显卡资料](https://vangong1999.github.io/ComputeLens/gpus.html) · [算力成本排行](https://vangong1999.github.io/ComputeLens/value.html) · [行情终端](https://vangong1999.github.io/ComputeLens/terminal.html)
 
+我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 GPU 选型、推理成本估算和部署实测，欢迎关注。
+
 ## 页面预览
 
 以下是本项目实际构建产物的浏览器截图，非设计稿。报价与覆盖数量会随采集变化。
